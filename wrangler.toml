@@ -1,0 +1,5 @@
+# Configuración de Cloudflare Pages (no contiene secretos).
+# Los secretos se cargan en el panel de Cloudflare o con `wrangler pages secret put`.
+name = "sekoa-web"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"

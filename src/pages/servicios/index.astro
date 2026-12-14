@@ -1,0 +1,184 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Pose from '../../components/Pose.astro';
+import Icon from '../../components/Icon.astro';
+import Arrow from '../../components/Arrow.astro';
+import Cierre from '../../components/Cierre.astro';
+import { breadcrumbLd } from '../../lib/seo';
+
+const all = (await getCollection('servicios')).sort((a, b) => a.data.orden - b.data.orden);
+const disponibles = all.filter((s) => s.data.estado === 'disponible');
+const proximos = all.filter((s) => s.data.estado === 'proximamente');
+const siteUrl = Astro.site!;
+const crumbs = [
+  { name: 'Inicio', path: '/' },
+  { name: 'Servicios', path: '/servicios/' },
+];
+---
+<Base
+  title="Servicios de branding, diseño web y presencia digital"
+  description="Branding e identidad visual, diseño y desarrollo web, Social Brand Kit y presencia digital para pymes en Chile. Qué incluye cada servicio y para quién es."
+  jsonLd={[breadcrumbLd(crumbs, siteUrl)]}
+>
+  <PageHead
+    title='Servicios con alcance <span class="serif">por escrito.</span>'
+    lead="Diseño, identidad y presencia digital para negocios pequeños. En cada servicio te contamos qué resuelve, qué incluye, qué no y qué necesitas aportar."
+    crumbs={crumbs}
+  />
+
+  <section class="section" aria-label="Servicios disponibles">
+    <div class="wrap">
+      {
+        disponibles.map((s, i) => (
+          <article class:list={['sv', { 'sv--flip': i % 2 === 1 }]} aria-labelledby={`sv-${s.id}`}>
+            <div class="sv__art" aria-hidden="true">
+              <Pose name={s.data.pose} width={300} />
+              <Icon name={s.data.icono} width={64} class="sv__icon" />
+            </div>
+            <div class="sv__body">
+              <h2 id={`sv-${s.id}`} class="sv__title">
+                <a href={`/servicios/${s.id}/`}>{s.data.titulo}</a>
+              </h2>
+              <p class="sv__titular serif">{s.data.titular}</p>
+              <p class="sv__sum">{s.data.resumen}</p>
+              {s.data.modalidades.length > 0 && (
+                <ul role="list" class="sv__mods" aria-label="Modalidades">
+                  {s.data.modalidades.map((m) => (
+                    <li>
+                      <strong>{m.nombre}.</strong> {m.paraQuien}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <a class="link" href={`/servicios/${s.id}/`}>
+                Ver qué incluye<span class="visually-hidden"> {s.data.titulo}</span> <Arrow />
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  {
+    proximos.length > 0 && (
+      <section class="section band-paper" aria-labelledby="prox-titulo">
+        <div class="wrap prox">
+          <div>
+            <h2 id="prox-titulo">En preparación</h2>
+            <p class="muted">
+              Estas áreas forman parte de Sekoa, pero todavía no las ofrecemos como servicio contratable. Las publicaremos
+              cuando estén listas.
+            </p>
+          </div>
+          <ul role="list" class="prox__list">
+            {proximos.map((p) => (
+              <li>
+                <Icon name={p.data.icono} width={44} />
+                <div>
+                  <h3>{p.data.titulo}</h3>
+                  <p class="small muted">{p.data.resumen}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <Cierre titulo="¿No sabes cuál necesitas? Cuéntanos tu caso." />
+</Base>
+
+<style>
+  .sv {
+    display: grid;
+    gap: var(--s-6) var(--col-gap);
+    padding-block: var(--s-8);
+    border-top: 1px solid var(--c-negro);
+  }
+  .sv__art {
+    position: relative;
+    background: var(--c-papel);
+    aspect-ratio: 4 / 3;
+    display: grid;
+    place-items: end center;
+    padding: 10% 10% 0;
+    overflow: hidden;
+  }
+  .sv__art :global(.pose) {
+    width: auto;
+    max-height: 100%;
+  }
+  .sv__art :global(.sv__icon) {
+    position: absolute;
+    top: var(--s-5);
+    left: var(--s-5);
+    width: 3rem;
+  }
+  .sv__title {
+    font-size: var(--t-h2);
+  }
+  .sv__title a {
+    text-decoration: none;
+  }
+  .sv__title a:hover {
+    color: var(--c-burdeos);
+  }
+  .sv__titular {
+    font-size: var(--t-lead);
+    margin-block: var(--s-3) var(--s-4);
+  }
+  .sv__sum {
+    max-width: 52ch;
+    color: var(--muted);
+  }
+  .sv__mods {
+    margin-block: var(--s-5);
+    border-top: 1px solid var(--c-linea);
+  }
+  .sv__mods li {
+    padding-block: var(--s-3);
+    border-bottom: 1px solid var(--c-linea);
+    font-size: var(--t-small);
+  }
+  @media (min-width: 900px) {
+    .sv {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: center;
+    }
+    .sv--flip {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+    .sv--flip .sv__art {
+      order: 2;
+    }
+    .sv:nth-child(3n) .sv__art {
+      aspect-ratio: 1;
+    }
+  }
+  .prox {
+    display: grid;
+    gap: var(--s-6) var(--col-gap);
+  }
+  .prox h2 {
+    margin-bottom: var(--s-3);
+  }
+  .prox__list li {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: var(--s-4);
+    padding-block: var(--s-5);
+    border-top: 1px solid var(--c-linea);
+  }
+  .prox__list h3 {
+    font-size: var(--t-h4);
+  }
+  @media (min-width: 900px) {
+    .prox {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+  }
+</style>

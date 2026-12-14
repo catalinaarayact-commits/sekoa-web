@@ -1,0 +1,111 @@
+---
+/** Proyecto en la banda negra de inicio: captura de escritorio y de celular reales, con datos verificados. */
+import type { CollectionEntry } from 'astro:content';
+import BrowserFrame from './BrowserFrame.astro';
+import PhoneFrame from './PhoneFrame.astro';
+import Arrow from './Arrow.astro';
+
+interface Props {
+  p: CollectionEntry<'proyectos'>;
+  flip?: boolean;
+}
+const { p, flip = false } = Astro.props;
+const d = p.data;
+const desk = d.escritorio[0];
+const mob = d.movil[0];
+---
+<article class:list={['pd', { 'pd--flip': flip }]}>
+  <div class="pd__media">
+    {desk && <BrowserFrame src={desk.src} alt={desk.alt} url={d.url} class="pd__desk" />}
+    {mob && <PhoneFrame src={mob.src} alt={mob.alt} class="pd__mob" />}
+  </div>
+  <div class="pd__text">
+    <p class="label">{d.rubro}{d.ubicacion ? ` · ${d.ubicacion}` : ''}</p>
+    <h3 class="pd__title"><a href={`/proyectos/${p.id}/`}>{d.titulo}</a></h3>
+    <p class="pd__sum">{d.resumen}</p>
+    <ul class="pd__scope" role="list" aria-label="Alcance del trabajo">
+      {d.alcance.map((a) => <li>{a}</li>)}
+    </ul>
+    <a class="link" href={`/proyectos/${p.id}/`}>Ver el caso <Arrow /></a>
+  </div>
+</article>
+<style>
+  .pd {
+    display: grid;
+    gap: var(--s-6);
+    padding-block: var(--s-8);
+    border-top: 1px solid var(--c-linea-oscura);
+  }
+  .pd__media {
+    position: relative;
+    padding-right: 18%;
+    padding-bottom: 8%;
+  }
+  :global(.pd__desk) {
+    border-color: var(--c-blanco);
+  }
+  :global(.pd__desk) :global(.window__bar) {
+    background: var(--c-blanco);
+  }
+  :global(.pd__mob) {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 30%;
+    border-color: var(--c-blanco);
+    background: var(--c-negro);
+    box-shadow: 0 0 0 6px var(--c-negro);
+  }
+  .pd__title {
+    font-size: var(--t-h1);
+    letter-spacing: -0.035em;
+    font-stretch: 82%;
+    line-height: 0.95;
+    margin-block: var(--s-3) var(--s-4);
+  }
+  .pd__title a {
+    text-decoration: none;
+  }
+  .pd__sum {
+    max-width: 44ch;
+    color: var(--c-texto-suave-osc);
+  }
+  .pd__scope {
+    margin-block: var(--s-5);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-5);
+    font-size: var(--t-small);
+  }
+  .pd__scope li::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 0.55em;
+    background: var(--c-amarillo);
+    vertical-align: 0.15em;
+  }
+  .pd :global(.arrow) {
+    filter: invert(1);
+  }
+  @media (min-width: 900px) {
+    .pd {
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      align-items: end;
+      gap: var(--col-gap);
+    }
+    .pd--flip {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    }
+    .pd--flip .pd__media {
+      order: 2;
+      padding-right: 0;
+      padding-left: 18%;
+    }
+    .pd--flip :global(.pd__mob) {
+      right: auto;
+      left: 0;
+    }
+  }
+</style>

@@ -1,0 +1,107 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Formulario from '../../components/Formulario.astro';
+import Arrow from '../../components/Arrow.astro';
+import { site, whatsappUrl, instagramUrl } from '../../data/site';
+import { breadcrumbLd } from '../../lib/seo';
+
+const crumbs = [
+  { name: 'Inicio', path: '/' },
+  { name: 'Contacto', path: '/contacto/' },
+];
+const canales = [
+  site.contact.email && { label: 'Correo', valor: site.contact.email, href: `mailto:${site.contact.email}` },
+  whatsappUrl() && { label: 'WhatsApp', valor: 'Escríbenos', href: whatsappUrl()! },
+  instagramUrl() && { label: 'Instagram', valor: `@${site.contact.instagram}`, href: instagramUrl()! },
+  site.contact.linkedin && { label: 'LinkedIn', valor: 'Sekoa', href: site.contact.linkedin },
+].filter(Boolean) as { label: string; valor: string; href: string }[];
+---
+<Base
+  title="Contacto"
+  description="Escríbenos tu consulta sobre identidad de marca, sitios web o presencia digital. Te respondemos por correo, WhatsApp o llamada."
+  jsonLd={[breadcrumbLd(crumbs, Astro.site!)]}
+>
+  <PageHead
+    title='Hablemos <span class="serif">directo.</span>'
+    lead="Para dudas generales usa este formulario. Si ya sabes que quieres cotizar, el formulario de cotización nos da más contexto desde el inicio."
+    crumbs={crumbs}
+  />
+  <section class="wrap ct" aria-label="Contacto">
+    <div>
+      <Formulario tipo="consulta" />
+    </div>
+    <aside class="ct__side">
+      <a class="ct__cot" href="/cotizar/">
+        <span class="label">¿Quieres cotizar?</span>
+        <span class="ct__cot-t">Ir al formulario de cotización <Arrow /></span>
+      </a>
+      {
+        canales.length > 0 && (
+          <div>
+            <h2 class="label">Otros canales</h2>
+            <ul role="list" class="ct__list">
+              {canales.map((c) => (
+                <li>
+                  <span class="muted small">{c.label}</span>
+                  <a href={c.href} rel={c.href.startsWith('http') ? 'noopener' : undefined}>
+                    {c.valor}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+    </aside>
+  </section>
+</Base>
+<style>
+  .ct {
+    display: grid;
+    gap: var(--s-8) var(--col-gap);
+    padding-block: var(--s-8) var(--section);
+  }
+  .ct__side {
+    display: grid;
+    gap: var(--s-7);
+    align-content: start;
+  }
+  .ct__cot {
+    display: grid;
+    gap: var(--s-2);
+    padding: var(--s-5);
+    background: var(--c-negro);
+    color: var(--c-blanco);
+    text-decoration: none;
+    border-radius: var(--r-control);
+  }
+  .ct__cot:hover {
+    background: var(--c-burdeos);
+  }
+  .ct__cot :global(.arrow) {
+    width: 2.1rem;
+    height: auto;
+    filter: invert(1);
+    vertical-align: middle;
+  }
+  .ct__cot .label {
+    color: var(--c-texto-suave-osc);
+  }
+  .ct__cot-t {
+    font-size: var(--t-h3);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .ct__list li {
+    display: grid;
+    padding-block: var(--s-3);
+    border-top: 1px solid var(--c-linea);
+  }
+  @media (min-width: 1000px) {
+    .ct {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+      gap: var(--s-8) calc(var(--col-gap) * 3);
+    }
+  }
+</style>

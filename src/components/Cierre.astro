@@ -1,0 +1,107 @@
+---
+/** Cierre comercial: el único bloque burdeos del sitio. Atajos a la cotización por servicio. */
+import { getCollection } from 'astro:content';
+import Pose from './Pose.astro';
+import Arrow from './Arrow.astro';
+
+interface Props {
+  titulo?: string;
+  texto?: string;
+}
+const {
+  titulo = '¿Tienes un proyecto? Cuéntanos en qué está tu negocio.',
+  texto = 'Responde unas preguntas cortas y te contactamos para conversar. Sin compromiso y con el alcance por escrito antes de empezar.',
+} = Astro.props;
+const servicios = (await getCollection('servicios', (s) => s.data.estado === 'disponible')).sort(
+  (a, b) => a.data.orden - b.data.orden,
+);
+---
+<section class="ci band-bur" aria-labelledby="cierre-titulo">
+  <div class="wrap ci__in">
+    <div class="ci__text">
+      <h2 id="cierre-titulo" class="ci__title">{titulo}</h2>
+      <p class="lead">{texto}</p>
+      <a class="btn btn--light" href="/cotizar/">Empezar la cotización <Arrow /></a>
+    </div>
+    <div class="ci__side">
+      <p class="label">O parte directo por un servicio</p>
+      <ul role="list" class="ci__list">
+        {
+          servicios.map((s) => (
+            <li>
+              <a href={`/cotizar/?servicio=${s.id}`}>{s.data.nombreCorto}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div class="ci__fig" aria-hidden="true">
+      <Pose name="14_saludando" width={220} invert />
+    </div>
+  </div>
+</section>
+<style>
+  .ci {
+    padding-block: var(--section);
+    position: relative;
+    overflow: hidden;
+  }
+  .ci__in {
+    display: grid;
+    gap: var(--s-7) var(--col-gap);
+  }
+  .ci__text {
+    display: grid;
+    gap: var(--s-5);
+    justify-items: start;
+  }
+  .ci__title {
+    font-size: var(--t-h1);
+    letter-spacing: -0.035em;
+    font-stretch: 82%;
+    line-height: 0.98;
+    max-width: 16ch;
+  }
+  .ci__list {
+    border-top: 1px solid var(--c-blanco);
+    margin-top: var(--s-3);
+  }
+  .ci__list li {
+    border-bottom: 1px solid var(--rule);
+  }
+  .ci__list a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 3.5rem;
+    font-size: 1.25rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .ci__list a::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-top: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform var(--d-mid) var(--ease);
+  }
+  .ci__list a:hover::after {
+    transform: translateX(4px) rotate(45deg);
+  }
+  .ci__fig {
+    display: none;
+  }
+  @media (min-width: 900px) {
+    .ci__in {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr) minmax(0, 1fr);
+      align-items: end;
+    }
+    .ci__fig {
+      display: block;
+      align-self: end;
+      margin-bottom: calc(-1 * var(--section));
+    }
+  }
+</style>

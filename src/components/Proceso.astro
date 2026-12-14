@@ -1,0 +1,85 @@
+---
+/** Línea de tiempo horizontal del proceso, con una pose del personaje por etapa. Scroll nativo. */
+import Pose from './Pose.astro';
+import { proceso } from '../data/estudio';
+---
+<div class="pr">
+  <ol class="pr__track" role="list" tabindex="0" aria-label="Etapas del proceso de trabajo">
+    {
+      proceso.map((p, i) => (
+        <li class="pr__step">
+          <div class="pr__pose" aria-hidden="true">
+            <Pose name={p.pose} width={150} />
+          </div>
+          <div class="pr__body">
+            <span class="pr__n label">Etapa {i + 1} de {proceso.length}</span>
+            <h3 class="pr__t">{p.titulo}</h3>
+            <p class="pr__x small">{p.texto}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+<style>
+  .pr {
+    margin-inline: calc(-1 * var(--gutter));
+  }
+  .pr__track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(15rem, 72vw);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    padding-inline: var(--gutter);
+    padding-bottom: var(--s-4);
+    scrollbar-width: thin;
+  }
+  .pr__step {
+    scroll-snap-align: start;
+    display: grid;
+    grid-template-rows: 9rem auto;
+    border-left: 1px solid var(--c-linea);
+    padding-right: var(--s-5);
+  }
+  .pr__step:first-child {
+    border-left-color: var(--c-negro);
+  }
+  .pr__pose {
+    display: grid;
+    align-items: end;
+    justify-items: start;
+    padding-left: var(--s-4);
+    padding-bottom: var(--s-3);
+    border-bottom: 1.5px solid var(--c-negro);
+  }
+  .pr__pose :global(img) {
+    max-height: 7.5rem;
+    width: auto;
+  }
+  .pr__body {
+    padding: var(--s-4) 0 0 var(--s-4);
+  }
+  .pr__t {
+    font-size: 1.375rem;
+    margin-block: var(--s-1) var(--s-2);
+  }
+  .pr__x {
+    color: var(--muted);
+    max-width: 26ch;
+  }
+  @media (min-width: 1000px) {
+    .pr {
+      margin-inline: 0;
+    }
+    .pr__track {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      row-gap: var(--s-7);
+      overflow: visible;
+      padding-inline: 0;
+      padding-bottom: 0;
+    }
+  }
+</style>

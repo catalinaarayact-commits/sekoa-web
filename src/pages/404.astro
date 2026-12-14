@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import Pose from '../components/Pose.astro';
+import Arrow from '../components/Arrow.astro';
+import { nav } from '../data/site';
+---
+<Base title="Página no encontrada" description="La página que buscas no existe o cambió de dirección." noindex>
+  <section class="wrap nf">
+    <div class="nf__art" aria-hidden="true">
+      <Pose name="15_examinando_suelo" width={300} loading="eager" />
+    </div>
+    <div>
+      <p class="label">Error 404</p>
+      <h1 class="nf__t">Esta página <span class="serif">no está aquí.</span></h1>
+      <p class="lead">Puede que la dirección haya cambiado o que tenga un error de tipeo. Prueba con alguna de estas:</p>
+      <ul role="list" class="nf__list">
+        <li><a href="/">Inicio</a></li>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+      <a class="btn" href="/cotizar/">Cotizar un proyecto <Arrow /></a>
+    </div>
+  </section>
+</Base>
+<style>
+  .nf {
+    display: grid;
+    gap: var(--s-6) var(--col-gap);
+    align-items: center;
+    padding-block: var(--s-8) var(--section);
+  }
+  .nf__art :global(img) {
+    width: min(14rem, 60vw);
+    height: auto;
+  }
+  .nf__t {
+    font-size: var(--t-display);
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+    margin-block: var(--s-3) var(--s-5);
+  }
+  .nf__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-5);
+    margin-block: var(--s-5) var(--s-7);
+  }
+  .nf__list a {
+    display: inline-flex;
+    min-height: var(--hit);
+    align-items: center;
+    font-weight: 500;
+  }
+  @media (min-width: 900px) {
+    .nf {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    }
+    .nf__art :global(img) {
+      width: 100%;
+      max-width: 20rem;
+    }
+  }
+</style>

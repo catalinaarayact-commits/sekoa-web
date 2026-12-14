@@ -1,0 +1,90 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Formulario from '../../components/Formulario.astro';
+import Pose from '../../components/Pose.astro';
+import { breadcrumbLd } from '../../lib/seo';
+
+const crumbs = [
+  { name: 'Inicio', path: '/' },
+  { name: 'Cotizar', path: '/cotizar/' },
+];
+const pasos = [
+  'Revisamos lo que nos cuentas.',
+  'Te contactamos para una conversación corta y resolver dudas.',
+  'Te enviamos una cotización con alcance, plazos y entregables por escrito.',
+];
+---
+<Base
+  title="Cotiza tu proyecto de marca o sitio web"
+  description="Cuéntanos qué necesitas en tres pasos cortos. Revisamos tu solicitud y te enviamos una cotización con el alcance, los plazos y los entregables por escrito."
+  jsonLd={[breadcrumbLd(crumbs, Astro.site!)]}
+>
+  <PageHead
+    title='Cuéntanos en qué está <span class="serif">tu negocio.</span>'
+    lead="Son tres pasos cortos. No necesitas tener todo definido: para eso es la primera conversación."
+    crumbs={crumbs}
+  />
+  <section class="wrap cz" aria-label="Formulario de cotización">
+    <div class="cz__form">
+      <Formulario tipo="cotizacion" />
+    </div>
+    <aside class="cz__side" aria-labelledby="despues">
+      <Pose name="25_sosteniendo_celular" width={160} class="cz__pose" />
+      <h2 id="despues" class="label">Qué pasa después</h2>
+      <ol class="cz__steps">
+        {pasos.map((p) => <li>{p}</li>)}
+      </ol>
+      <p class="small muted">
+        Si prefieres hacer una pregunta antes de cotizar, usa el <a href="/contacto/">formulario de contacto</a>.
+      </p>
+    </aside>
+  </section>
+</Base>
+<style>
+  .cz {
+    display: grid;
+    gap: var(--s-8) var(--col-gap);
+    padding-block: var(--s-8) var(--section);
+  }
+  .cz__side {
+    border-top: 1px solid var(--c-negro);
+    padding-top: var(--s-5);
+    display: grid;
+    gap: var(--s-4);
+    align-content: start;
+  }
+  .cz__side :global(.cz__pose) {
+    width: 7rem;
+    height: auto;
+  }
+  .cz__steps {
+    counter-reset: p;
+    display: grid;
+    gap: var(--s-3);
+    padding: 0;
+    list-style: none;
+  }
+  .cz__steps li {
+    counter-increment: p;
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+  }
+  .cz__steps li::before {
+    content: counter(p, decimal-leading-zero);
+    font-size: var(--t-label);
+    font-weight: 600;
+    padding-top: 0.2em;
+  }
+  @media (min-width: 1000px) {
+    .cz {
+      grid-template-columns: minmax(0, 8fr) minmax(0, 3fr);
+      gap: var(--s-8) calc(var(--col-gap) * 3);
+    }
+    .cz__side {
+      position: sticky;
+      top: 6rem;
+      align-self: start;
+    }
+  }
+</style>

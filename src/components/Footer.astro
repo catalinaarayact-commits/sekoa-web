@@ -1,0 +1,136 @@
+---
+import { getCollection } from 'astro:content';
+import Logo from './Logo.astro';
+import { nav, site, whatsappUrl, instagramUrl } from '../data/site';
+
+const servicios = (await getCollection('servicios', (s) => s.data.estado === 'disponible')).sort(
+  (a, b) => a.data.orden - b.data.orden,
+);
+const wa = whatsappUrl();
+const ig = instagramUrl();
+const year = new Date().getFullYear();
+---
+<footer class="ft band-black">
+  <div class="wrap ft__top">
+    <div class="ft__intro">
+      <p class="ft__claim">Diseñamos identidades, sitios web y presencia digital para negocios en Chile.</p>
+      <a class="btn btn--light" href="/cotizar/">Pedir una cotización</a>
+    </div>
+
+    <nav class="ft__col" aria-label="Sitio">
+      <h2 class="label">Sitio</h2>
+      <ul role="list">
+        <li><a href="/">Inicio</a></li>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        <li><a href="/estudio/#proceso">Cómo trabajamos</a></li>
+      </ul>
+    </nav>
+
+    <nav class="ft__col" aria-label="Servicios">
+      <h2 class="label">Servicios</h2>
+      <ul role="list">
+        {servicios.map((s) => <li><a href={`/servicios/${s.id}/`}>{s.data.nombreCorto}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="ft__col">
+      <h2 class="label">Contacto</h2>
+      <ul role="list">
+        <li><a href="/contacto/">Escríbenos</a></li>
+        {site.contact.email && <li><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></li>}
+        {wa && <li><a href={wa} rel="noopener" target="_blank">WhatsApp</a></li>}
+        {ig && <li><a href={ig} rel="noopener" target="_blank">Instagram</a></li>}
+        {site.contact.linkedin && <li><a href={site.contact.linkedin} rel="noopener" target="_blank">LinkedIn</a></li>}
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap ft__legal">
+    <p class="label">© {year} {site.legalName ?? site.name}. Estudio creativo digital, Chile.</p>
+    <ul role="list" class="label">
+      <li><a href="/privacidad/">Privacidad</a></li>
+      <li><a href="/sitemap-index.xml">Mapa del sitio</a></li>
+    </ul>
+  </div>
+
+  <div class="ft__mark" aria-hidden="true">
+    <Logo title="" />
+  </div>
+</footer>
+
+<style>
+  .ft {
+    padding-top: var(--s-9);
+    overflow: hidden;
+  }
+  .ft__top {
+    display: grid;
+    gap: var(--s-7) var(--col-gap);
+    grid-template-columns: 1fr 1fr;
+  }
+  .ft__intro {
+    grid-column: 1 / -1;
+    align-content: start;
+    display: grid;
+    gap: var(--s-5);
+    justify-items: start;
+  }
+  .ft__claim {
+    font-size: var(--t-h3);
+    line-height: 1.15;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    max-width: 22ch;
+  }
+  .ft__col h2 {
+    margin-bottom: var(--s-3);
+  }
+  .ft__col a,
+  .ft__legal a {
+    display: inline-flex;
+    min-height: var(--hit);
+    align-items: center;
+    text-decoration: none;
+  }
+  .ft__col a:hover,
+  .ft__legal a:hover {
+    text-decoration: underline;
+  }
+  .ft__legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--s-4);
+    margin-top: var(--s-8);
+    padding-top: var(--s-4);
+    border-top: 1px solid var(--c-linea-oscura);
+  }
+  .ft__legal ul {
+    display: flex;
+    gap: var(--s-5);
+  }
+  .ft__mark {
+    color: var(--c-blanco);
+    width: 112%;
+    margin-left: -3%;
+    margin-top: var(--s-6);
+    margin-bottom: -9%;
+  }
+  .ft__mark :global(.logo) {
+    display: block;
+    width: 100%;
+  }
+  @media (min-width: 900px) {
+    .ft__top {
+      grid-template-columns: 5fr 2fr 2fr 2fr;
+    }
+    .ft__intro {
+      grid-column: auto;
+    }
+    .ft__mark {
+      width: 104%;
+      margin-left: -1.5%;
+      margin-bottom: -7%;
+    }
+  }
+</style>

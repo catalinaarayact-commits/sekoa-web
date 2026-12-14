@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pose from '../../components/Pose.astro';
+---
+<Base title="Recibimos tu solicitud" description="Recibimos tu solicitud de cotización." noindex>
+  <section class="wrap ok">
+    <Pose name="31_saliendo_de_ventana" width={220} class="ok__pose" loading="eager" />
+    <div>
+      <p class="label">Solicitud recibida</p>
+      <h1 class="ok__t">Gracias. Ya tenemos <span class="serif">tu solicitud.</span></h1>
+      <p class="lead">
+        La vamos a revisar y te contactaremos por el medio que elegiste para conversar. Si no ves nuestra respuesta, revisa la
+        carpeta de correo no deseado.
+      </p>
+      <p class="ok__links"><a class="btn" href="/proyectos/">Mientras tanto, mira los proyectos</a> <a href="/">Volver al inicio</a></p>
+    </div>
+  </section>
+</Base>
+<style>
+  .ok {
+    display: grid;
+    gap: var(--s-6) var(--col-gap);
+    align-items: center;
+    padding-block: var(--s-9) var(--section);
+  }
+  .ok :global(.ok__pose) {
+    width: 9rem;
+    height: auto;
+  }
+  .ok__t {
+    font-size: var(--t-h1);
+    margin-block: var(--s-3) var(--s-5);
+    max-width: 18ch;
+  }
+  .ok .lead {
+    max-width: 52ch;
+  }
+  .ok__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-4) var(--s-6);
+    align-items: center;
+    margin-top: var(--s-6);
+  }
+  @media (min-width: 900px) {
+    .ok {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    }
+    .ok :global(.ok__pose) {
+      width: 13rem;
+    }
+  }
+</style>

@@ -1,0 +1,172 @@
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+const PAGINAS = [
+  '/',
+  '/servicios/',
+  '/servicios/diseno-web/',
+  '/servicios/branding/',
+  '/servicios/social-brand-kit/',
+  '/servicios/presencia-digital/',
+  '/servicios/soluciones-integradas/',
+  '/proyectos/',
+  '/proyectos/eks/',
+  '/proyectos/soildesertech/',
+  '/estudio/',
+  '/preguntas/',
+  '/contacto/',
+  '/cotizar/',
+  '/privacidad/',
+];
+const ANCHOS = [320, 360, 390, 430, 768, 1024, 1280, 1440, 1920];
+
+for (const ruta of PAGINAS) {
+  test(`SEO básico y estructura: ${ruta}`, async ({ page }) => {
+    const r = await page.goto(ruta);
+    expect(r?.status()).toBe(200);
+    await expect(page.locator('h1')).toHaveCount(1);
+    const title = await page.title();
+    expect(title.length).toBeGreaterThan(10);
+    expect(title.length).toBeLessThanOrEqual(70);
+    const desc = await page.locator('meta[name="description"]').getAttribute('content');
+    expect(desc!.length).toBeGreaterThan(50);
+    expect(desc!.length).toBeLessThanOrEqual(170);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new RegExp(`${ruta.replace(/\//g, '\\/')}$`));
+    await expect(page.locator('meta[property="og:image"]')).toHaveCount(1);
+    for (const s of await page.locator('script[type="application/ld+json"]').allTextContents()) JSON.parse(s);
+    // Ningún precio en contenido, metadata ni datos estructurados.
+    const html = await page.content();
+    expect(html).not.toMatch(/\$\s?\d|\bCLP\b|\bUF\s?\d|"price"|priceRange|"offers"/i);
+    // Imágenes con alt definido (vacío solo si es decorativa).
+    const sinAlt = await page.locator('img:not([alt])').count();
+    expect(sinAlt).toBe(0);
+  });
+
+  test(`accesibilidad (axe, WCAG 2.2 AA): ${ruta}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(ruta);
+    const res = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+    const graves = res.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+    expect(graves.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).slice(0, 3).join(', ')}`)).toEqual([]);
+  });
+}
+
+test('sin desborde horizontal en 9 anchos', async ({ page }) => {
+  test.setTimeout(240_000);
+  const fallas: string[] = [];
+  for (const w of ANCHOS) {
+    await page.setViewportSize({ width: w, height: 900 });
+    for (const ruta of PAGINAS) {
+      await page.goto(ruta);
+      const desborde = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      if (desborde > 0) fallas.push(`${ruta} @${w}: ${desborde}px`);
+    }
+  }
+  expect(fallas).toEqual([]);
+});
+
+test('404 propia con enlaces útiles', async ({ page }) => {
+  const r = await page.goto('/no-existe/');
+  expect(r?.status()).toBe(404);
+  await expect(page.locator('h1')).toContainText('no está aquí');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+});
+
+test('robots y sitemap', async ({ request }) => {
+  const robots = await (await request.get('/robots.txt')).text();
+  expect(robots).toContain('Sitemap:');
+  const sm = await (await request.get('/sitemap-0.xml')).text();
+  expect(sm).toContain('/servicios/diseno-web/');
+  expect(sm).not.toContain('/enviado/');
+});
+
+test('menú móvil: abre, enfoca y cierra con Escape', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const btn = page.locator('button[aria-controls]').first();
+  await expect(btn).toHaveAttribute('aria-expanded', 'false');
+  await btn.click();
+  await expect(btn).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.getByRole('link', { name: 'Servicios' }).first()).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(btn).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('enlace para saltar al contenido', async ({ page }) => {
+  await page.goto('/');
+  await page.keyboard.press('Tab');
+  const skip = page.locator('a.skip');
+  await expect(skip).toBeFocused();
+  await expect(skip).toHaveAttribute('href', '#contenido');
+});
+
+test.describe('formulario de cotización', () => {
+  test('avanza por pasos y valida antes de seguir', async ({ page }) => {
+    await page.goto('/cotizar/?servicio=branding');
+    await expect(page.locator('input[name="servicio"][value="branding"]')).toBeChecked();
+    await expect(page.locator('[data-step="2"]')).toBeHidden();
+    await page.locator('[data-step="1"] [data-next]').click();
+    await expect(page.locator('[data-error="situacion"]')).toContainText('Elige');
+    await expect(page.locator('[data-error="descripcion"]')).not.toBeEmpty();
+    await page.getByText('Estoy empezando').click();
+    await page.getByLabel('Cuéntanos qué tienes en mente').fill('Abrimos una pastelería y necesitamos una identidad completa.');
+    await page.locator('[data-step="1"] [data-next]').click();
+    await expect(page.locator('[data-step="2"]')).toBeVisible();
+    await expect(page.locator('[data-progress]')).toContainText('Paso 2 de 3');
+  });
+
+  test('no simula éxito si el servidor no confirma', async ({ page }) => {
+    await page.route('**/api/cotizar', (r) =>
+      r.fulfill({ status: 503, contentType: 'application/json', body: '{"ok":false,"codigo":"no-configurado"}' }),
+    );
+    await page.goto('/cotizar/');
+    await page.getByText('Sitio web', { exact: true }).click();
+    await page.getByText('Tengo marca, necesito sitio').click();
+    await page.getByLabel('Cuéntanos qué tienes en mente').fill('Necesitamos un sitio con secciones para una constructora.');
+    await page.locator('[data-step="1"] [data-next]').click();
+    await page.getByLabel('Nombre del negocio o proyecto').fill('Constructora Prueba');
+    await page.locator('[data-step="2"] [data-next]').click();
+    await page.getByLabel('Tu nombre').fill('Ana');
+    await page.getByLabel('Correo', { exact: true }).and(page.locator('input[type=email]')).fill('ana@ejemplo.cl');
+    await page.locator('input[name="acepta"]').check();
+    await page.waitForTimeout(3100); // tiempo mínimo antispam
+    await page.getByRole('button', { name: /Enviar cotización/ }).click();
+    await expect(page.locator('[data-status]')).toContainText('no se envió');
+    await expect(page).toHaveURL(/\/cotizar\/$/);
+  });
+
+  test('con confirmación del servidor lleva a la página de recibido', async ({ page }) => {
+    let cuerpo: Record<string, unknown> = {};
+    await page.route('**/api/cotizar', async (r) => {
+      cuerpo = JSON.parse(r.request().postData() || '{}');
+      await r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true,"codigo":"enviado"}' });
+    });
+    await page.goto('/contacto/');
+    await page.getByLabel('Tu consulta').fill('¿Trabajan con negocios de regiones? Somos de Temuco.');
+    await page.getByLabel('Tu nombre').fill('Luis');
+    await page.getByLabel('Correo', { exact: true }).and(page.locator('input[type=email]')).fill('luis@ejemplo.cl');
+    await page.locator('input[name="acepta"]').check();
+    await page.waitForTimeout(3100);
+    await page.getByRole('button', { name: /Enviar consulta/ }).click();
+    await expect(page).toHaveURL(/\/contacto\/enviado\/$/);
+    expect(cuerpo.tipo).toBe('consulta');
+    expect(cuerpo.sitio_web_empresa).toBe('');
+  });
+});
+
+test('figura 3D: no se carga con movimiento reducido', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.waitForTimeout(1500);
+  await expect(page.locator('[data-figura="hero"]')).not.toHaveClass(/is-3d/);
+  await expect(page.locator('[data-figura="hero"] img').first()).toBeVisible();
+});
+
+test('figura 3D: se activa con WebGL y no deja errores', async ({ page }) => {
+  const errores: string[] = [];
+  page.on('pageerror', (e) => errores.push(e.message));
+  page.on('console', (m) => m.type() === 'error' && errores.push(m.text()));
+  await page.goto('/');
+  await expect(page.locator('[data-figura="hero"]')).toHaveClass(/is-3d/, { timeout: 10_000 });
+  expect(errores).toEqual([]);
+});

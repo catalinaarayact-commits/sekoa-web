@@ -1,0 +1,76 @@
+---
+/** Encabezado de páginas interiores: migas, título grande y bajada. */
+interface Props {
+  title: string;
+  lead?: string;
+  crumbs?: { name: string; path: string }[];
+  id?: string;
+}
+const { title, lead, crumbs = [], id = 'titulo' } = Astro.props;
+---
+<header class="ph">
+  <div class="wrap ph__in">
+    {
+      crumbs.length > 0 && (
+        <nav aria-label="Ruta" class="ph__crumbs label">
+          <ol role="list">
+            {crumbs.map((c, i) => (
+              <li>
+                {i < crumbs.length - 1 ? <a href={c.path}>{c.name}</a> : <span aria-current="page">{c.name}</span>}
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
+    <h1 id={id} class="ph__title display"><Fragment set:html={title} /></h1>
+    {lead && <p class="lead ph__lead">{lead}</p>}
+    <slot />
+  </div>
+</header>
+<style>
+  .ph {
+    border-bottom: 1px solid var(--c-negro);
+  }
+  .ph__in {
+    padding-block: var(--s-8) var(--s-7);
+    display: grid;
+    gap: var(--s-5);
+  }
+  .ph__crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+  }
+  .ph__crumbs li + li::before {
+    content: '/';
+    margin-right: var(--s-2);
+    color: var(--c-linea);
+  }
+  .ph__crumbs a {
+    text-decoration: none;
+  }
+  .ph__crumbs a:hover {
+    text-decoration: underline;
+  }
+  .ph__title {
+    max-width: 16ch;
+  }
+  .ph__title :global(.serif) {
+    font-size: 0.94em;
+  }
+  @media (min-width: 900px) {
+    .ph__in {
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      align-items: end;
+      column-gap: var(--col-gap);
+    }
+    .ph__crumbs,
+    .ph__title {
+      grid-column: 1 / -1;
+    }
+    .ph__lead {
+      grid-column: 2;
+    }
+  }
+</style>

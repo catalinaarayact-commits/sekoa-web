@@ -1,0 +1,487 @@
+---
+import { getCollection, getEntries } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Figura3D from '../../components/Figura3D.astro';
+import Icon from '../../components/Icon.astro';
+import Arrow from '../../components/Arrow.astro';
+import Faq from '../../components/Faq.astro';
+import Cierre from '../../components/Cierre.astro';
+import BrowserFrame from '../../components/BrowserFrame.astro';
+import Pendiente from '../../components/Pendiente.astro';
+import { breadcrumbLd, serviceLd, faqLd } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  // Solo los servicios disponibles tienen página. Los "proximamente" quedan preparados en el contenido.
+  const servicios = await getCollection('servicios', (s) => s.data.estado === 'disponible');
+  return servicios.map((s) => ({ params: { id: s.id }, props: { s } }));
+}
+
+const { s } = Astro.props;
+const d = s.data;
+const complementarios = (await getEntries(d.complementarios)).filter((c) => c && c.data.estado === 'disponible');
+const proyectos = (await getEntries(d.proyectos)).filter((p) => p && !p.data.borrador);
+const siteUrl = Astro.site!;
+const path = `/servicios/${s.id}/`;
+const crumbs = [
+  { name: 'Inicio', path: '/' },
+  { name: 'Servicios', path: '/servicios/' },
+  { name: d.titulo, path },
+];
+const ld: Record<string, unknown>[] = [breadcrumbLd(crumbs, siteUrl), serviceLd({ titulo: d.titulo, descripcion: d.descripcion, path }, siteUrl)];
+if (d.preguntas.length) ld.push(faqLd(d.preguntas));
+---
+<Base title={d.seoTitulo} description={d.descripcion} jsonLd={ld} serif={false}>
+  <Pendiente nota={d.pendiente} />
+
+  <header class="sh">
+    <div class="wrap sh__in">
+      <div class="sh__text">
+        <nav aria-label="Ruta" class="label sh__crumbs">
+          <a href="/">Inicio</a> / <a href="/servicios/">Servicios</a> / <span aria-current="page">{d.nombreCorto}</span>
+        </nav>
+        <p class="label sh__kicker">{d.titulo}</p>
+        <h1 class="display sh__title">{d.titular}</h1>
+        <p class="lead">{d.intro}</p>
+        <div class="sh__actions">
+          <a class="btn" href={`/cotizar/?servicio=${s.id}`}>Cotizar este servicio <Arrow /></a>
+          <a class="link" href="#alcance">Ver qué incluye</a>
+        </div>
+      </div>
+      <div class="sh__stage">
+        <Figura3D id={`svc-${s.id}`} poses={[d.pose]} start={d.pose} label="" eager />
+      </div>
+    </div>
+  </header>
+
+  {
+    d.problemas.length > 0 && (
+      <section class="section" aria-labelledby="problemas">
+        <div class="wrap two">
+          <h2 id="problemas">Qué resuelve</h2>
+          <ul role="list" class="probs">
+            {d.problemas.map((p) => (
+              <li>
+                <Icon name="15_equis_caligrafica" width={36} />
+                <span>{p}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section band-paper" aria-labelledby="para-quien">
+    <div class="wrap pq">
+      <div>
+        <h2 id="para-quien">Para quién es</h2>
+        <ul role="list" class="pq__list">
+          {d.paraQuien.map((p) => <li>{p}</li>)}
+        </ul>
+      </div>
+      {
+        d.beneficios.length > 0 && (
+          <div class="pq__ben">
+            <h2 class="visually-hidden">Beneficios</h2>
+            {d.beneficios.map((b) => (
+              <div>
+                <h3>{b.titulo}</h3>
+                <p>{b.texto}</p>
+              </div>
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  {
+    d.modalidades.length > 0 && (
+      <section class="section" aria-labelledby="modalidades">
+        <div class="wrap">
+          <h2 id="modalidades" class="sec-t">Modalidades</h2>
+          <div class="mods" role="list">
+            {d.modalidades.map((m) => (
+              <div class="mods__row" role="listitem">
+                <h3>{m.nombre}</h3>
+                <p class="mods__who">{m.paraQuien}</p>
+                <p class="muted">{m.texto}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section id="alcance" class="section rule-top" aria-labelledby="alcance-t">
+    <div class="wrap">
+      <h2 id="alcance-t" class="sec-t">Alcance</h2>
+      <div class="scope">
+        <div>
+          <h3 class="label">Incluye</h3>
+          <ul role="list" class="scope__list">
+            {
+              d.incluye.map((i) => (
+                <li>
+                  <Icon name="13_check" width={28} />
+                  <span>{i}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        {
+          d.noIncluye.length > 0 && (
+            <div>
+              <h3 class="label">No incluye</h3>
+              <ul role="list" class="scope__list scope__list--no">
+                {d.noIncluye.map((i) => (
+                  <li>
+                    <Icon name="14_equis" width={28} />
+                    <span>{i}</span>
+                  </li>
+                ))}
+              </ul>
+              <p class="small muted scope__note">Si necesitas algo de esto, lo conversamos y lo dejamos por escrito en la cotización.</p>
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  {
+    d.proceso.length > 0 && (
+      <section class="section band-paper" aria-labelledby="proceso-t">
+        <div class="wrap two">
+          <h2 id="proceso-t">Cómo se desarrolla</h2>
+          <ol role="list" class="steps">
+            {d.proceso.map((p) => (
+              <li>
+                <h3>{p.titulo}</h3>
+                <p class="muted">{p.texto}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="band-black section" aria-label="Qué aportas y qué recibes">
+    <div class="wrap ar">
+      <div>
+        <h2>Lo que necesitamos de ti</h2>
+        <ul role="list" class="ar__list">{d.aportaCliente.map((a) => <li>{a}</li>)}</ul>
+      </div>
+      <div>
+        <h2>Lo que recibes al terminar</h2>
+        <ul role="list" class="ar__list">{d.recibes.map((a) => <li>{a}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  {
+    proyectos.length > 0 && (
+      <section class="section" aria-labelledby="ejemplos">
+        <div class="wrap">
+          <h2 id="ejemplos" class="sec-t">Trabajos relacionados</h2>
+          <div class="ex">
+            {proyectos.map((p) => (
+              <a class="ex__item" href={`/proyectos/${p!.id}/`}>
+                {p!.data.escritorio[0] && (
+                  <BrowserFrame src={p!.data.escritorio[0].src} alt={p!.data.escritorio[0].alt} url={p!.data.url} sizes="(min-width: 900px) 45vw, 100vw" />
+                )}
+                <span class="ex__name">{p!.data.titulo}</span>
+                <span class="label">{p!.data.rubro}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    d.preguntas.length > 0 && (
+      <section class="section rule-top" aria-labelledby="faq-s">
+        <div class="wrap two">
+          <h2 id="faq-s">Preguntas frecuentes</h2>
+          <Faq items={d.preguntas} />
+        </div>
+      </section>
+    )
+  }
+
+  {
+    complementarios.length > 0 && (
+      <section class="section band-paper" aria-labelledby="comp">
+        <div class="wrap two">
+          <h2 id="comp">Se complementa con</h2>
+          <ul role="list" class="comp">
+            {complementarios.map((c) => (
+              <li>
+                <a href={`/servicios/${c!.id}/`}>
+                  <Icon name={c!.data.icono} width={40} />
+                  <span>
+                    <strong>{c!.data.titulo}</strong>
+                    <span class="small muted">{c!.data.resumen}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <Cierre />
+</Base>
+
+<style>
+  .sh {
+    border-bottom: 1px solid var(--c-negro);
+  }
+  .sh__in {
+    display: grid;
+  }
+  .sh__text {
+    padding-block: var(--s-7);
+    display: grid;
+    gap: var(--s-5);
+    justify-items: start;
+  }
+  .sh__crumbs a {
+    text-decoration: none;
+  }
+  .sh__title {
+    max-width: 15ch;
+    font-size: var(--t-h1);
+  }
+  .sh__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-4) var(--s-6);
+    align-items: center;
+  }
+  .sh__stage {
+    position: relative;
+    height: 22rem;
+    margin-inline: calc(-1 * var(--gutter));
+    border-top: 1px solid var(--c-negro);
+    background: var(--c-papel);
+  }
+  .sh__stage :global(.fig) {
+    position: absolute;
+    inset: 0;
+  }
+  @media (min-width: 900px) {
+    .sh__in {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+    .sh__text {
+      padding: var(--s-8) var(--s-6) var(--s-7) 0;
+      border-right: 1px solid var(--c-negro);
+    }
+    .sh__stage {
+      height: auto;
+      margin: 0 calc(-1 * var(--gutter)) 0 0;
+      border-top: 0;
+    }
+  }
+
+  .sec-t {
+    margin-bottom: var(--s-6);
+  }
+  .two {
+    display: grid;
+    gap: var(--s-6) var(--col-gap);
+  }
+  @media (min-width: 900px) {
+    .two {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    }
+    .two > h2 {
+      position: sticky;
+      top: 7rem;
+      align-self: start;
+    }
+  }
+  .probs li {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: var(--s-4);
+    align-items: start;
+    padding-block: var(--s-5);
+    border-top: 1px solid var(--c-linea);
+    font-size: var(--t-lead);
+    line-height: 1.35;
+  }
+  .probs li:first-child {
+    border-top-color: var(--c-negro);
+  }
+
+  .pq {
+    display: grid;
+    gap: var(--s-7) var(--col-gap);
+  }
+  .pq__list {
+    margin-top: var(--s-5);
+  }
+  .pq__list li {
+    padding-block: var(--s-3);
+    border-bottom: 1px solid var(--c-linea);
+  }
+  .pq__ben {
+    display: grid;
+    gap: var(--s-6);
+  }
+  .pq__ben h3 {
+    font-size: var(--t-h3);
+    margin-bottom: var(--s-2);
+  }
+  .pq__ben p {
+    color: var(--muted);
+    max-width: 46ch;
+  }
+  @media (min-width: 900px) {
+    .pq {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+    .pq__ben {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .mods {
+    border-top: 1px solid var(--c-negro);
+  }
+  .mods__row {
+    display: grid;
+    gap: var(--s-2) var(--col-gap);
+    padding-block: var(--s-6);
+    border-bottom: 1px solid var(--c-linea);
+  }
+  .mods__row h3 {
+    font-size: var(--t-h2);
+  }
+  .mods__who {
+    font-weight: 500;
+  }
+  @media (min-width: 900px) {
+    .mods__row {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr);
+      align-items: baseline;
+    }
+  }
+
+  .scope {
+    display: grid;
+    gap: var(--s-7) var(--col-gap);
+  }
+  .scope h3 {
+    margin-bottom: var(--s-3);
+  }
+  .scope__list li {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: var(--s-3);
+    padding-block: var(--s-3);
+    border-top: 1px solid var(--c-linea);
+  }
+  .scope__list--no span {
+    color: var(--muted);
+  }
+  .scope__note {
+    margin-top: var(--s-4);
+  }
+  @media (min-width: 900px) {
+    .scope {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+  }
+
+  .steps {
+    counter-reset: st;
+    border-left: 1.5px solid var(--c-negro);
+  }
+  .steps li {
+    counter-increment: st;
+    position: relative;
+    padding: 0 0 var(--s-6) var(--s-6);
+  }
+  .steps li::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: 0.45em;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--c-negro);
+  }
+  .steps li:last-child::before {
+    background: var(--c-burdeos);
+  }
+  .steps h3 {
+    font-size: var(--t-h3);
+  }
+
+  .ar {
+    display: grid;
+    gap: var(--s-7) var(--col-gap);
+  }
+  .ar h2 {
+    font-size: var(--t-h3);
+    margin-bottom: var(--s-4);
+  }
+  .ar__list li {
+    padding-block: var(--s-3);
+    border-top: 1px solid var(--c-linea-oscura);
+  }
+  @media (min-width: 900px) {
+    .ar {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .ex {
+    display: grid;
+    gap: var(--s-7) var(--col-gap);
+  }
+  .ex__item {
+    display: grid;
+    gap: var(--s-2);
+    text-decoration: none;
+  }
+  .ex__name {
+    font-size: var(--t-h3);
+    font-weight: 600;
+    margin-top: var(--s-3);
+  }
+  @media (min-width: 900px) {
+    .ex {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .comp li {
+    border-top: 1px solid var(--c-linea);
+  }
+  .comp a {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: var(--s-4);
+    padding-block: var(--s-5);
+    text-decoration: none;
+  }
+  .comp strong {
+    display: block;
+    font-size: var(--t-h4);
+  }
+  .comp a:hover strong {
+    color: var(--c-burdeos);
+  }
+</style>

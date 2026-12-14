@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Pendiente from '../components/Pendiente.astro';
+import { site } from '../data/site';
+
+const crumbs = [
+  { name: 'Inicio', path: '/' },
+  { name: 'Privacidad', path: '/privacidad/' },
+];
+const actualizado = '14 de diciembre de 2026';
+---
+<Base
+  title="Política de privacidad"
+  description="Qué datos recoge el sitio de Sekoa, para qué los usamos, cuánto tiempo los guardamos y cómo puedes pedir que los corrijamos o eliminemos."
+  serif={false}
+>
+  <Pendiente nota="Borrador para revisión. Falta completar el responsable legal (razón social y RUT) y el correo de contacto. Conviene que lo revise un abogado antes de publicar, en especial por la Ley 21.719 de protección de datos personales." />
+  <PageHead title="Política de privacidad" lead={`Última actualización: ${actualizado}.`} crumbs={crumbs} />
+  <article class="wrap legal">
+    <h2>Quién es responsable</h2>
+    <p>
+      El responsable de los datos que recibe este sitio es {site.legalName ?? 'Sekoa'}, estudio creativo digital con
+      operación en Chile.{site.contact.email && <> Puedes escribirnos a <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.</>}
+    </p>
+
+    <h2>Qué datos recogemos</h2>
+    <p>Solo los que escribes en los formularios de cotización y de contacto:</p>
+    <ul>
+      <li>Tu nombre, correo y, si lo entregas, tu teléfono.</li>
+      <li>El nombre y rubro de tu negocio, y la dirección de tu sitio o perfil si la incluyes.</li>
+      <li>Lo que nos cuentas sobre tu proyecto.</li>
+    </ul>
+    <p>
+      El sitio no usa cookies de publicidad ni herramientas de seguimiento. Para evitar envíos automáticos usamos Cloudflare
+      Turnstile, que analiza señales técnicas del navegador al momento de enviar el formulario.
+    </p>
+
+    <h2>Para qué los usamos</h2>
+    <p>
+      Para responder tu solicitud, preparar una cotización y, si decides trabajar con nosotros, coordinar el proyecto. No los
+      usamos para enviarte publicidad y no los vendemos ni los compartimos con terceros para sus propios fines.
+    </p>
+
+    <h2>Quién más los procesa</h2>
+    <p>Para que el formulario funcione usamos estos proveedores, que procesan los datos solo para prestar su servicio:</p>
+    <ul>
+      <li>Cloudflare, que aloja el sitio y verifica los envíos.</li>
+      <li>Resend, que entrega el correo con tu solicitud a nuestra bandeja.</li>
+    </ul>
+    <p>Estos proveedores pueden almacenar datos fuera de Chile.</p>
+
+    <h2>Cuánto tiempo los guardamos</h2>
+    <p>
+      Guardamos tu solicitud mientras sea necesaria para responderte y, si trabajamos juntos, durante el proyecto y el tiempo
+      que exijan nuestras obligaciones legales. Si no avanzamos, puedes pedirnos que la eliminemos en cualquier momento.
+    </p>
+
+    <h2>Tus derechos</h2>
+    <p>
+      Puedes pedir acceso a tus datos, corregirlos, eliminarlos u oponerte a su uso. Escríbenos
+      {site.contact.email ? <> a <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></> : <> usando el <a href="/contacto/">formulario de contacto</a></>}
+      y te responderemos en un plazo razonable.
+    </p>
+
+    <h2>Cambios</h2>
+    <p>Si cambiamos esta política, actualizaremos la fecha de arriba.</p>
+  </article>
+</Base>
+<style>
+  .legal {
+    max-width: 46rem;
+    padding-bottom: var(--section);
+  }
+  .legal h2 {
+    font-size: var(--t-h3);
+    margin-block: var(--s-7) var(--s-3);
+  }
+  .legal p,
+  .legal li {
+    max-width: 64ch;
+  }
+  .legal p + p,
+  .legal ul + p,
+  .legal p + ul {
+    margin-top: var(--s-3);
+  }
+  .legal ul {
+    padding-left: 1.2em;
+    list-style: disc;
+  }
+  .legal li + li {
+    margin-top: var(--s-2);
+  }
+</style>

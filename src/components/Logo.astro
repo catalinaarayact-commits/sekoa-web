@@ -1,0 +1,27 @@
+---
+/**
+ * Logotipo de Sekoa como SVG en línea (usa currentColor).
+ * Vectorizado desde los PNG oficiales del kit v2 con potrace; coincidencia con el original > 99 %.
+ * Debe validarse contra el maestro vectorial cuando exista (ver docs/pendientes.md).
+ */
+import logo from '../assets/marca/logo.svg?raw';
+import studio from '../assets/marca/logo-studio.svg?raw';
+import sk from '../assets/marca/sk.svg?raw';
+
+interface Props {
+  variant?: 'principal' | 'studio' | 'sk';
+  class?: string;
+  title?: string;
+}
+const { variant = 'principal', class: cls, title = 'Sekoa' } = Astro.props;
+const raw = variant === 'studio' ? studio : variant === 'sk' ? sk : logo;
+const svg = raw.replace(
+  '<svg ',
+  title ? `<svg role="img" aria-label="${title}" focusable="false" ` : '<svg aria-hidden="true" focusable="false" ',
+);
+---
+<span class:list={['logo', cls]} set:html={svg} />
+<style>
+  .logo { display: inline-block; line-height: 0; }
+  .logo :global(svg) { width: 100%; height: auto; }
+</style>

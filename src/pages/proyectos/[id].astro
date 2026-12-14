@@ -1,0 +1,406 @@
+---
+import { getCollection, getEntries } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import BrowserFrame from '../../components/BrowserFrame.astro';
+import PhoneFrame from '../../components/PhoneFrame.astro';
+import Arrow from '../../components/Arrow.astro';
+import Icon from '../../components/Icon.astro';
+import Cierre from '../../components/Cierre.astro';
+import Pendiente from '../../components/Pendiente.astro';
+import { breadcrumbLd } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const all = await getCollection('proyectos', (p) => !p.data.borrador);
+  return all.map((p) => ({ params: { id: p.id }, props: { p, all } }));
+}
+const { p, all } = Astro.props;
+const d = p.data;
+const servicios = (await getEntries(d.servicios)).filter((s) => s && s.data.estado === 'disponible');
+const otros = all.filter((o) => o.id !== p.id).sort((a, b) => a.data.orden - b.data.orden).slice(0, 2);
+const path = `/proyectos/${p.id}/`;
+const crumbs = [
+  { name: 'Inicio', path: '/' },
+  { name: 'Proyectos', path: '/proyectos/' },
+  { name: d.titulo, path },
+];
+const verificado = d.verificadoEl.toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const [primera, ...resto] = d.escritorio;
+const ld = [
+  breadcrumbLd(crumbs, Astro.site!),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: `${d.titulo}: ${d.alcance.join(', ')}`,
+    description: d.descripcion,
+    url: new URL(path, Astro.site!).toString(),
+    creator: { '@id': new URL('/#organizacion', Astro.site!).toString() },
+    ...(d.url ? { sameAs: d.url } : {}),
+    inLanguage: 'es',
+  },
+];
+---
+<Base title={d.seoTitulo} description={d.descripcion} jsonLd={ld} type="article" serif={false}>
+  <Pendiente nota={d.pendiente} />
+
+  <header class="ch">
+    <div class="wrap">
+      <nav aria-label="Ruta" class="label ch__crumbs">
+        <a href="/">Inicio</a> / <a href="/proyectos/">Proyectos</a> / <span aria-current="page">{d.titulo}</span>
+      </nav>
+      {d.tipo === 'conceptual' && <p class="ch__concept">Proyecto conceptual, sin cliente</p>}
+      <h1 class="ch__title">{d.titulo}</h1>
+      <div class="ch__grid">
+        <p class="lead">{d.resumen}</p>
+        <dl class="ch__meta">
+          <div><dt class="label">Rubro</dt><dd>{d.rubro}</dd></div>
+          {d.ubicacion && <div><dt class="label">Ubicación</dt><dd>{d.ubicacion}</dd></div>}
+          <div><dt class="label">Alcance</dt><dd>{d.alcance.join(', ')}</dd></div>
+          {
+            d.url && (
+              <div>
+                <dt class="label">Sitio</dt>
+                <dd>
+                  <a href={d.url} target="_blank" rel="noopener">
+                    {d.url.replace(/^https?:\/\//, '')}
+                    <span class="visually-hidden"> (se abre en otra pestaña)</span>
+                  </a>
+                </dd>
+              </div>
+            )
+          }
+        </dl>
+      </div>
+    </div>
+  </header>
+
+  {
+    primera && (
+      <section class="lead-shot" aria-label="Captura principal">
+        <div class="wrap">
+          <div class="lead-shot__in" style={`max-width:${primera.src.width}px`}>
+            <BrowserFrame src={primera.src} alt={primera.alt} url={d.url} sizes={`(min-width: 1400px) ${Math.min(1300, primera.src.width)}px, 100vw`} widths={[640, 960, 1280, 1600]} loading="eager" fetchpriority="high" />
+          </div>
+          <p class="label cap">{primera.pie}. Captura del sitio publicado.</p>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section" aria-label="El proyecto">
+    <div class="wrap story">
+      <div>
+        <h2 class="label">Contexto</h2>
+        <p>{d.contexto}</p>
+      </div>
+      <div>
+        <h2 class="label">Necesidad</h2>
+        <p>{d.necesidad}</p>
+      </div>
+      <div>
+        <h2 class="label">Solución</h2>
+        <p>{d.solucion}</p>
+      </div>
+    </div>
+  </section>
+
+  {
+    (resto.length > 0 || d.movil.length > 0) && (
+      <section class="band-black section" aria-labelledby="pantallas">
+        <div class="wrap">
+          <div class="screens__head">
+            <h2 id="pantallas">Pantallas</h2>
+            <p class="muted">{d.direccionVisual}</p>
+          </div>
+          <div class="screens">
+            {resto.map((s) => (
+              <figure class="screens__desk">
+                <BrowserFrame src={s.src} alt={s.alt} url={d.url} sizes="(min-width: 900px) 60vw, 100vw" />
+                <figcaption class="label">{s.pie}</figcaption>
+              </figure>
+            ))}
+            {d.movil.map((s) => (
+              <figure class="screens__mob">
+                <PhoneFrame src={s.src} alt={s.alt} />
+                <figcaption class="label">{s.pie}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    d.piezas.length > 0 && (
+      <section class="section" aria-labelledby="piezas">
+        <div class="wrap">
+          <h2 id="piezas" class="sec-t">Piezas para redes</h2>
+          <div class="pieces">
+            {d.piezas.map((s) => (
+              <figure>
+                <Image src={s.src} alt={s.alt} widths={[320, 540, 800]} sizes="(min-width: 900px) 25vw, 50vw" format="webp" quality={80} />
+                <figcaption class="label">{s.pie}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    d.caracteristicas.length > 0 && (
+      <section class="section rule-top" aria-labelledby="carac">
+        <div class="wrap two">
+          <div>
+            <h2 id="carac">Qué tiene el sitio</h2>
+            <p class="small muted">Características revisadas en el sitio publicado el {verificado}.</p>
+          </div>
+          <ul role="list" class="feat">
+            {d.caracteristicas.map((c) => (
+              <li>
+                <Icon name="13_check" width={26} />
+                <span>{c}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section band-paper" aria-label="Siguiente paso">
+    <div class="wrap next">
+      {
+        d.url && (
+          <a class="btn" href={d.url} target="_blank" rel="noopener">
+            Visitar {d.url.replace(/^https?:\/\//, '')} <Arrow />
+            <span class="visually-hidden"> (se abre en otra pestaña)</span>
+          </a>
+        )
+      }
+      {
+        servicios.length > 0 && (
+          <p>
+            Servicio relacionado:{' '}
+            {servicios.map((s, i) => (
+              <>
+                {i > 0 && ', '}
+                <a href={`/servicios/${s!.id}/`}>{s!.data.titulo}</a>
+              </>
+            ))}
+          </p>
+        )
+      }
+    </div>
+  </section>
+
+  {
+    otros.length > 0 && (
+      <section class="section" aria-labelledby="otros">
+        <div class="wrap">
+          <h2 id="otros" class="sec-t">Otros proyectos</h2>
+          <div class="others">
+            {otros.map((o) => (
+              <a href={`/proyectos/${o.id}/`} class="others__item">
+                <Image src={o.data.portada} alt="" widths={[480, 800]} sizes="(min-width: 900px) 40vw, 100vw" format="webp" quality={80} />
+                <span class="others__name">{o.data.titulo}</span>
+                <span class="label">{o.data.rubro}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <Cierre />
+</Base>
+
+<style>
+  .ch {
+    padding-block: var(--s-8) var(--s-7);
+  }
+  .ch__crumbs a {
+    text-decoration: none;
+  }
+  .ch__concept {
+    display: inline-block;
+    margin-top: var(--s-4);
+    padding: var(--s-1) var(--s-3);
+    background: var(--c-amarillo);
+    font-size: var(--t-label);
+    font-weight: 500;
+  }
+  .ch__title {
+    font-size: clamp(3.5rem, 1.5rem + 11vw, 12rem);
+    letter-spacing: -0.045em;
+    font-stretch: 78%;
+    line-height: 0.88;
+    margin-block: var(--s-5) var(--s-6);
+  }
+  .ch__grid {
+    display: grid;
+    gap: var(--s-6) var(--col-gap);
+  }
+  .ch__meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-4) var(--col-gap);
+    border-top: 1px solid var(--c-negro);
+    padding-top: var(--s-4);
+  }
+  .ch__meta dd {
+    margin-top: var(--s-1);
+    font-weight: 500;
+  }
+  @media (min-width: 900px) {
+    .ch__grid {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+      align-items: start;
+    }
+  }
+  .lead-shot .cap {
+    margin-top: var(--s-3);
+  }
+  .story {
+    display: grid;
+    gap: var(--s-6) var(--col-gap);
+  }
+  .story p {
+    font-size: var(--t-lead);
+    line-height: 1.45;
+    margin-top: var(--s-3);
+    max-width: 40ch;
+  }
+  .story > div {
+    border-top: 1px solid var(--c-negro);
+    padding-top: var(--s-4);
+  }
+  @media (min-width: 900px) {
+    .story {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .story > div:nth-child(2) {
+      margin-top: var(--s-8);
+    }
+    .story > div:nth-child(3) {
+      margin-top: var(--s-10);
+    }
+  }
+  .screens__head {
+    display: grid;
+    gap: var(--s-4);
+    margin-bottom: var(--s-7);
+  }
+  .screens__head p {
+    max-width: 52ch;
+  }
+  .screens {
+    display: grid;
+    gap: var(--s-6) var(--col-gap);
+    align-items: end;
+  }
+  .screens :global(.window) {
+    border-color: var(--c-blanco);
+  }
+  .screens :global(.window__bar) {
+    background: var(--c-blanco);
+  }
+  .screens figcaption {
+    margin-top: var(--s-2);
+  }
+  .screens__mob {
+    max-width: 18rem;
+  }
+  @media (min-width: 900px) {
+    .screens__head {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+      align-items: end;
+    }
+    .screens {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .screens__desk {
+      grid-column: span 7;
+    }
+    .screens__desk:nth-of-type(2n) {
+      grid-column: 6 / span 7;
+    }
+    .screens__mob {
+      grid-column: span 3;
+    }
+  }
+  .sec-t {
+    margin-bottom: var(--s-6);
+  }
+  .pieces {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--col-gap);
+  }
+  .pieces figcaption {
+    margin-top: var(--s-2);
+  }
+  @media (min-width: 900px) {
+    .pieces {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .pieces figure:nth-child(2) {
+      margin-top: var(--s-9);
+    }
+  }
+  .two {
+    display: grid;
+    gap: var(--s-6) var(--col-gap);
+  }
+  .two h2 {
+    margin-bottom: var(--s-3);
+  }
+  @media (min-width: 900px) {
+    .two {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    }
+  }
+  .feat li {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: var(--s-3);
+    padding-block: var(--s-3);
+    border-top: 1px solid var(--c-linea);
+  }
+  .next {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-5) var(--s-7);
+    align-items: center;
+  }
+  .others {
+    display: grid;
+    gap: var(--s-6) var(--col-gap);
+  }
+  .others__item {
+    display: grid;
+    gap: var(--s-2);
+    text-decoration: none;
+  }
+  .others__item :global(img) {
+    border: 1.5px solid var(--c-negro);
+    border-radius: var(--r-window);
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+  }
+  .others__name {
+    font-size: var(--t-h2);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    font-stretch: 85%;
+  }
+  @media (min-width: 900px) {
+    .others {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,27 @@
+---
+/**
+ * Aviso interno de contenido pendiente de validar. Solo se muestra en desarrollo
+ * (npm run dev) o si se compila con PUBLIC_MOSTRAR_PENDIENTES=1. Nunca en producción.
+ */
+interface Props {
+  nota?: string;
+}
+const { nota } = Astro.props;
+const show = nota && (import.meta.env.DEV || import.meta.env.PUBLIC_MOSTRAR_PENDIENTES === '1');
+---
+{
+  show && (
+    <aside class="pend" role="note">
+      <strong>Pendiente de validar:</strong> {nota}
+    </aside>
+  )
+}
+<style>
+  .pend {
+    background: var(--c-amarillo);
+    color: var(--c-negro);
+    padding: var(--s-3) var(--gutter);
+    font-size: var(--t-small);
+    border-bottom: 1px solid var(--c-negro);
+  }
+</style>

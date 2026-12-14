@@ -1,0 +1,155 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Arrow from '../../components/Arrow.astro';
+import Cierre from '../../components/Cierre.astro';
+import { breadcrumbLd } from '../../lib/seo';
+
+const proyectos = (await getCollection('proyectos', (p) => !p.data.borrador)).sort((a, b) => a.data.orden - b.data.orden);
+const reales = proyectos.filter((p) => p.data.tipo === 'real');
+const conceptuales = proyectos.filter((p) => p.data.tipo === 'conceptual');
+const crumbs = [
+  { name: 'Inicio', path: '/' },
+  { name: 'Proyectos', path: '/proyectos/' },
+];
+---
+<Base
+  title="Proyectos de diseño web e identidad"
+  description="Casos de estudio de Sekoa con capturas reales: qué necesitaba cada cliente, qué hicimos y cómo se ve el resultado publicado."
+  jsonLd={[breadcrumbLd(crumbs, Astro.site!)]}
+>
+  <PageHead
+    title='Trabajo publicado, <span class="serif">sin retoques.</span>'
+    lead="Cada caso usa capturas reales del sitio publicado. Contamos qué necesitaba el cliente, qué hicimos y qué quedó fuera."
+    crumbs={crumbs}
+  />
+
+  <section class="section" aria-label="Índice de proyectos">
+    <div class="wrap">
+      <ol role="list" class="idx">
+        {
+          reales.map((p) => (
+            <li class="idx__row">
+              <a href={`/proyectos/${p.id}/`} class="idx__link">
+                <span class="idx__thumb">
+                  <Image src={p.data.portada} alt="" widths={[360, 720]} sizes="(min-width: 900px) 28vw, 100vw" format="webp" quality={80} />
+                </span>
+                <span class="idx__name">{p.data.titulo}</span>
+                <span class="idx__meta">
+                  <span>{p.data.rubro}</span>
+                  <span class="muted">{p.data.alcance.join(' · ')}</span>
+                </span>
+                <span class="idx__go" aria-hidden="true">
+                  <Arrow />
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="small muted idx__note">Estamos sumando más casos a medida que los clientes aprueban su publicación.</p>
+    </div>
+  </section>
+
+  {
+    conceptuales.length > 0 && (
+      <section class="section band-paper" aria-labelledby="conc">
+        <div class="wrap">
+          <h2 id="conc">Proyectos conceptuales</h2>
+          <p class="muted">Propuestas propias, sin cliente. No son trabajos encargados.</p>
+          <ul role="list" class="idx">
+            {conceptuales.map((p) => (
+              <li class="idx__row">
+                <a href={`/proyectos/${p.id}/`} class="idx__link">
+                  <span class="idx__name">{p.data.titulo}</span>
+                  <span class="idx__meta">Conceptual · {p.data.rubro}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <Cierre />
+</Base>
+
+<style>
+  .idx {
+    border-top: 1px solid var(--c-negro);
+  }
+  .idx__row {
+    border-bottom: 1px solid var(--c-linea);
+  }
+  .idx__link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--s-4) var(--col-gap);
+    padding-block: var(--s-6);
+    text-decoration: none;
+    align-items: center;
+  }
+  .idx__thumb {
+    grid-column: 1 / -1;
+    border: 1.5px solid var(--c-negro);
+    border-radius: var(--r-window);
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+  }
+  .idx__thumb :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+  .idx__name {
+    font-size: var(--t-display);
+    font-weight: 600;
+    letter-spacing: var(--track-display);
+    font-stretch: var(--stretch-display);
+    line-height: 0.95;
+    transition: color var(--d-fast) var(--ease);
+  }
+  .idx__meta {
+    grid-column: 1;
+    display: grid;
+    gap: var(--s-1);
+    font-size: var(--t-small);
+  }
+  .idx__go {
+    grid-row: 2;
+    grid-column: 2;
+    transition: transform var(--d-mid) var(--ease);
+  }
+  .idx__link:hover .idx__name {
+    color: var(--c-burdeos);
+  }
+  .idx__link:hover .idx__go {
+    transform: translateX(6px);
+  }
+  .idx__note {
+    margin-top: var(--s-5);
+  }
+  @media (min-width: 900px) {
+    .idx__link {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr);
+    }
+    .idx__thumb {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .idx__name {
+      grid-column: 2;
+    }
+    .idx__meta {
+      grid-column: 3;
+      grid-row: 1;
+    }
+    .idx__go {
+      display: none;
+    }
+  }
+</style>

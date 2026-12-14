@@ -1,0 +1,108 @@
+/*
+ * Tokens de diseño de Sekoa.
+ * Fuente: SEKOA Brand Book, edición 01 (diciembre 2026).
+ * Blanco y negro dominan; el burdeos es acento y nunca protagonista por defecto.
+ */
+:root {
+  /* Color: paleta oficial */
+  --c-blanco: #ffffff;
+  --c-negro: #000000;
+  --c-burdeos: #780000;
+  --c-celadon: #7dc4ce;
+  --c-amarillo: #ede7b3;
+  --c-gris: #6f6f71;
+
+  /* Color: derivados funcionales (solo neutros, para líneas y fondos) */
+  --c-linea: #d9d9d9;
+  --c-linea-oscura: #2b2b2b;
+  --c-papel: #f4f4f3;
+  --c-texto-suave: #5b5b5d; /* 6.6:1 sobre blanco */
+  --c-texto-suave-osc: #b4b4b6; /* 9.6:1 sobre negro */
+
+  /* Roles */
+  --bg: var(--c-blanco);
+  --ink: var(--c-negro);
+  --accent: var(--c-burdeos);
+  --muted: var(--c-texto-suave);
+  --rule: var(--c-linea);
+  --focus: var(--c-burdeos);
+  --error: var(--c-burdeos);
+
+  /* Tipografía */
+  --f-sans: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --f-serif: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
+
+  --t-display: clamp(2.75rem, 1.4rem + 5vw, 6.25rem);
+  --t-h1: clamp(2.5rem, 1.7rem + 4vw, 5rem);
+  --t-h2: clamp(2.1rem, 1.5rem + 2.8vw, 3.75rem);
+  --t-h3: clamp(1.4rem, 1.2rem + 0.8vw, 1.875rem);
+  --t-h4: clamp(1.15rem, 1.1rem + 0.3vw, 1.3rem);
+  --t-lead: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+  --t-body: 1.0625rem;
+  --t-small: 0.9375rem;
+  --t-label: 0.8125rem;
+
+  --lh-tight: 0.98;
+  --lh-head: 1.05;
+  --lh-body: 1.55;
+  --track-display: -0.035em;
+  --track-head: -0.02em;
+  --stretch-display: 82%;
+  --stretch-head: 88%;
+
+  /* Espacio: escala de 4 */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+  --s-10: 8rem;
+  --section: clamp(4rem, 2.5rem + 7vw, 9rem);
+  --gutter: clamp(1rem, 0.4rem + 3vw, 3.5rem);
+  --max: 86rem;
+  --measure: 62ch;
+
+  /* Retícula: 12 columnas en escritorio, 4 en móvil */
+  --cols: 4;
+  --col-gap: clamp(1rem, 0.6rem + 1.5vw, 2rem);
+
+  /* Forma */
+  --r-control: 2px;
+  --r-window: 6px;
+  --border: 1px solid var(--ink);
+  --border-soft: 1px solid var(--rule);
+  --shadow: none;
+
+  /* Tamaños táctiles */
+  --hit: 44px;
+
+  /* Movimiento */
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --ease-in: cubic-bezier(0.5, 0, 0.75, 0);
+  --d-fast: 180ms;
+  --d-mid: 450ms;
+  --d-slow: 900ms;
+
+  /* Capas */
+  --z-header: 50;
+  --z-menu: 60;
+  --z-skip: 100;
+}
+
+@media (min-width: 900px) {
+  :root {
+    --cols: 12;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --d-fast: 0ms;
+    --d-mid: 0ms;
+    --d-slow: 0ms;
+  }
+}

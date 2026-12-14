@@ -1,0 +1,94 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Faq from '../components/Faq.astro';
+import Cierre from '../components/Cierre.astro';
+import { preguntasGenerales } from '../data/estudio';
+import { breadcrumbLd, faqLd } from '../lib/seo';
+
+const crumbs = [
+  { name: 'Inicio', path: '/' },
+  { name: 'Preguntas', path: '/preguntas/' },
+];
+const servicios = (await getCollection('servicios', (s) => s.data.estado === 'disponible' && s.data.preguntas.length > 0)).sort(
+  (a, b) => a.data.orden - b.data.orden,
+);
+const todas = [...preguntasGenerales, ...servicios.flatMap((s) => s.data.preguntas)];
+---
+<Base
+  title="Preguntas frecuentes sobre branding y sitios web"
+  description="Respuestas sobre cómo trabajamos: plazos, revisiones, qué necesitas aportar, propiedad de los archivos y del dominio, y cómo se cotiza cada proyecto."
+  jsonLd={[breadcrumbLd(crumbs, Astro.site!), faqLd(todas)]}
+>
+  <PageHead
+    title='Preguntas <span class="serif">frecuentes</span>'
+    lead="Lo que más nos preguntan antes de empezar. Si tu duda no está aquí, escríbela en la cotización y te respondemos."
+    crumbs={crumbs}
+  />
+  <div class="wrap pq">
+    <nav class="pq__nav" aria-label="Temas">
+      <ul role="list">
+        <li><a href="#generales">Generales</a></li>
+        {servicios.map((s) => <li><a href={`#${s.id}`}>{s.data.nombreCorto}</a></li>)}
+      </ul>
+    </nav>
+    <div class="pq__body">
+      <section aria-labelledby="generales" class="pq__sec">
+        <h2 id="generales">Generales</h2>
+        <Faq items={preguntasGenerales} />
+      </section>
+      {
+        servicios.map((s) => (
+          <section aria-labelledby={s.id} class="pq__sec">
+            <h2 id={s.id}>{s.data.titulo}</h2>
+            <Faq items={s.data.preguntas} />
+            <p class="small"><a href={`/servicios/${s.id}/`}>Ver el servicio completo</a></p>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+  <Cierre />
+</Base>
+<style>
+  .pq {
+    display: grid;
+    gap: var(--s-6) var(--col-gap);
+    padding-bottom: var(--section);
+  }
+  .pq__nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-4);
+  }
+  .pq__nav a {
+    display: inline-flex;
+    min-height: var(--hit);
+    align-items: center;
+    font-weight: 500;
+  }
+  .pq__sec + .pq__sec {
+    margin-top: var(--s-9);
+  }
+  .pq__sec h2 {
+    margin-bottom: var(--s-4);
+    scroll-margin-top: 6rem;
+  }
+  .pq__sec .small {
+    margin-top: var(--s-4);
+  }
+  @media (min-width: 900px) {
+    .pq {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    }
+    .pq__nav {
+      position: sticky;
+      top: 6rem;
+      align-self: start;
+    }
+    .pq__nav ul {
+      flex-direction: column;
+    }
+  }
+</style>

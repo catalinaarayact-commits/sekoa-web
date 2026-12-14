@@ -1,0 +1,377 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Figura3D from '../components/Figura3D.astro';
+import BrowserFrame from '../components/BrowserFrame.astro';
+import ServiciosLista from '../components/ServiciosLista.astro';
+import ProyectoDestacado from '../components/ProyectoDestacado.astro';
+import Proceso from '../components/Proceso.astro';
+import Faq from '../components/Faq.astro';
+import Cierre from '../components/Cierre.astro';
+import Icon from '../components/Icon.astro';
+import ovalo from '../assets/iconos/09_ovalo_gestual_burdeos.png';
+import Arrow from '../components/Arrow.astro';
+import { diferencias, preguntasGenerales } from '../data/estudio';
+import { faqLd } from '../lib/seo';
+
+const proyectos = (await getCollection('proyectos', (p) => !p.data.borrador)).sort((a, b) => a.data.orden - b.data.orden);
+const destacado = proyectos[0];
+const faq = preguntasGenerales.slice(0, 5);
+---
+<Base
+  title="Sekoa · Marcas, sitios web y presencia digital para pymes"
+  description="Estudio creativo digital en Chile. Diseñamos identidades visuales, sitios web y presencia digital para pymes y emprendimientos, con alcance claro desde el inicio."
+  jsonLd={[faqLd(faq)]}
+>
+  <!-- Portada -->
+  <section class="hero" aria-labelledby="hero-titulo">
+    <div class="wrap hero__in">
+      <div class="hero__text">
+        <p class="label hero__kicker">Estudio creativo digital · Chile</p>
+        <h1 id="hero-titulo" class="display hero__title">
+          Marcas y sitios web para pymes que quieren verse <span class="serif">como trabajan.</span>
+        </h1>
+        <div class="hero__foot">
+          <p class="hero__lede">
+            Diseñamos la identidad visual, el sitio web y la presencia digital de negocios pequeños en Chile. Te
+            decimos qué incluye cada trabajo antes de empezar y te entregamos todo listo para usar.
+          </p>
+          <div class="hero__actions">
+            <a class="btn" href="/cotizar/">Pedir una cotización <Arrow /></a>
+            <a class="link" href="/proyectos/">Ver proyectos</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__stage">
+        {
+          destacado && destacado.data.escritorio[0] && (
+            <a class="hero__win" href={`/proyectos/${destacado.id}/`}>
+              <BrowserFrame
+                src={destacado.data.escritorio[0].src}
+                alt={destacado.data.escritorio[0].alt}
+                url={destacado.data.url}
+                sizes="(min-width: 900px) 24vw, 60vw"
+                widths={[400, 640, 960]}
+                loading="eager"
+              />
+              <span class="hero__win-cap label">Proyecto real: {destacado.data.titulo}</span>
+            </a>
+          )
+        }
+        <Figura3D
+          id="hero"
+          class="hero__fig"
+          poses={['01_frontal_neutro', '28_transformacion_compacta', '29_transformacion_vertical', '30_transformacion_puente', '33_transformacion_circular']}
+          start="01_frontal_neutro"
+          offsetX={-0.9}
+          label="El personaje de Sekoa, una figura negra sin rostro, de pie."
+          eager
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Qué es Sekoa -->
+  <section class="intro section" aria-labelledby="intro-titulo">
+    <div class="wrap intro__in">
+      <h2 id="intro-titulo" class="label">Qué es Sekoa</h2>
+      <p class="intro__text">
+        Sekoa es un estudio creativo digital. Trabajamos con pymes, emprendimientos y profesionales independientes que
+        necesitan verse profesionales y ser{' '}
+        <span class="intro__mark">fáciles de encontrar<span class="intro__oval" aria-hidden="true" style={`--oval:url(${ovalo.src})`} /></span>:
+        diseñamos su identidad, construimos su sitio web y ordenamos cómo aparecen en internet, sin separar la estética de
+        lo que tiene que funcionar.
+      </p>
+      <a class="link" href="/estudio/">Conoce el estudio <Arrow /></a>
+    </div>
+  </section>
+
+  <!-- Servicios -->
+  <section class="section rule-top" aria-labelledby="servicios-titulo">
+    <div class="wrap">
+      <header class="sec-head">
+        <h2 id="servicios-titulo">Lo que hacemos</h2>
+        <p class="lead">Cada servicio puede ir por separado o como parte de un mismo proyecto. Te decimos qué incluye y qué recibes antes de empezar.</p>
+      </header>
+      <ServiciosLista />
+    </div>
+  </section>
+
+  <!-- Proyectos -->
+  <section class="band-black section" aria-labelledby="proyectos-titulo">
+    <div class="wrap">
+      <header class="sec-head sec-head--split">
+        <h2 id="proyectos-titulo">Proyectos</h2>
+        <p class="lead">Trabajos publicados, con capturas reales de cada sitio. Mostramos lo que hicimos y nada más.</p>
+      </header>
+      {proyectos.map((p, i) => <ProyectoDestacado p={p} flip={i % 2 === 1} />)}
+      <a class="btn btn--ghost" href="/proyectos/">Todos los proyectos <Arrow /></a>
+    </div>
+  </section>
+
+  <!-- Proceso -->
+  <section class="section" aria-labelledby="proceso-titulo">
+    <div class="wrap">
+      <header class="sec-head sec-head--split">
+        <h2 id="proceso-titulo">Cómo trabajamos</h2>
+        <p class="lead">Del primer mensaje a la entrega, en ocho etapas. Sabes en cuál estamos y qué viene después.</p>
+      </header>
+      <Proceso />
+    </div>
+  </section>
+
+  <!-- Diferencias -->
+  <section class="dif section band-paper" aria-labelledby="dif-titulo">
+    <div class="wrap dif__in">
+      <h2 id="dif-titulo" class="dif__title">Por qué trabajar con un estudio pequeño, a propósito.</h2>
+      <ul role="list" class="dif__list">
+        {
+          diferencias.map((d) => (
+            <li>
+              <Icon name="13_check" width={44} class="dif__icon" />
+              <h3>{d.titulo}</h3>
+              <p>{d.texto}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Preguntas -->
+  <section class="section" aria-labelledby="faq-titulo">
+    <div class="wrap faq-home">
+      <div>
+        <h2 id="faq-titulo">Preguntas antes de cotizar</h2>
+        <a class="link" href="/preguntas/">Ver todas las preguntas <Arrow /></a>
+      </div>
+      <Faq items={faq} />
+    </div>
+  </section>
+
+  <Cierre />
+</Base>
+
+<style>
+  /* Portada */
+  .hero {
+    border-bottom: 1px solid var(--c-negro);
+  }
+  .hero__in {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero__text {
+    padding-block: var(--s-7) var(--s-6);
+    display: grid;
+    gap: var(--s-6);
+    align-content: space-between;
+  }
+  .hero__title {
+    max-width: 14ch;
+  }
+  .hero__title .serif {
+    font-size: 0.94em;
+    letter-spacing: -0.035em;
+  }
+  .hero__foot {
+    display: grid;
+    gap: var(--s-5);
+  }
+  .hero__lede {
+    max-width: 44ch;
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-4) var(--s-6);
+  }
+  .hero__stage {
+    position: relative;
+    min-height: 22rem;
+    margin-inline: calc(-1 * var(--gutter));
+    border-top: 1px solid var(--c-negro);
+    overflow: hidden;
+  }
+  .hero__win {
+    position: absolute;
+    top: 8%;
+    right: 6%;
+    width: 58%;
+    text-decoration: none;
+    z-index: 0;
+    transition: transform var(--d-mid) var(--ease);
+  }
+  .hero__win:hover {
+    transform: translateY(-4px);
+  }
+  .hero__win :global(img) {
+    filter: grayscale(1) contrast(1.05);
+    transition: filter var(--d-mid) var(--ease);
+  }
+  .hero__win:hover :global(img) {
+    filter: none;
+  }
+  .hero__win-cap {
+    display: block;
+    margin-top: var(--s-2);
+    text-align: right;
+  }
+  .hero__fig {
+    position: absolute !important;
+    inset: 0;
+    z-index: 1;
+    pointer-events: auto;
+  }
+  @media (min-width: 900px) {
+    .hero__in {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      min-height: min(calc(100svh - 4.25rem), 54rem);
+    }
+    .hero__text {
+      padding: var(--s-8) var(--s-6) var(--s-6) 0;
+      border-right: 1px solid var(--c-negro);
+    }
+    .hero__foot {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+    }
+    .hero__actions {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .hero__stage {
+      margin: 0 calc(-1 * var(--gutter)) 0 0;
+      border-top: 0;
+      min-height: 0;
+    }
+    .hero__win {
+      top: 10%;
+      right: 8%;
+      width: 64%;
+    }
+  }
+
+  /* Intro */
+  .intro__in {
+    display: grid;
+    gap: var(--s-5);
+  }
+  .intro__text {
+    font-size: clamp(1.6rem, 1.1rem + 2.2vw, 3rem);
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    font-weight: 450;
+    max-width: 30ch;
+  }
+  .intro__mark {
+    position: relative;
+    isolation: isolate;
+    white-space: nowrap;
+  }
+  .intro__oval {
+    background: var(--oval) center / 100% 100% no-repeat;
+    position: absolute;
+    left: -6%;
+    top: -34%;
+    width: 112%;
+    height: 175%;
+    transform: rotate(4deg);
+    z-index: -1;
+    max-width: none;
+    pointer-events: none;
+  }
+  @media (min-width: 900px) {
+    .intro__in {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+      column-gap: var(--col-gap);
+    }
+    .intro__in > :last-child {
+      grid-column: 2;
+    }
+  }
+
+  /* Encabezados de sección */
+  .sec-head {
+    display: grid;
+    gap: var(--s-4);
+    margin-bottom: var(--s-7);
+  }
+  .sec-head h2 {
+    font-size: var(--t-h1);
+    letter-spacing: -0.035em;
+    font-stretch: 82%;
+    line-height: 0.95;
+  }
+  @media (min-width: 900px) {
+    .sec-head--split {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: end;
+      column-gap: var(--col-gap);
+    }
+  }
+  .band-black .btn--ghost {
+    margin-top: var(--s-6);
+  }
+
+  /* Diferencias */
+  .dif__in {
+    display: grid;
+    gap: var(--s-7) var(--col-gap);
+  }
+  .dif__title {
+    font-size: var(--t-h2);
+    max-width: 14ch;
+  }
+  .dif__list {
+    display: grid;
+    gap: 0;
+    border-top: 1px solid var(--c-negro);
+  }
+  .dif__list li {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    column-gap: var(--s-4);
+    padding-block: var(--s-6);
+    border-bottom: 1px solid var(--c-linea);
+  }
+  .dif__list :global(.dif__icon) {
+    grid-row: span 2;
+    width: 2.4rem;
+  }
+  .dif__list h3 {
+    font-size: var(--t-h3);
+  }
+  .dif__list p {
+    margin-top: var(--s-2);
+    color: var(--muted);
+    max-width: 48ch;
+  }
+  @media (min-width: 900px) {
+    .dif__in {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+    .dif__title {
+      position: sticky;
+      top: 7rem;
+      align-self: start;
+    }
+  }
+
+  /* Preguntas */
+  .faq-home {
+    display: grid;
+    gap: var(--s-6) var(--col-gap);
+  }
+  .faq-home h2 {
+    margin-bottom: var(--s-4);
+    max-width: 12ch;
+  }
+  @media (min-width: 900px) {
+    .faq-home {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    }
+  }
+</style>

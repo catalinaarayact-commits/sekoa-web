@@ -1,0 +1,160 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Figura3D from '../components/Figura3D.astro';
+import Proceso from '../components/Proceso.astro';
+import Icon from '../components/Icon.astro';
+import Cierre from '../components/Cierre.astro';
+import { diferencias } from '../data/estudio';
+import { breadcrumbLd } from '../lib/seo';
+
+const crumbs = [
+  { name: 'Inicio', path: '/' },
+  { name: 'Estudio', path: '/estudio/' },
+];
+const hacemos = [
+  'Identidades visuales: logo, paleta, tipografías y manual de uso.',
+  'Sitios web informativos y comerciales, pensados primero para el celular.',
+  'Recursos para redes sociales con la identidad de tu marca.',
+  'Orden de la presencia digital básica: perfil de Google, enlaces y contacto.',
+];
+const noHacemos = [
+  'Administración mensual de redes sociales.',
+  'Promesas de primeras posiciones en Google o de resultados garantizados.',
+  'Trabajos sin un alcance acordado por escrito.',
+];
+---
+<Base
+  title="Estudio creativo digital para pymes en Chile"
+  description="Sekoa es un estudio creativo digital. Diseñamos identidades, sitios web y presencia digital para pymes y emprendimientos, con alcance claro y archivos ordenados."
+  jsonLd={[breadcrumbLd(crumbs, Astro.site!)]}
+>
+  <PageHead
+    title='Un estudio pequeño para marcas que <span class="serif">están creciendo.</span>'
+    lead="Sekoa diseña la identidad, el sitio web y la presencia digital de pymes, emprendimientos y profesionales en Chile. Trabajamos con alcance claro, comunicación directa y archivos que quedan en tus manos."
+    crumbs={crumbs}
+  />
+
+  <section class="section" aria-labelledby="figura">
+    <div class="wrap fig-row">
+      <Figura3D id="estudio" poses={['01_frontal_neutro', '28_transformacion_compacta', '29_transformacion_vertical', '30_transformacion_puente', '33_transformacion_circular']} start="01_frontal_neutro" label="La figura de Sekoa cambiando de forma" class="fig-row__stage" />
+      <div class="fig-row__text">
+        <h2 id="figura">La figura que se convierte en lo que construimos</h2>
+        <p class="lead">
+          Nuestro personaje no tiene rostro a propósito. No representa a una persona del estudio, sino al trabajo: una forma
+          simple que se estira, se ordena y termina convertida en una marca, una pantalla o una herramienta.
+        </p>
+        <p>
+          Así entendemos el oficio. Partimos de lo que tu negocio ya es y lo transformamos en piezas que se pueden usar todos los
+          días, sin adornos que no aporten.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-paper" aria-labelledby="como">
+    <div class="wrap">
+      <h2 id="como" class="sec-t">Tres compromisos</h2>
+      <ul role="list" class="dif">
+        {
+          diferencias.map((d, i) => (
+            <li>
+              <span class="label">0{i + 1}</span>
+              <h3>{d.titulo}</h3>
+              <p>{d.texto}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="hacemos">
+    <div class="wrap two">
+      <div>
+        <h2 id="hacemos">Qué hacemos</h2>
+        <ul role="list" class="list">
+          {hacemos.map((t) => <li><Icon name="13_check" width={24} /><span>{t}</span></li>)}
+        </ul>
+      </div>
+      <div>
+        <h2>Qué no hacemos</h2>
+        <ul role="list" class="list">
+          {noHacemos.map((t) => <li><Icon name="14_equis" width={24} /><span>{t}</span></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section rule-top" aria-labelledby="proceso">
+    <div class="wrap">
+      <h2 id="proceso" class="sec-t">El proceso, etapa por etapa</h2>
+      <Proceso />
+    </div>
+  </section>
+  <Cierre />
+</Base>
+
+<style>
+  .fig-row {
+    display: grid;
+    gap: var(--s-6) var(--col-gap);
+    align-items: center;
+  }
+  :global(.fig-row__stage) {
+    min-height: 22rem;
+  }
+  .fig-row__text h2 {
+    margin-bottom: var(--s-4);
+  }
+  .fig-row__text p + p {
+    margin-top: var(--s-4);
+    max-width: 56ch;
+  }
+  @media (min-width: 900px) {
+    .fig-row {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+    :global(.fig-row__stage) {
+      min-height: 32rem;
+    }
+  }
+  .sec-t {
+    margin-bottom: var(--s-6);
+  }
+  .dif {
+    display: grid;
+    gap: var(--s-6) var(--col-gap);
+  }
+  .dif li {
+    border-top: 1px solid var(--c-negro);
+    padding-top: var(--s-4);
+  }
+  .dif h3 {
+    margin-block: var(--s-3) var(--s-2);
+  }
+  @media (min-width: 900px) {
+    .dif {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .two {
+    display: grid;
+    gap: var(--s-8) var(--col-gap);
+  }
+  .two h2 {
+    margin-bottom: var(--s-5);
+  }
+  @media (min-width: 900px) {
+    .two {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .list li {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: var(--s-3);
+    padding-block: var(--s-3);
+    border-top: 1px solid var(--c-linea);
+  }
+</style>
