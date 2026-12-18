@@ -10,3 +10,4 @@ test-results/
 playwright-report/
 docs/capturas/*.tmp
 docs/informes/lighthouse/*.json
+scripts/referencias/salida/

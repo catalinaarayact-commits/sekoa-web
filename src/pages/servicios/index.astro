@@ -1,11 +1,18 @@
 ---
+/**
+ * Catálogo completo de servicios: cada servicio con su descripción, lo que resuelve, para quién es,
+ * modalidades, qué incluye y qué no, todo visible y uno tras otro. Índice lateral fijo en escritorio
+ * y barra de anclas en celular. Las páginas de cada servicio agregan proceso, preguntas y proyectos.
+ */
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
-import Pose from '../../components/Pose.astro';
 import Icon from '../../components/Icon.astro';
 import Arrow from '../../components/Arrow.astro';
 import Cierre from '../../components/Cierre.astro';
+import Pendiente from '../../components/Pendiente.astro';
+import ServicioVisual from '../../components/ServicioVisual.astro';
+import { colorServicio } from '../../data/referencias';
 import { breadcrumbLd } from '../../lib/seo';
 
 const all = (await getCollection('servicios')).sort((a, b) => a.data.orden - b.data.orden);
@@ -24,161 +31,429 @@ const crumbs = [
 >
   <PageHead
     title='Servicios con alcance <span class="serif">por escrito.</span>'
-    lead="Diseño, identidad y presencia digital para negocios pequeños. En cada servicio te contamos qué resuelve, qué incluye, qué no y qué necesitas aportar."
+    lead="Todos los servicios en una sola página: qué resuelve cada uno, para quién es, en qué modalidades viene, qué incluye y qué no. Sin precios publicados: te cotizamos según tu caso."
     crumbs={crumbs}
   />
 
-  <section class="section" aria-label="Servicios disponibles">
-    <div class="wrap">
-      {
-        disponibles.map((s, i) => (
-          <article class:list={['sv', { 'sv--flip': i % 2 === 1 }]} aria-labelledby={`sv-${s.id}`}>
-            <div class="sv__art" aria-hidden="true">
-              <Pose name={s.data.pose} width={300} />
-              <Icon name={s.data.icono} width={64} class="sv__icon" />
-            </div>
-            <div class="sv__body">
-              <h2 id={`sv-${s.id}`} class="sv__title">
-                <a href={`/servicios/${s.id}/`}>{s.data.titulo}</a>
-              </h2>
-              <p class="sv__titular serif">{s.data.titular}</p>
-              <p class="sv__sum">{s.data.resumen}</p>
-              {s.data.modalidades.length > 0 && (
-                <ul role="list" class="sv__mods" aria-label="Modalidades">
-                  {s.data.modalidades.map((m) => (
-                    <li>
-                      <strong>{m.nombre}.</strong> {m.paraQuien}
-                    </li>
-                  ))}
-                </ul>
-              )}
-              <a class="link" href={`/servicios/${s.id}/`}>
-                Ver qué incluye<span class="visually-hidden"> {s.data.titulo}</span> <Arrow />
+  <div class="wrap cat-layout">
+    <nav class="cat-idx" aria-label="Índice de servicios">
+      <p class="label cat-idx__t">En esta página</p>
+      <ol role="list">
+        {
+          disponibles.map((s, i) => (
+            <li>
+              <a href={`#${s.id}`} class={`c-${colorServicio[s.id]}`}>
+                <span class="cat-idx__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                {s.data.nombreCorto}
               </a>
-            </div>
-          </article>
-        ))
-      }
-    </div>
-  </section>
+            </li>
+          ))
+        }
+        {proximos.length > 0 && <li class="cat-idx__soon"><a href="#en-preparacion">En preparación</a></li>}
+      </ol>
+    </nav>
 
-  {
-    proximos.length > 0 && (
-      <section class="section band-paper" aria-labelledby="prox-titulo">
-        <div class="wrap prox">
-          <div>
+    <div class="cat-main">
+      {
+        disponibles.map((s, i) => {
+          const d = s.data;
+          return (
+            <article id={s.id} class="cat" aria-labelledby={`cat-${s.id}`}>
+              <header class="cat__head">
+                <p class="label cat__num">
+                  <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span> {d.nombreCorto}
+                </p>
+                <h2 id={`cat-${s.id}`} class="cat__title">{d.titulo}</h2>
+                <p class="cat__titular serif">{d.titular}</p>
+                <p class="cat__intro">{d.intro}</p>
+                <Pendiente nota={d.pendiente} />
+              </header>
+
+              <ServicioVisual id={s.id} amplio />
+
+              <div class="cat__grid">
+                {d.problemas.length > 0 && (
+                  <section class="cat__blk">
+                    <h3 class="cat__h">Lo que resuelve</h3>
+                    <ul role="list" class="cat__list cat__list--x">
+                      {d.problemas.map((p) => <li>{p}</li>)}
+                    </ul>
+                  </section>
+                )}
+                {d.paraQuien.length > 0 && (
+                  <section class="cat__blk">
+                    <h3 class="cat__h">Para quién es</h3>
+                    <ul role="list" class="cat__list">
+                      {d.paraQuien.map((p) => <li>{p}</li>)}
+                    </ul>
+                  </section>
+                )}
+                {d.modalidades.length > 0 && (
+                  <section class="cat__blk cat__blk--wide">
+                    <h3 class="cat__h">Modalidades</h3>
+                    <dl class="cat__mods">
+                      {d.modalidades.map((m) => (
+                        <div class="cat__mod">
+                          <dt>{m.nombre}</dt>
+                          <dd class="cat__mod-q">{m.paraQuien}</dd>
+                          <dd>{m.texto}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </section>
+                )}
+                {d.incluye.length > 0 && (
+                  <section class="cat__blk">
+                    <h3 class="cat__h">Qué incluye</h3>
+                    <ul role="list" class="cat__list cat__list--ok">
+                      {d.incluye.map((p) => <li>{p}</li>)}
+                    </ul>
+                  </section>
+                )}
+                {d.noIncluye.length > 0 && (
+                  <section class="cat__blk">
+                    <h3 class="cat__h">Qué no incluye</h3>
+                    <ul role="list" class="cat__list cat__list--x">
+                      {d.noIncluye.map((p) => <li>{p}</li>)}
+                    </ul>
+                  </section>
+                )}
+                {d.beneficios.length > 0 && (
+                  <section class="cat__blk cat__blk--wide">
+                    <h3 class="cat__h">Lo que ganas</h3>
+                    <ul role="list" class="cat__ben">
+                      {d.beneficios.map((b) => (
+                        <li>
+                          <strong>{b.titulo}</strong>
+                          <span>{b.texto}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+              </div>
+
+              <div class="cat__acts">
+                <a class="btn" href={`/cotizar/?servicio=${s.id}`}>
+                  Cotizar {d.nombreCorto} <Arrow />
+                </a>
+                <a class="link" href={`/servicios/${s.id}/`}>
+                  Proceso, qué necesitas aportar y preguntas<span class="visually-hidden"> sobre {d.titulo}</span> <Arrow />
+                </a>
+              </div>
+            </article>
+          );
+        })
+      }
+
+      {
+        proximos.length > 0 && (
+          <section id="en-preparacion" class="prox" aria-labelledby="prox-titulo">
             <h2 id="prox-titulo">En preparación</h2>
             <p class="muted">
               Estas áreas forman parte de Sekoa, pero todavía no las ofrecemos como servicio contratable. Las publicaremos
               cuando estén listas.
             </p>
-          </div>
-          <ul role="list" class="prox__list">
-            {proximos.map((p) => (
-              <li>
-                <Icon name={p.data.icono} width={44} />
-                <div>
-                  <h3>{p.data.titulo}</h3>
-                  <p class="small muted">{p.data.resumen}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    )
-  }
+            <ul role="list" class="prox__list">
+              {proximos.map((p) => (
+                <li>
+                  <Icon name={p.data.icono} width={40} />
+                  <div>
+                    <h3>{p.data.titulo}</h3>
+                    <p class="small muted">{p.data.resumen}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+    </div>
+  </div>
 
   <Cierre titulo="¿No sabes cuál necesitas? Cuéntanos tu caso." />
 </Base>
 
+<script>
+  // Marca en el índice el servicio que se está leyendo.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.cat-idx a')];
+  const byId = new Map(links.map((a) => [a.hash.slice(1), a]));
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        links.forEach((a) => a.removeAttribute('aria-current'));
+        const a = byId.get(e.target.id);
+        if (a) {
+          a.setAttribute('aria-current', 'true');
+          // En celular, mantiene visible el enlace activo en la barra horizontal.
+          const bar = a.closest('ol');
+          if (bar && bar.scrollWidth > bar.clientWidth) {
+            bar.scrollTo({ left: a.offsetLeft - 16, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+          }
+        }
+      }
+    },
+    { rootMargin: '-35% 0px -60% 0px' },
+  );
+  document.querySelectorAll('.cat, #en-preparacion').forEach((el) => io.observe(el));
+</script>
+
 <style>
-  .sv {
+  .cat-layout {
     display: grid;
-    gap: var(--s-6) var(--col-gap);
-    padding-block: var(--s-8);
-    border-top: 1px solid var(--c-negro);
+    gap: 0;
   }
-  .sv__art {
-    position: relative;
-    background: var(--c-papel);
-    aspect-ratio: 4 / 3;
-    display: grid;
-    place-items: end center;
-    padding: 10% 10% 0;
-    overflow: hidden;
+
+  /* Índice: barra horizontal fija en celular, columna lateral fija en escritorio */
+  .cat-idx {
+    position: sticky;
+    top: 4.25rem;
+    z-index: 5;
+    background: var(--c-blanco);
+    margin-inline: calc(-1 * var(--gutter));
+    border-bottom: 1px solid var(--c-negro);
   }
-  .sv__art :global(.pose) {
-    width: auto;
-    max-height: 100%;
+  .cat-idx__t {
+    display: none;
   }
-  .sv__art :global(.sv__icon) {
-    position: absolute;
-    top: var(--s-5);
-    left: var(--s-5);
-    width: 3rem;
+  .cat-idx ol {
+    display: flex;
+    gap: var(--s-5);
+    overflow-x: auto;
+    padding-inline: var(--gutter);
+    scrollbar-width: none;
   }
-  .sv__title {
-    font-size: var(--t-h2);
+  .cat-idx ol::-webkit-scrollbar {
+    display: none;
   }
-  .sv__title a {
+  .cat-idx a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    white-space: nowrap;
+    min-height: 3rem;
     text-decoration: none;
+    font-weight: 500;
+    font-size: var(--t-small);
+    border-bottom: 3px solid transparent;
   }
-  .sv__title a:hover {
-    color: var(--c-burdeos);
-  }
-  .sv__titular {
-    font-size: var(--t-lead);
-    margin-block: var(--s-3) var(--s-4);
-  }
-  .sv__sum {
-    max-width: 52ch;
+  .cat-idx__n {
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-size: 0.9em;
     color: var(--muted);
   }
-  .sv__mods {
-    margin-block: var(--s-5);
-    border-top: 1px solid var(--c-linea);
+  .cat-idx a::before {
+    content: '';
+    width: 0.7em;
+    height: 0.7em;
+    background: var(--sw, var(--c-negro));
+    order: -1;
   }
-  .sv__mods li {
-    padding-block: var(--s-3);
+  .c-celadon { --sw: var(--c-celadon); }
+  .c-bur { --sw: var(--c-burdeos); }
+  .c-amarillo { --sw: var(--c-amarillo); }
+  .c-gris { --sw: var(--c-gris); }
+  .c-negro { --sw: var(--c-negro); }
+  .cat-idx__soon a::before { background: transparent; border: 1px solid var(--muted); }
+  .cat-idx a[aria-current] {
+    border-bottom-color: var(--c-negro);
+  }
+  .cat-idx a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  /* Servicio */
+  .cat {
+    padding-block: var(--s-8);
+    border-bottom: 1px solid var(--c-negro);
+    display: grid;
+    gap: var(--s-6);
+    scroll-margin-top: 8rem;
+  }
+  .cat__num {
+    display: flex;
+    gap: var(--s-3);
+    align-items: baseline;
+  }
+  .cat__num span {
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-size: 1.25rem;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .cat__title {
+    font-size: var(--t-h1);
+    letter-spacing: -0.035em;
+    font-stretch: 82%;
+    line-height: 0.95;
+    margin-top: var(--s-3);
+  }
+  .cat__titular {
+    font-size: var(--t-h4);
+    margin-top: var(--s-4);
+  }
+  .cat__intro {
+    margin-top: var(--s-4);
+    max-width: 60ch;
+    font-size: var(--t-lead);
+    line-height: 1.45;
+  }
+  .cat__grid {
+    display: grid;
+    gap: var(--s-7) var(--col-gap);
+  }
+  .cat__h {
+    font-size: var(--t-label);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    padding-bottom: var(--s-3);
+    border-bottom: 1px solid var(--c-negro);
+    margin-bottom: var(--s-4);
+  }
+  .cat__list {
+    display: grid;
+    gap: var(--s-3);
+    max-width: 52ch;
+  }
+  .cat__list li {
+    position: relative;
+    padding-left: 1.5em;
+  }
+  .cat__list li::before {
+    content: '·';
+    position: absolute;
+    left: 0.3em;
+    font-weight: 700;
+  }
+  .cat__list--x li::before {
+    content: '—';
+    left: 0;
+    color: var(--muted);
+  }
+  .cat__list--ok li::before {
+    content: '+';
+    left: 0.15em;
+  }
+  .cat__mods {
+    display: grid;
+  }
+  .cat__mod {
+    display: grid;
+    gap: var(--s-2);
+    padding-block: var(--s-4);
     border-bottom: 1px solid var(--c-linea);
+  }
+  .cat__mod dt {
+    font-size: var(--t-h3);
+    font-weight: 600;
+    letter-spacing: var(--track-head);
+    line-height: 1.1;
+  }
+  .cat__mod-q {
+    font-weight: 500;
+  }
+  .cat__mod dd:last-child {
+    color: var(--muted);
+  }
+  .cat__ben {
+    display: grid;
+    gap: var(--s-5) var(--col-gap);
+  }
+  .cat__ben li {
+    display: grid;
+    gap: var(--s-2);
+  }
+  .cat__ben strong {
+    font-size: var(--t-h4);
+  }
+  .cat__ben span {
+    color: var(--muted);
     font-size: var(--t-small);
   }
-  @media (min-width: 900px) {
-    .sv {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      align-items: center;
-    }
-    .sv--flip {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    }
-    .sv--flip .sv__art {
-      order: 2;
-    }
-    .sv:nth-child(3n) .sv__art {
-      aspect-ratio: 1;
-    }
+  .cat__acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-4) var(--s-6);
+    align-items: center;
   }
+
   .prox {
+    padding-block: var(--s-8);
     display: grid;
-    gap: var(--s-6) var(--col-gap);
+    gap: var(--s-4);
+    scroll-margin-top: 8rem;
   }
-  .prox h2 {
-    margin-bottom: var(--s-3);
+  .prox__list {
+    display: grid;
+    gap: var(--s-4);
+    margin-top: var(--s-4);
   }
   .prox__list li {
     display: grid;
-    grid-template-columns: 3rem minmax(0, 1fr);
+    grid-template-columns: 2.5rem minmax(0, 1fr);
     gap: var(--s-4);
-    padding-block: var(--s-5);
+    align-items: start;
+    padding-top: var(--s-4);
     border-top: 1px solid var(--c-linea);
   }
-  .prox__list h3 {
-    font-size: var(--t-h4);
+
+  @media (min-width: 700px) {
+    .cat__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .cat__blk--wide {
+      grid-column: 1 / -1;
+    }
+    .cat__mod {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 5fr);
+      column-gap: var(--col-gap);
+      align-items: baseline;
+    }
+    .cat__ben {
+      grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    }
   }
-  @media (min-width: 900px) {
-    .prox {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+
+  @media (min-width: 1100px) {
+    .cat-layout {
+      grid-template-columns: minmax(0, 2.4fr) minmax(0, 9.6fr);
+      column-gap: var(--col-gap);
+      align-items: start;
+    }
+    .cat-idx {
+      top: 6.5rem;
+      margin: var(--s-8) 0 0;
+      border-bottom: 0;
+      background: none;
+    }
+    .cat-idx__t {
+      display: block;
+      margin-bottom: var(--s-4);
+    }
+    .cat-idx ol {
+      display: grid;
+      gap: 0;
+      padding: 0;
+      overflow: visible;
+      border-top: 1px solid var(--c-negro);
+    }
+    .cat-idx a {
+      display: flex;
+      min-height: 3rem;
+      border-bottom: 1px solid var(--c-linea);
+      font-size: var(--t-body);
+    }
+    .cat-idx a[aria-current] {
+      border-bottom-color: var(--c-negro);
+      font-weight: 600;
+    }
+    .cat:first-child {
+      padding-top: var(--s-8);
     }
   }
 </style>

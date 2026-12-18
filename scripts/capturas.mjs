@@ -7,7 +7,8 @@ const base = process.argv[2] || 'http://localhost:4321';
 const routes = (process.argv[3] || '/').split(',');
 const widths = (process.argv[4] || '1440,390').split(',').map(Number);
 const full = process.env.FULL !== '0';
-mkdirSync('docs/capturas', { recursive: true });
+const out = process.env.OUT || 'docs/capturas';
+mkdirSync(out, { recursive: true });
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 for (const w of widths) {
@@ -25,7 +26,7 @@ for (const w of widths) {
       await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } scrollTo(0, 0); });
       await page.waitForTimeout(500);
     }
-    await page.screenshot({ path: `docs/capturas/${name}`, fullPage: full });
+    await page.screenshot({ path: `${out}/${name}`, fullPage: full });
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
     console.log(name, overflow ? 'DESBORDE HORIZONTAL' : 'ok', errors.splice(0).join(' | '));
   }

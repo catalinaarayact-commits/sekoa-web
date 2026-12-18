@@ -1,0 +1,244 @@
+---
+/**
+ * Un servicio completo en la portada: qué es, qué resuelve, qué incluye, modalidades y su visual.
+ * Toda la información comercial queda visible sin abrir nada; la página del servicio la complementa.
+ * `variante` cambia la composición para que los servicios no se lean como una plantilla repetida.
+ */
+import type { CollectionEntry } from 'astro:content';
+import ServicioVisual from './ServicioVisual.astro';
+import Arrow from './Arrow.astro';
+
+interface Props {
+  s: CollectionEntry<'servicios'>;
+  n: number;
+  variante: 'derecha' | 'izquierda' | 'banda' | 'ancho' | 'negro';
+}
+const { s, n, variante } = Astro.props;
+const d = s.data;
+const num = String(n).padStart(2, '0');
+const banda = variante === 'banda' ? 'band-amarillo' : variante === 'negro' ? 'band-black' : '';
+---
+<article id={s.id} class:list={['sb', `sb--${variante}`, banda]} aria-labelledby={`sb-${s.id}`}>
+  <div class="wrap sb__in">
+    <header class="sb__head">
+      <p class="sb__num label"><span aria-hidden="true">{num}</span> {d.nombreCorto}</p>
+      <h3 id={`sb-${s.id}`} class="sb__title">{d.titulo}</h3>
+      <p class="sb__lead">{d.resumen}</p>
+    </header>
+
+    <div class="sb__info">
+      {
+        d.problemas.length > 0 && (
+          <div class="sb__col">
+            <h4 class="sb__h">Lo que resuelve</h4>
+            <ul role="list" class="sb__list sb__list--x">
+              {d.problemas.slice(0, 3).map((p) => <li>{p}</li>)}
+            </ul>
+          </div>
+        )
+      }
+      {
+        d.incluye.length > 0 && (
+          <div class="sb__col">
+            <h4 class="sb__h">Qué incluye</h4>
+            <ul role="list" class="sb__list sb__list--ok">
+              {d.incluye.slice(0, 5).map((p) => <li>{p}</li>)}
+            </ul>
+          </div>
+        )
+      }
+      {
+        d.modalidades.length > 0 && (
+          <div class="sb__col sb__col--mod">
+            <h4 class="sb__h">Modalidades</h4>
+            <dl class="sb__mod">
+              {d.modalidades.map((m) => (
+                <div>
+                  <dt>{m.nombre}</dt>
+                  <dd>{m.paraQuien}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )
+      }
+    </div>
+
+    <div class="sb__acts">
+      <a class="btn" href={`/cotizar/?servicio=${s.id}`}>Cotizar este servicio <Arrow /></a>
+      <a class="link" href={`/servicios/${s.id}/`}>Alcance, proceso y preguntas <Arrow /></a>
+    </div>
+
+    <div class="sb__visual">
+      <ServicioVisual id={s.id} />
+    </div>
+  </div>
+</article>
+
+<style>
+  .sb {
+    padding-block: var(--s-9);
+    border-top: 1px solid var(--rule);
+  }
+  .sb.band-amarillo,
+  .sb.band-black {
+    border-top: 0;
+  }
+  .sb__in {
+    display: grid;
+    gap: var(--s-6);
+  }
+  .sb__num {
+    display: flex;
+    gap: var(--s-3);
+    align-items: baseline;
+  }
+  .sb__num span {
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-size: 1.25rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .sb__title {
+    font-size: var(--t-h2);
+    line-height: var(--lh-head);
+    letter-spacing: var(--track-head);
+    font-stretch: var(--stretch-head);
+    margin-top: var(--s-3);
+    max-width: 16ch;
+  }
+  .sb__lead {
+    font-size: var(--t-lead);
+    margin-top: var(--s-4);
+    max-width: 40ch;
+  }
+  .sb__info {
+    display: grid;
+    gap: var(--s-6);
+  }
+  .sb__h {
+    font-size: var(--t-label);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    padding-bottom: var(--s-3);
+    border-bottom: 1px solid var(--ink);
+    margin-bottom: var(--s-3);
+  }
+  .sb__list {
+    display: grid;
+    gap: var(--s-2);
+    font-size: var(--t-small);
+    line-height: 1.45;
+  }
+  .sb__list li {
+    padding-left: 1.4em;
+    position: relative;
+  }
+  .sb__list li::before {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-weight: 600;
+  }
+  .sb__list--x li::before {
+    content: '—';
+    color: var(--muted);
+  }
+  .sb__list--ok li::before {
+    content: '+';
+  }
+  .sb__mod {
+    display: grid;
+    gap: var(--s-3);
+    font-size: var(--t-small);
+  }
+  .sb__mod dt {
+    font-weight: 600;
+  }
+  .sb__mod dd {
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .sb__acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-4) var(--s-6);
+    align-items: center;
+  }
+  .band-black .sb__acts :global(.btn) {
+    background: var(--c-blanco);
+    color: var(--c-negro);
+    border-color: var(--c-blanco);
+  }
+
+  @media (min-width: 1000px) {
+    .sb {
+      padding-block: var(--s-10);
+    }
+    .sb__in {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--col-gap);
+      row-gap: var(--s-6);
+      align-items: start;
+    }
+    .sb__info {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--s-6) var(--col-gap);
+    }
+    .sb__col--mod {
+      grid-column: span 2;
+    }
+    .sb__mod {
+      grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+      gap: var(--s-4) var(--col-gap);
+    }
+
+    /* Texto a la izquierda, visual a la derecha */
+    .sb--derecha .sb__head,
+    .sb--derecha .sb__info,
+    .sb--derecha .sb__acts { grid-column: 1 / 6; }
+    .sb--derecha .sb__visual { grid-column: 6 / 13; grid-row: 1 / 4; }
+
+    /* Visual a la izquierda, más ancho, sangrando hasta el borde */
+    .sb--izquierda .sb__visual { grid-column: 1 / 8; grid-row: 1 / 4; margin-left: calc(-1 * var(--gutter)); }
+    .sb--izquierda .sb__head,
+    .sb--izquierda .sb__info,
+    .sb--izquierda .sb__acts { grid-column: 8 / 13; }
+
+    /* Banda de color: titular arriba a lo ancho, visual y datos lado a lado */
+    .sb--banda .sb__head { grid-column: 1 / 13; display: grid; grid-template-columns: 7fr 5fr; grid-template-areas: 'num num' 'tit lead'; column-gap: var(--col-gap); align-items: end; }
+    .sb--banda .sb__num { grid-area: num; }
+    .sb--banda .sb__title { grid-area: tit; }
+    .sb--banda .sb__lead { grid-area: lead; margin-top: 0; }
+    .sb--banda .sb__visual { grid-column: 1 / 8; grid-row: 2 / 4; }
+    .sb--banda .sb__info { grid-column: 8 / 13; grid-template-columns: 1fr; }
+    .sb--banda .sb__col--mod { grid-column: auto; }
+    .sb--banda .sb__acts { grid-column: 8 / 13; }
+
+    /* Ancho: datos en tres columnas, visual completo debajo */
+    .sb--ancho .sb__head { grid-column: 1 / 6; }
+    .sb--ancho .sb__info { grid-column: 6 / 13; grid-template-columns: 1fr 1fr; }
+    .sb--ancho .sb__acts { grid-column: 6 / 13; }
+    .sb--ancho .sb__visual { grid-column: 1 / 13; margin-inline: calc(-1 * var(--gutter)); }
+    .sb--ancho .sb__visual :global(.sv__cap) { padding-inline: var(--gutter); }
+
+    /* Negro: compacto, visual a la derecha */
+    .sb--negro .sb__head,
+    .sb--negro .sb__info,
+    .sb--negro .sb__acts { grid-column: 1 / 6; }
+    .sb--negro .sb__visual { grid-column: 6 / 13; grid-row: 1 / 4; }
+    .sb--negro .sb__info { grid-template-columns: 1fr; }
+    .sb--negro .sb__col--mod { grid-column: auto; }
+  }
+
+  @media (max-width: 999px) {
+    /* En celular el visual va después del titular, antes de los datos */
+    .sb__visual { order: 2; margin-inline: calc(-1 * var(--gutter)); }
+    .sb__head { order: 1; }
+    .sb__info { order: 3; }
+    .sb__acts { order: 4; }
+    .sb__visual :global(.sv__cap) { padding-inline: var(--gutter); }
+  }
+</style>

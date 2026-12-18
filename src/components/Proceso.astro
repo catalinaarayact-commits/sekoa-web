@@ -1,85 +1,67 @@
 ---
-/** Línea de tiempo horizontal del proceso, con una pose del personaje por etapa. Scroll nativo. */
-import Pose from './Pose.astro';
+/**
+ * Proceso de trabajo en ocho etapas, todo visible (sin carrusel).
+ * Número en serif, una línea por etapa; en escritorio cuatro columnas, en celular una lista.
+ */
 import { proceso } from '../data/estudio';
 ---
-<div class="pr">
-  <ol class="pr__track" role="list" tabindex="0" aria-label="Etapas del proceso de trabajo">
-    {
-      proceso.map((p, i) => (
-        <li class="pr__step">
-          <div class="pr__pose" aria-hidden="true">
-            <Pose name={p.pose} width={150} />
-          </div>
-          <div class="pr__body">
-            <span class="pr__n label">Etapa {i + 1} de {proceso.length}</span>
-            <h3 class="pr__t">{p.titulo}</h3>
-            <p class="pr__x small">{p.texto}</p>
-          </div>
-        </li>
-      ))
-    }
-  </ol>
-</div>
+<ol class="pr" role="list">
+  {
+    proceso.map((p, i) => (
+      <li class="pr__step">
+        <span class="pr__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        <div>
+          <h3 class="pr__t">
+            <span class="visually-hidden">Etapa {i + 1}: </span>
+            {p.titulo}
+          </h3>
+          <p class="pr__x">{p.texto}</p>
+        </div>
+      </li>
+    ))
+  }
+</ol>
 <style>
   .pr {
-    margin-inline: calc(-1 * var(--gutter));
-  }
-  .pr__track {
     display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(15rem, 72vw);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--gutter);
-    padding-inline: var(--gutter);
-    padding-bottom: var(--s-4);
-    scrollbar-width: thin;
+    border-top: 1px solid var(--ink);
   }
   .pr__step {
-    scroll-snap-align: start;
     display: grid;
-    grid-template-rows: 9rem auto;
-    border-left: 1px solid var(--c-linea);
-    padding-right: var(--s-5);
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    gap: var(--s-4);
+    padding-block: var(--s-5);
+    border-bottom: 1px solid var(--rule);
   }
-  .pr__step:first-child {
-    border-left-color: var(--c-negro);
-  }
-  .pr__pose {
-    display: grid;
-    align-items: end;
-    justify-items: start;
-    padding-left: var(--s-4);
-    padding-bottom: var(--s-3);
-    border-bottom: 1.5px solid var(--c-negro);
-  }
-  .pr__pose :global(img) {
-    max-height: 7.5rem;
-    width: auto;
-  }
-  .pr__body {
-    padding: var(--s-4) 0 0 var(--s-4);
+  .pr__n {
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-size: 1.75rem;
+    line-height: 1;
+    color: var(--c-burdeos);
   }
   .pr__t {
-    font-size: 1.375rem;
-    margin-block: var(--s-1) var(--s-2);
+    font-size: var(--t-h4);
+    line-height: 1.2;
   }
   .pr__x {
+    margin-top: var(--s-2);
     color: var(--muted);
-    max-width: 26ch;
+    font-size: var(--t-small);
+    max-width: 34ch;
   }
-  @media (min-width: 1000px) {
+  @media (min-width: 900px) {
     .pr {
-      margin-inline: 0;
-    }
-    .pr__track {
-      grid-auto-flow: row;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      row-gap: var(--s-7);
-      overflow: visible;
-      padding-inline: 0;
-      padding-bottom: 0;
+      column-gap: var(--col-gap);
+    }
+    .pr__step {
+      grid-template-columns: 1fr;
+      gap: var(--s-5);
+      padding-block: var(--s-5) var(--s-7);
+    }
+    .pr__n {
+      font-size: clamp(2.5rem, 1.5rem + 2vw, 3.75rem);
     }
   }
 </style>

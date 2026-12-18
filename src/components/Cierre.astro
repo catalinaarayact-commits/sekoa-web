@@ -1,7 +1,6 @@
 ---
-/** Cierre comercial: el único bloque burdeos del sitio. Atajos a la cotización por servicio. */
+/** Cierre comercial en burdeos. Atajos a la cotización por servicio. */
 import { getCollection } from 'astro:content';
-import Pose from './Pose.astro';
 import Arrow from './Arrow.astro';
 
 interface Props {
@@ -34,9 +33,6 @@ const servicios = (await getCollection('servicios', (s) => s.data.estado === 'di
           ))
         }
       </ul>
-    </div>
-    <div class="ci__fig" aria-hidden="true">
-      <Pose name="14_saludando" width={220} invert />
     </div>
   </div>
 </section>
@@ -90,18 +86,10 @@ const servicios = (await getCollection('servicios', (s) => s.data.estado === 'di
   .ci__list a:hover::after {
     transform: translateX(4px) rotate(45deg);
   }
-  .ci__fig {
-    display: none;
-  }
   @media (min-width: 900px) {
     .ci__in {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
       align-items: end;
-    }
-    .ci__fig {
-      display: block;
-      align-self: end;
-      margin-bottom: calc(-1 * var(--section));
     }
   }
 </style>

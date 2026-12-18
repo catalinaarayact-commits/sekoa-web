@@ -1,9 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Figura3D from '../components/Figura3D.astro';
-import BrowserFrame from '../components/BrowserFrame.astro';
-import ServiciosLista from '../components/ServiciosLista.astro';
+import Escena3D from '../components/Escena3D.astro';
+import ServicioBloque from '../components/ServicioBloque.astro';
+import Pose from '../components/Pose.astro';
 import ProyectoDestacado from '../components/ProyectoDestacado.astro';
 import Proceso from '../components/Proceso.astro';
 import Faq from '../components/Faq.astro';
@@ -15,7 +15,10 @@ import { diferencias, preguntasGenerales } from '../data/estudio';
 import { faqLd } from '../lib/seo';
 
 const proyectos = (await getCollection('proyectos', (p) => !p.data.borrador)).sort((a, b) => a.data.orden - b.data.orden);
-const destacado = proyectos[0];
+const servicios = (await getCollection('servicios')).sort((a, b) => a.data.orden - b.data.orden);
+const disponibles = servicios.filter((x) => x.data.estado === 'disponible');
+const proximos = servicios.filter((x) => x.data.estado === 'proximamente');
+const variantes = ['derecha', 'ancho', 'banda', 'izquierda', 'derecha'] as const;
 const faq = preguntasGenerales.slice(0, 5);
 ---
 <Base
@@ -38,42 +41,27 @@ const faq = preguntasGenerales.slice(0, 5);
           </p>
           <div class="hero__actions">
             <a class="btn" href="/cotizar/">Pedir una cotización <Arrow /></a>
-            <a class="link" href="/proyectos/">Ver proyectos</a>
+            <a class="link" href="#servicios-titulo">Ver servicios</a>
           </div>
         </div>
       </div>
 
       <div class="hero__stage">
-        {
-          destacado && destacado.data.escritorio[0] && (
-            <a class="hero__win" href={`/proyectos/${destacado.id}/`}>
-              <BrowserFrame
-                src={destacado.data.escritorio[0].src}
-                alt={destacado.data.escritorio[0].alt}
-                url={destacado.data.url}
-                sizes="(min-width: 900px) 24vw, 60vw"
-                widths={[400, 640, 960]}
-                loading="eager"
-              />
-              <span class="hero__win-cap label">Proyecto real: {destacado.data.titulo}</span>
-            </a>
-          )
-        }
-        <Figura3D
-          id="hero"
-          class="hero__fig"
-          poses={['01_frontal_neutro', '28_transformacion_compacta', '29_transformacion_vertical', '30_transformacion_puente', '33_transformacion_circular']}
-          start="01_frontal_neutro"
-          offsetX={-0.9}
-          label="El personaje de Sekoa, una figura negra sin rostro, de pie."
-          eager
-        />
+        <Escena3D />
       </div>
     </div>
+    <nav class="wrap hero__idx" aria-label="Servicios en esta página">
+      <span class="label">Servicios</span>
+      <ol role="list">
+        {disponibles.map((x) => (
+          <li><a href={`#${x.id}`} data-color={x.id}>{x.data.nombreCorto}</a></li>
+        ))}
+      </ol>
+    </nav>
   </section>
 
   <!-- Qué es Sekoa -->
-  <section class="intro section" aria-labelledby="intro-titulo">
+  <section class="intro section band-amarillo" aria-labelledby="intro-titulo">
     <div class="wrap intro__in">
       <h2 id="intro-titulo" class="label">Qué es Sekoa</h2>
       <p class="intro__text">
@@ -83,19 +71,31 @@ const faq = preguntasGenerales.slice(0, 5);
         diseñamos su identidad, construimos su sitio web y ordenamos cómo aparecen en internet, sin separar la estética de
         lo que tiene que funcionar.
       </p>
-      <a class="link" href="/estudio/">Conoce el estudio <Arrow /></a>
+      <div class="intro__foot">
+        <a class="link" href="/estudio/">Conoce el estudio <Arrow /></a>
+        <div class="intro__fig" aria-hidden="true">
+          <Pose name="01_frontal_neutro" width={70} />
+          <Pose name="29_transformacion_vertical" width={70} />
+          <Pose name="33_transformacion_circular" width={90} />
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Servicios -->
-  <section class="section rule-top" aria-labelledby="servicios-titulo">
-    <div class="wrap">
-      <header class="sec-head">
-        <h2 id="servicios-titulo">Lo que hacemos</h2>
-        <p class="lead">Cada servicio puede ir por separado o como parte de un mismo proyecto. Te decimos qué incluye y qué recibes antes de empezar.</p>
-      </header>
-      <ServiciosLista />
+  <!-- Servicios: todo visible, sin entrar a otras páginas -->
+  <section class="svc" aria-labelledby="servicios-titulo">
+    <div class="wrap svc__head">
+      <h2 id="servicios-titulo">Lo que hacemos</h2>
+      <p class="lead">Cinco servicios que puedes contratar por separado o juntos. En cada uno te contamos qué resuelve, qué incluye y en qué modalidades viene. El detalle completo y el proceso están en su página.</p>
     </div>
+    {disponibles.map((x, i) => <ServicioBloque s={x} n={i + 1} variante={variantes[i % variantes.length]!} />)}
+    {
+      proximos.length > 0 && (
+        <p class="wrap svc__soon small">
+          En preparación: {proximos.map((p) => p.data.nombreCorto).join(' y ')}. Todavía no se pueden contratar; los publicaremos cuando estén listos.
+        </p>
+      )
+    }
   </section>
 
   <!-- Proyectos -->
@@ -122,7 +122,7 @@ const faq = preguntasGenerales.slice(0, 5);
   </section>
 
   <!-- Diferencias -->
-  <section class="dif section band-paper" aria-labelledby="dif-titulo">
+  <section class="dif section band-celadon" aria-labelledby="dif-titulo">
     <div class="wrap dif__in">
       <h2 id="dif-titulo" class="dif__title">Por qué trabajar con un estudio pequeño, a propósito.</h2>
       <ul role="list" class="dif__list">
@@ -190,67 +190,62 @@ const faq = preguntasGenerales.slice(0, 5);
   }
   .hero__stage {
     position: relative;
-    min-height: 22rem;
     margin-inline: calc(-1 * var(--gutter));
+    padding-bottom: var(--s-4);
+  }
+  .hero__stage :global(.e3d__cap) {
+    padding-inline: var(--gutter);
+  }
+  .hero__idx {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--s-3) var(--s-6);
+    padding-block: var(--s-4);
     border-top: 1px solid var(--c-negro);
-    overflow: hidden;
   }
-  .hero__win {
-    position: absolute;
-    top: 8%;
-    right: 6%;
-    width: 58%;
+  .hero__idx ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-6);
+  }
+  .hero__idx a {
+    font-weight: 500;
     text-decoration: none;
-    z-index: 0;
-    transition: transform var(--d-mid) var(--ease);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    min-height: var(--hit);
   }
-  .hero__win:hover {
-    transform: translateY(-4px);
+  .hero__idx a::before {
+    content: '';
+    width: 0.75em;
+    height: 0.75em;
+    background: var(--c-negro);
   }
-  .hero__win :global(img) {
-    filter: grayscale(1) contrast(1.05);
-    transition: filter var(--d-mid) var(--ease);
-  }
-  .hero__win:hover :global(img) {
-    filter: none;
-  }
-  .hero__win-cap {
-    display: block;
-    margin-top: var(--s-2);
-    text-align: right;
-  }
-  .hero__fig {
-    position: absolute !important;
-    inset: 0;
-    z-index: 1;
-    pointer-events: auto;
-  }
+  .hero__idx a[data-color='diseno-web']::before { background: var(--c-celadon); }
+  .hero__idx a[data-color='branding']::before { background: var(--c-burdeos); }
+  .hero__idx a[data-color='social-brand-kit']::before { background: var(--c-amarillo); outline: 1px solid #c9c28a; }
+  .hero__idx a[data-color='presencia-digital']::before { background: var(--c-gris); }
+  .hero__idx a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
   @media (min-width: 900px) {
     .hero__in {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      min-height: min(calc(100svh - 4.25rem), 54rem);
+      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+      min-height: min(calc(100svh - 8rem), 50rem);
     }
     .hero__text {
       padding: var(--s-8) var(--s-6) var(--s-6) 0;
       border-right: 1px solid var(--c-negro);
     }
-    .hero__foot {
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: end;
-    }
-    .hero__actions {
-      flex-direction: column;
-      align-items: flex-start;
+    .hero__title {
+      max-width: 13ch;
     }
     .hero__stage {
       margin: 0 calc(-1 * var(--gutter)) 0 0;
-      border-top: 0;
-      min-height: 0;
+      padding: var(--s-6) 0 var(--s-5) var(--s-6);
     }
-    .hero__win {
-      top: 10%;
-      right: 8%;
-      width: 64%;
+    .hero__stage :global(.e3d__cap) {
+      padding-inline: 0 var(--gutter);
     }
   }
 
@@ -290,6 +285,50 @@ const faq = preguntasGenerales.slice(0, 5);
     }
     .intro__in > :last-child {
       grid-column: 2;
+    }
+  }
+
+  .intro__foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: var(--s-5);
+    flex-wrap: wrap;
+  }
+  .intro__fig {
+    display: flex;
+    align-items: end;
+    gap: var(--s-4);
+    height: 5.5rem;
+  }
+  .intro__fig :global(img) {
+    height: 100%;
+    width: auto;
+  }
+
+  /* Servicios */
+  .svc__head {
+    display: grid;
+    gap: var(--s-4);
+    padding-top: var(--section);
+    padding-bottom: var(--s-7);
+  }
+  .svc__head h2 {
+    font-size: var(--t-h1);
+    letter-spacing: -0.035em;
+    font-stretch: 82%;
+    line-height: 0.95;
+  }
+  .svc__soon {
+    padding-block: var(--s-6);
+    border-top: 1px solid var(--c-linea);
+    color: var(--muted);
+  }
+  @media (min-width: 900px) {
+    .svc__head {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: end;
+      column-gap: var(--col-gap);
     }
   }
 

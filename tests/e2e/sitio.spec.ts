@@ -154,19 +154,51 @@ test.describe('formulario de cotización', () => {
   });
 });
 
-test('figura 3D: no se carga con movimiento reducido', async ({ page }) => {
+test('portada 3D: con movimiento reducido queda el render fijo', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await page.waitForTimeout(1500);
-  await expect(page.locator('[data-figura="hero"]')).not.toHaveClass(/is-3d/);
-  await expect(page.locator('[data-figura="hero"] img').first()).toBeVisible();
+  await expect(page.locator('[data-estudio]')).not.toHaveClass(/is-3d/);
+  await expect(page.locator('[data-estudio] img').first()).toBeVisible();
 });
 
-test('figura 3D: se activa con WebGL y no deja errores', async ({ page }) => {
+test('portada 3D: se activa con WebGL, cambia de ejemplo y no deja errores', async ({ page }) => {
   const errores: string[] = [];
   page.on('pageerror', (e) => errores.push(e.message));
   page.on('console', (m) => m.type() === 'error' && errores.push(m.text()));
   await page.goto('/');
-  await expect(page.locator('[data-figura="hero"]')).toHaveClass(/is-3d/, { timeout: 10_000 });
+  await page.waitForLoadState('load');
+  await page.mouse.move(400, 300);
+  await page.mouse.move(600, 400);
+  await expect(page.locator('[data-estudio]')).toHaveClass(/is-3d/, { timeout: 15_000 });
+  const segundo = page.locator('.e3d__btn').nth(1);
+  await segundo.click();
+  await expect(segundo).toHaveAttribute('aria-pressed', 'true');
   expect(errores).toEqual([]);
+});
+
+test('servicios: el catálogo muestra la información sin abrir nada y el índice lleva a cada servicio', async ({ page }) => {
+  await page.goto('/servicios/');
+  for (const h of ['Lo que resuelve', 'Modalidades', 'Qué incluye', 'Qué no incluye']) {
+    await expect(page.getByRole('heading', { name: h }).first()).toBeVisible();
+  }
+  await page.locator('.cat-idx a[href="#branding"]').click();
+  await expect(page).toHaveURL(/#branding$/);
+  await expect(page.locator('#branding h2')).toBeInViewport();
+});
+
+test('portada: cada servicio muestra qué resuelve y qué incluye', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.sb')).toHaveCount(5);
+  await expect(page.locator('.sb').first().getByRole('heading', { name: 'Qué incluye' })).toBeVisible();
+});
+
+test('imágenes de ejemplo: siempre rotuladas como conceptuales', async ({ page }) => {
+  for (const ruta of ['/', '/servicios/', '/servicios/branding/']) {
+    await page.goto(ruta);
+    const figs = page.locator('.sv');
+    const n = await figs.count();
+    expect(n).toBeGreaterThan(0);
+    for (let i = 0; i < n; i++) await expect(figs.nth(i).locator('figcaption')).toContainText('Ejemplo conceptual');
+  }
 });

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Faro — Contabilidad para pymes</title>
+<link rel="stylesheet" href="../fuentes/fuentes.css">
+<style>
+:root{--navy:#14213d;--menta:#cfe8dc;--blanco:#fbfbf8;--linea:#dfe3ea;--acento:#ff7a45}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter Tight',sans-serif;background:var(--blanco);color:var(--navy);font-size:17px;line-height:1.5}
+nav{display:flex;align-items:center;gap:40px;padding:22px 56px;border-bottom:1px solid var(--linea)}
+.logo{font-family:Archivo;font-weight:500;font-size:26px;font-stretch:80%;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.logo b{width:22px;height:22px;background:var(--acento);border-radius:50% 50% 0 50%;display:inline-block}
+nav ul{display:flex;gap:28px;list-style:none;font-size:15px;margin-right:auto}
+.btn{background:var(--navy);color:#fff;padding:13px 20px;border-radius:8px;font-size:15px;font-weight:500}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;padding:80px 56px 72px;align-items:center}
+h1{font-family:Archivo;font-weight:500;font-stretch:78%;font-size:92px;line-height:.95;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(transparent 12%,var(--menta) 12%,var(--menta) 92%,transparent 92%);padding:0 .06em;margin:0 -.06em}
+.hero p{font-size:20px;color:#47526b;margin:26px 0 32px;max-width:36ch}
+.acc{display:flex;gap:14px;align-items:center}.acc span{font-size:15px;border-bottom:1.5px solid}
+.panel{background:var(--navy);border-radius:16px;padding:28px;color:#fff;box-shadow:0 30px 60px -30px rgba(20,33,61,.5)}
+.panel h4{font-weight:500;font-size:14px;opacity:.7;letter-spacing:.04em;text-transform:uppercase}
+.panel .k{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.panel .k div{background:rgba(255,255,255,.06);border-radius:10px;padding:16px}
+.panel .k b{font-family:Archivo;font-stretch:80%;font-weight:500;font-size:30px;display:block}
+.panel .k span{font-size:13px;opacity:.7}
+.panel ol{list-style:none;display:grid;gap:10px;margin-top:8px}
+.panel li{display:flex;justify-content:space-between;align-items:center;font-size:15px;background:rgba(255,255,255,.06);border-radius:10px;padding:12px 16px}
+.panel li i{font-style:normal;font-size:12px;padding:4px 10px;border-radius:99px;background:var(--menta);color:var(--navy)}
+.panel li i.p{background:var(--acento);color:#fff}
+.svc{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--linea);margin:0 56px}
+.svc div{padding:32px 28px 40px 0}
+.svc b{font-family:Archivo;font-stretch:80%;font-weight:500;font-size:28px;display:block;margin-bottom:8px}
+.svc span{font-size:15px;color:#5a6479}
+.svc small{display:block;font-size:13px;color:var(--acento);font-weight:600;margin-bottom:16px}
+.cta{margin:56px;background:var(--menta);border-radius:16px;padding:56px;display:flex;justify-content:space-between;align-items:center}
+.cta h2{font-family:Archivo;font-stretch:78%;font-weight:500;font-size:56px;line-height:1;max-width:16ch}
+@media(max-width:700px){
+ nav{padding:16px 20px}nav ul{display:none}nav .btn{margin-left:auto;padding:10px 14px;font-size:14px}
+ .hero{grid-template-columns:1fr;padding:40px 20px;gap:32px}h1{font-size:56px}.hero p{font-size:17px;margin:18px 0 24px}
+ .svc{grid-template-columns:1fr 1fr;margin:0 20px}.svc div{padding:22px 14px 22px 0}.svc b{font-size:22px}
+ .cta{margin:28px 20px;padding:32px 24px;display:block}.cta h2{font-size:36px;margin-bottom:22px}
+}
+</style></head><body>
+<nav><span class="logo"><b></b>Faro</span><ul><li>Servicios</li><li>Cómo trabajamos</li><li>Recursos</li><li>Equipo</li></ul><a class="btn" href="#">Agendar reunión</a></nav>
+<header class="hero"><div><h1>Tu contabilidad <em>al día</em>, sin perseguir papeles.</h1>
+<p>Llevamos la contabilidad, los impuestos y las remuneraciones de pymes y profesionales independientes, con un panel donde ves todo.</p>
+<div class="acc"><a class="btn" href="#">Agendar reunión</a><span>Ver servicios</span></div></div>
+<aside class="panel"><h4>Resumen de diciembre</h4><div class="k"><div><b>12</b><span>documentos recibidos</span></div><div><b>3</b><span>pendientes por revisar</span></div></div>
+<ol><li>Declaración mensual <i>Lista</i></li><li>Liquidaciones de sueldo <i>Lista</i></li><li>Boletas de honorarios <i class="p">Revisar</i></li><li>Cierre de mes <i>En curso</i></li></ol></aside></header>
+<section class="svc"><div><small>01</small><b>Contabilidad</b><span>Registro mensual y estados financieros.</span></div><div><small>02</small><b>Impuestos</b><span>Declaraciones mensuales y anuales.</span></div><div><small>03</small><b>Remuneraciones</b><span>Liquidaciones, contratos y finiquitos.</span></div><div><small>04</small><b>Inicio de actividades</b><span>Constitución y trámites para partir.</span></div></section>
+<section class="cta"><h2>Conversemos 20 minutos sobre tu negocio.</h2><a class="btn" href="#">Agendar reunión</a></section>
+</body></html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cerro Alegre — Tostaduría</title>
+<link rel="stylesheet" href="../fuentes/fuentes.css">
+<style>
+:root{--crema:#ece0c8;--papel:#f6f0e4;--carbon:#1d1b19;--salvia:#93a68c;--terra:#b5634b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--papel);color:var(--carbon);font-size:17px;line-height:1.5}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1320px;margin:0 auto;padding:0 48px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:26px 48px;border-bottom:1px solid #d8ccb4}
+.logo{font-family:Fraunces;font-size:30px;letter-spacing:-.01em}.logo i{font-style:italic}
+nav ul{display:flex;gap:34px;list-style:none;font-size:15px;font-weight:500}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--carbon);color:var(--papel);padding:14px 22px;font-weight:600;font-size:15px;border-radius:999px}
+.btn.l{background:transparent;color:var(--carbon);border:1.5px solid var(--carbon)}
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center;padding:56px 48px 40px;max-width:1440px;margin:0 auto}
+.kick{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--terra)}
+h1{font-family:Fraunces;font-weight:400;font-size:84px;line-height:.98;letter-spacing:-.025em;margin:20px 0 26px}
+h1 i{color:#5f7359}
+.hero p{font-size:20px;max-width:30ch;color:#4a443c}
+.hero .acc{display:flex;gap:14px;margin-top:34px}
+.hero img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px}
+.strip{display:flex;justify-content:space-between;padding:22px 48px;background:var(--carbon);color:var(--crema);font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.sec{padding:96px 48px;max-width:1440px;margin:0 auto}
+.sec h2{font-family:Fraunces;font-weight:400;font-size:56px;letter-spacing:-.02em;line-height:1}
+.head{display:flex;justify-content:space-between;align-items:end;margin-bottom:44px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.prod img{width:100%;aspect-ratio:9/11;object-fit:cover;background:var(--crema);border-radius:4px}
+.prod h3{font-family:Fraunces;font-weight:400;font-size:28px;margin-top:16px}
+.prod p{color:#6b6357;font-size:15px}
+.tags{display:flex;gap:8px;margin-top:10px}.tags span{font-size:12px;border:1px solid #cdbfa5;padding:4px 10px;border-radius:99px}
+.visit{display:grid;grid-template-columns:1.1fr 1fr;background:var(--salvia);}
+.visit .t{padding:80px 64px}
+.visit h2{font-family:Fraunces;font-weight:400;font-size:60px;line-height:1;letter-spacing:-.02em;color:var(--carbon)}
+.visit dl{display:grid;grid-template-columns:auto 1fr;gap:12px 32px;margin-top:36px;font-size:17px}.visit dt{font-weight:600}
+.visit .map{min-height:100%}
+@media (max-width:700px){
+ nav{padding:18px 20px}nav ul{display:none}.logo{font-size:26px}
+ nav .btn{padding:10px 16px;font-size:14px}
+ .hero{grid-template-columns:1fr;padding:28px 20px 32px;gap:26px}
+ h1{font-size:50px;margin:14px 0 16px}.hero p{font-size:17px}
+ .hero .acc{margin-top:22px}.hero figure{order:-1}
+ .strip{padding:14px 20px;font-size:11px}.strip span:nth-child(n+3){display:none}
+ .sec{padding:56px 20px}.sec h2{font-size:38px}.head{display:block;margin-bottom:24px}.head a{display:none}
+ .grid{grid-template-columns:1fr 1fr;gap:16px}.prod:nth-child(3){display:none}.prod h3{font-size:21px}.prod p{display:none}
+ .visit{grid-template-columns:1fr}.visit .t{padding:48px 20px}.visit h2{font-size:40px}.visit .map{display:none}
+}
+</style></head><body>
+<nav><a class="logo" href="#"><i>Cerro</i> Alegre</a>
+<ul><li>Café en grano</li><li>Cafetería</li><li>Talleres</li><li>Nosotros</li></ul>
+<a class="btn" href="#">Visítanos</a></nav>
+<header class="hero">
+ <div><span class="kick">Tostaduría · Valparaíso</span>
+ <h1>Café tostado en el cerro, <i>servido a la vuelta</i> de la esquina.</h1>
+ <p>Tostamos en pequeñas cantidades cada semana y lo servimos en nuestra barra de la subida.</p>
+ <div class="acc"><a class="btn" href="#">Ver cafés en grano →</a><a class="btn l" href="#">Horarios</a></div></div>
+ <figure><img src="../salida/cafe-hero.png" alt=""></figure>
+</header>
+<div class="strip"><span>Tostado cada martes</span><span>Origen trazable</span><span>Molienda a pedido</span><span>Retiro en tienda</span></div>
+<section class="sec">
+ <div class="head"><h2>Cafés de la semana</h2><a class="btn l" href="#">Todos los cafés</a></div>
+ <div class="grid">
+  <article class="prod"><img src="../salida/cafe-bolsa-carbon.png" alt=""><h3>Blend del puerto</h3><p>Chocolate amargo, nuez y un final largo. Para espresso.</p><div class="tags"><span>Espresso</span><span>Tueste medio</span></div></article>
+  <article class="prod"><img src="../salida/cafe-bolsa-salvia.png" alt=""><h3>Huila lavado</h3><p>Panela, manzana roja y acidez suave. Para filtrado.</p><div class="tags"><span>Filtrado</span><span>Tueste claro</span></div></article>
+  <article class="prod"><img src="../salida/cafe-bolsa-terracota.png" alt=""><h3>Cusco natural</h3><p>Frutos rojos y cacao. Para prensa francesa.</p><div class="tags"><span>Prensa</span><span>Tueste medio</span></div></article>
+ </div>
+</section>
+<section class="visit"><div class="t"><span class="kick" style="color:#2d3a2a">La barra</span><h2>Sube, pide y quédate un rato.</h2>
+<dl><dt>Martes a viernes</dt><dd>8:30 a 18:00</dd><dt>Sábado</dt><dd>10:00 a 15:00</dd><dt>Dónde</dt><dd>Cerro Alegre, Valparaíso</dd></dl></div>
+<div class="map"><svg viewBox="0 0 600 560" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block;background:#e7dcc6" aria-hidden="true"><g fill="none" stroke="#f6f0e4" stroke-linecap="round"><path d="M-20 120 C120 160 220 90 360 140 S560 210 640 170" stroke-width="22"/><path d="M-20 330 C100 300 240 360 380 320 S560 260 640 300" stroke-width="16"/><path d="M140 -20 C170 140 120 260 190 400 S230 560 210 600" stroke-width="14"/><path d="M420 -20 C400 120 470 240 430 380 S460 520 480 600" stroke-width="18"/><path d="M-20 470 L640 520" stroke-width="10"/><path d="M260 140 L300 330" stroke-width="9"/><path d="M40 200 L180 240" stroke-width="8"/></g><g fill="#d9cbb0"><rect x="215" y="180" width="70" height="60" rx="4"/><rect x="455" y="200" width="90" height="70" rx="4"/><rect x="60" y="380" width="90" height="60" rx="4"/><rect x="300" y="390" width="80" height="50" rx="4"/></g><circle cx="318" cy="248" r="40" fill="#b5634b" opacity=".18"/><path d="M318 268 c-18-24-28-36-28-50a28 28 0 0 1 56 0c0 14-10 26-28 50z" fill="#1d1b19"/><circle cx="318" cy="218" r="9" fill="#ece0c8"/></svg></div></section>
+</body></html>

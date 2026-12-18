@@ -29,7 +29,7 @@ const year = new Date().getFullYear();
     <nav class="ft__col" aria-label="Servicios">
       <h2 class="label">Servicios</h2>
       <ul role="list">
-        {servicios.map((s) => <li><a href={`/servicios/${s.id}/`}>{s.data.nombreCorto}</a></li>)}
+        {servicios.map((s) => <li><a href={`/servicios/#${s.id}`}>{s.data.nombreCorto}</a></li>)}
       </ul>
     </nav>
 

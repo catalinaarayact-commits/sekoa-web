@@ -1,0 +1,38 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="../fuentes/fuentes.css">
+<style>
+:root{--crema:#ece0c8;--carbon:#1d1b19;--salvia:#93a68c;--terra:#b5634b;--papel:#faf6ee}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1800px;height:1200px;background:#e9e6df;display:grid;place-items:center;font-family:'DM Sans'}
+.book{display:grid;grid-template-columns:1fr 1fr;width:1560px;height:1000px;box-shadow:0 40px 80px -40px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.08);position:relative}
+.book::after{content:'';position:absolute;left:50%;top:0;bottom:0;width:60px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(0,0,0,.09) 48%,rgba(0,0,0,.12) 50%,rgba(0,0,0,.09) 52%,transparent)}
+.pg{background:var(--papel);padding:64px 64px 48px;display:flex;flex-direction:column;position:relative}
+.run{display:flex;justify-content:space-between;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#8a8275}
+h2{font-family:Fraunces;font-weight:400;font-size:40px;letter-spacing:-.01em;margin:36px 0 10px}
+p{font-size:16px;color:#5d574d;max-width:44ch}
+.logo-main{flex:1;display:grid;place-items:center;background:var(--carbon);margin-top:28px;color:var(--crema);font-family:Fraunces;font-size:120px;line-height:.9;text-align:center;letter-spacing:-.02em}
+.logo-main i{display:block}
+.vars{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px;height:170px}
+.vars div{display:grid;place-items:center;font-family:Fraunces;font-size:40px;line-height:.9;text-align:center}
+.v1{background:var(--crema);color:var(--carbon)}.v2{background:var(--salvia);color:var(--carbon)}.v3{background:var(--terra);color:var(--crema);font-size:72px!important;font-style:italic}
+.pal{display:grid;grid-template-columns:3fr 2fr 1.3fr 1fr;height:250px;margin-top:28px}
+.pal div{padding:16px;font-size:13px;display:flex;flex-direction:column;justify-content:end}
+.pal b{font-size:16px}
+.ty{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px;flex:1}
+.ty .a{font-family:Fraunces;font-size:150px;line-height:.8;letter-spacing:-.03em}
+.ty .b{font-family:'DM Sans';font-weight:600;font-size:150px;line-height:.8;letter-spacing:-.04em}
+.ty small{display:block;font-size:14px;color:#6f685d;margin-top:14px;font-family:'DM Sans';font-weight:400;letter-spacing:0}
+.ty .s{font-size:18px;line-height:1.6;color:#3c372f;margin-top:14px;font-family:'DM Sans';font-weight:400;letter-spacing:0}
+.foot{margin-top:auto;padding-top:20px;display:flex;justify-content:space-between;font-size:13px;color:#8a8275}
+</style></head><body>
+<div class="book">
+<section class="pg"><div class="run"><span>Cerro Alegre · Manual de marca</span><span>02</span></div>
+<h2>Logotipo</h2><p>La versión principal se usa sobre carbón o crema. El monograma CA queda para sellos, redes y espacios pequeños.</p>
+<div class="logo-main"><div><i>Cerro</i>Alegre</div></div>
+<div class="vars"><div class="v1"><span><i>Cerro</i><br>Alegre</span></div><div class="v2"><span><i>Cerro</i><br>Alegre</span></div><div class="v3">CA</div></div>
+<div class="foot"><span>Área de protección: altura de la “A”</span><span>Tamaño mínimo: 24 mm</span></div></section>
+<section class="pg"><div class="run"><span>Color y tipografía</span><span>03</span></div>
+<h2>Paleta</h2>
+<div class="pal"><div style="background:var(--crema)"><b>Crema</b>#ECE0C8</div><div style="background:var(--carbon);color:var(--crema)"><b>Carbón</b>#1D1B19</div><div style="background:var(--salvia)"><b>Salvia</b>#93A68C</div><div style="background:var(--terra);color:var(--crema)"><b>Terracota</b>#B5634B</div></div>
+<div class="ty"><div><div class="a">Aa</div><small>Fraunces · titulares y logotipo</small></div><div><div class="b">Aa</div><small>DM Sans · textos e información</small><p class="s">Tostamos en pequeñas cantidades cada semana y lo servimos en nuestra barra de la subida.</p></div></div>
+<div class="foot"><span>Ejemplo conceptual · marca ficticia</span><span>Edición 01</span></div></section>
+</div></body></html>

@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import Figura3D from '../components/Figura3D.astro';
+import Pose from '../components/Pose.astro';
 import Proceso from '../components/Proceso.astro';
 import Icon from '../components/Icon.astro';
 import Cierre from '../components/Cierre.astro';
@@ -35,9 +35,18 @@ const noHacemos = [
     crumbs={crumbs}
   />
 
-  <section class="section" aria-labelledby="figura">
+  <section class="section band-amarillo" aria-labelledby="figura">
     <div class="wrap fig-row">
-      <Figura3D id="estudio" poses={['01_frontal_neutro', '28_transformacion_compacta', '29_transformacion_vertical', '30_transformacion_puente', '33_transformacion_circular']} start="01_frontal_neutro" label="La figura de Sekoa cambiando de forma" class="fig-row__stage" />
+      <figure class="fig-seq">
+        <ol role="list" class="fig-seq__row">
+          <li><Pose name="01_frontal_neutro" width={120} alt="La figura de Sekoa de pie." /></li>
+          <li><Pose name="28_transformacion_compacta" width={140} alt="La figura agachada, compacta." /></li>
+          <li><Pose name="29_transformacion_vertical" width={120} alt="La figura estirada hacia arriba." /></li>
+          <li><Pose name="30_transformacion_puente" width={170} alt="La figura doblada como un puente." /></li>
+          <li><Pose name="33_transformacion_circular" width={150} alt="La figura cerrada en un círculo." /></li>
+        </ol>
+        <figcaption class="small">Secuencia de transformación del Brand Book de Sekoa.</figcaption>
+      </figure>
       <div class="fig-row__text">
         <h2 id="figura">La figura que se convierte en lo que construimos</h2>
         <p class="lead">
@@ -101,8 +110,28 @@ const noHacemos = [
     gap: var(--s-6) var(--col-gap);
     align-items: center;
   }
-  :global(.fig-row__stage) {
-    min-height: 22rem;
+  .fig-seq {
+    margin: 0;
+    display: grid;
+    gap: var(--s-4);
+  }
+  .fig-seq__row {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: end;
+    gap: var(--s-3);
+    border-bottom: 1px solid var(--c-negro);
+    padding-bottom: var(--s-2);
+  }
+  .fig-seq__row :global(img) {
+    width: 100%;
+    height: auto;
+    max-height: 9rem;
+    object-fit: contain;
+    object-position: bottom;
+  }
+  .fig-seq figcaption {
+    color: var(--muted);
   }
   .fig-row__text h2 {
     margin-bottom: var(--s-4);
@@ -113,10 +142,10 @@ const noHacemos = [
   }
   @media (min-width: 900px) {
     .fig-row {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     }
-    :global(.fig-row__stage) {
-      min-height: 32rem;
+    .fig-seq__row :global(img) {
+      max-height: 14rem;
     }
   }
   .sec-t {

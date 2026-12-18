@@ -440,3 +440,35 @@ em.serif {
 [hidden] {
   display: none !important;
 }
+
+/* Bandas de color de la paleta (segunda iteración).
+ * Celadón: web y tecnología. Amarillo: redes y calidez. Gris frío: presencia y datos.
+ * Negro y blanco siguen dominando; el burdeos queda para identidad y para el cierre comercial. */
+.band-celadon {
+  background: var(--c-celadon);
+  color: var(--c-negro);
+  --ink: var(--c-negro);
+  --muted: #17383d; /* 9.9:1 sobre celadón */
+  --rule: #4f8f98;
+  --focus: var(--c-negro);
+}
+.band-amarillo {
+  background: var(--c-amarillo);
+  color: var(--c-negro);
+  --ink: var(--c-negro);
+  --muted: #47442a; /* 8.4:1 sobre amarillo */
+  --rule: #c9c28a;
+  --focus: var(--c-burdeos);
+}
+.band-gris {
+  background: var(--c-gris);
+  color: var(--c-blanco);
+  --ink: var(--c-blanco);
+  --muted: var(--c-blanco);
+  --rule: #8d8d8f;
+  --focus: var(--c-amarillo);
+}
+.band-celadon a:hover,
+.band-amarillo a:hover {
+  color: var(--c-burdeos);
+}

@@ -1,7 +1,8 @@
 ---
 import { getCollection, getEntries } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import Figura3D from '../../components/Figura3D.astro';
+import ServicioVisual from '../../components/ServicioVisual.astro';
+import { colorServicio } from '../../data/referencias';
 import Icon from '../../components/Icon.astro';
 import Arrow from '../../components/Arrow.astro';
 import Faq from '../../components/Faq.astro';
@@ -47,8 +48,8 @@ if (d.preguntas.length) ld.push(faqLd(d.preguntas));
           <a class="link" href="#alcance">Ver qué incluye</a>
         </div>
       </div>
-      <div class="sh__stage">
-        <Figura3D id={`svc-${s.id}`} poses={[d.pose]} start={d.pose} label="" eager />
+      <div class:list={['sh__stage', `sh__stage--${colorServicio[s.id]}`]}>
+        <ServicioVisual id={s.id} eager />
       </div>
     </div>
   </header>
@@ -268,14 +269,11 @@ if (d.preguntas.length) ld.push(faqLd(d.preguntas));
   }
   .sh__stage {
     position: relative;
-    height: 22rem;
     margin-inline: calc(-1 * var(--gutter));
-    border-top: 1px solid var(--c-negro);
-    background: var(--c-papel);
+    padding-bottom: var(--s-4);
   }
-  .sh__stage :global(.fig) {
-    position: absolute;
-    inset: 0;
+  .sh__stage :global(.sv__cap) {
+    padding-inline: var(--gutter);
   }
   @media (min-width: 900px) {
     .sh__in {
@@ -286,9 +284,12 @@ if (d.preguntas.length) ld.push(faqLd(d.preguntas));
       border-right: 1px solid var(--c-negro);
     }
     .sh__stage {
-      height: auto;
       margin: 0 calc(-1 * var(--gutter)) 0 0;
-      border-top: 0;
+      padding: var(--s-8) 0 var(--s-5) var(--s-6);
+      align-self: start;
+    }
+    .sh__stage :global(.sv__cap) {
+      padding-inline: 0 var(--gutter);
     }
   }
 

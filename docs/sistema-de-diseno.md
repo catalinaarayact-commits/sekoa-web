@@ -4,19 +4,27 @@ Fuente de verdad: `src/styles/tokens.css`. Este documento explica cómo usarlos.
 
 ## Color
 
-| Token | Valor | Uso |
+Segunda iteración (diciembre 2026): a pedido de Cata, toda la paleta tiene presencia intencional. Blanco y negro siguen como base; cada color tiene un rol fijo para que su aparición nunca sea al azar.
+
+| Token | Valor | Rol |
 |---|---|---|
-| `--c-blanco` | #FFFFFF | Fondo principal |
-| `--c-negro` | #000000 | Texto, botones, bandas negras (proyectos, pie) |
-| `--c-burdeos` | #780000 | Acento: foco, error, hover de botón, **una** banda de cierre por página |
-| `--c-celadon` | #7DC4CE | Reservado; no se usa en la interfaz actual |
-| `--c-amarillo` | #EDE7B3 | Marcadores pequeños (viñetas de alcance, etiqueta "conceptual") |
-| `--c-gris` | #6F6F71 | Del Brand Book; en texto se usa la variante accesible `--c-texto-suave` |
-| `--c-papel` | #F4F4F3 | Bandas claras alternas, fondo de ilustraciones |
+| `--c-blanco` | #FFFFFF | Fondo principal, descanso entre bloques de color |
+| `--c-negro` | #000000 | Texto, botones, banda de proyectos, pie |
+| `--c-celadon` | #7DC4CE | **Web y tecnología.** Escenario 3D de la portada, visual de Diseño web, banda "Por qué un estudio pequeño" |
+| `--c-burdeos` | #780000 | **Identidad.** Visual de Branding, cifras del proceso, foco, error y el cierre comercial |
+| `--c-amarillo` | #EDE7B3 | **Redes y calidez.** Banda "Qué es Sekoa", Social Brand Kit, personalidad del personaje en Estudio |
+| `--c-gris` | #6F6F71 | **Presencia y datos.** Visual de Presencia digital (solo texto blanco encima) |
+| `--c-papel` | #F4F4F3 | Bandas claras secundarias |
 | `--c-texto-suave` | #5B5B5D | Texto secundario sobre blanco (6.6:1) |
 | `--c-texto-suave-osc` | #B4B4B6 | Texto secundario sobre negro (9.6:1) |
 
-Proporción aproximada: 65 % blanco, 20 % negro, 10 % papel/gris, 5 % burdeos y amarillo.
+Bandas de color: `.band-celadon`, `.band-amarillo`, `.band-gris`, `.band-bur`, `.band-black`. Cada una redefine `--ink`, `--muted`, `--rule` y `--focus` con contraste AA comprobado (axe en todas las páginas).
+
+Reglas:
+- El color va en superficies grandes (escenarios de imagen, bandas), no en iconos ni botones.
+- Nunca dos bandas del mismo color seguidas. En la portada el orden es blanco, amarillo, servicios (celadón, burdeos, amarillo, gris, negro), negro, blanco, celadón, blanco, burdeos, negro.
+- Celadón y amarillo nunca como color de texto sobre blanco (no alcanzan contraste).
+- El índice de servicios (portada, catálogo) usa un cuadrado del color de cada servicio como clave visual.
 
 ## Tipografía
 
@@ -36,12 +44,14 @@ Proporción aproximada: 65 % blanco, 20 % negro, 10 % papel/gris, 5 % burdeos y 
 |---|---|
 | `.btn` | Rectangular, radio 2 px, negro. Hover burdeos y la flecha del set gestual avanza 4 px. Variantes `--light` y `--ghost`. Alto mínimo 52 px |
 | `.link` | Subrayado de 1 px dibujado con `background`, para controlar grosor y distancia |
-| `BrowserFrame` / `PhoneFrame` | Marcos de línea derivados del icono "ventana web". Solo con capturas reales |
-| `Figura3D` | Personaje extruido en 3D con pose fija de respaldo |
+| `BrowserFrame` / `PhoneFrame` | Marcos de línea derivados del icono "ventana web". Capturas reales (proyectos) o de webs de ejemplo (rotuladas) |
+| `Escena3D` | Portada 3D: computador y celular con webs de ejemplo, render fijo de respaldo |
+| `ServicioBloque` | Servicio completo en la portada (qué resuelve, qué incluye, modalidades, visual). Cinco variantes de composición |
+| `ServicioVisual` | Composición de imágenes de ejemplo propia de cada servicio, en su color, con el rótulo "Ejemplo conceptual" |
 | `Pose`, `Icon` | PNG oficiales del kit, convertidos a WebP al compilar |
 | `Faq` | `<details>` nativo |
 | `Formulario` | Opciones como bloques de borde negro; la elegida se invierte a negro |
-| `Cierre` | Única banda burdeos. Atajos a cotizar por servicio |
+| `Cierre` | Banda burdeos de cierre. Atajos a cotizar por servicio |
 
 ## Movimiento
 
@@ -49,12 +59,20 @@ Proporción aproximada: 65 % blanco, 20 % negro, 10 % papel/gris, 5 % burdeos y 
 - Sin scroll secuestrado, sin animaciones de entrada en cada bloque. El movimiento está concentrado en la figura y en los estados de hover y foco.
 - Transiciones entre páginas con View Transitions nativas (`@view-transition`), que el navegador omite si no las soporta.
 
-## La figura 3D
+## 3D y personaje
 
-- Las poses del kit se vectorizaron con potrace (`public/3d/poses.json`, 14 poses, 17 KB comprimido) y se extruyen en Three.js con biselado. Material negro mate, sombra suave y luz de contorno burdeos.
-- Cambia de pose con un gesto de compresión y estiramiento (420 ms). En Inicio recorre la secuencia de transformación del Brand Book; en la lista de servicios responde al servicio activo.
-- Carga solo si: hay WebGL, no se pidió movimiento reducido ni ahorro de datos, el equipo tiene 4 GB o más de memoria y 4 núcleos o más. En táctil espera el primer gesto; en escritorio, a que la página quede libre. Se pausa fuera de pantalla o con la pestaña oculta.
-- La pose PNG oficial siempre está en el HTML como alternativa y como contenido para lectores de pantalla.
+- **El personaje no se usa en 3D.** La extrusión de la primera versión perdía su identidad (se leía como una mancha). Se usa solo en 2D, con los PNG oficiales, y solo donde tiene intención: una secuencia pequeña en "Qué es Sekoa" (portada), la sección de personalidad en Estudio, la página 404 y las confirmaciones de envío.
+- **3D de la portada** (`src/scripts/estudio-scene.ts`): computador gris frío y celular negro sobre un bloque amarillo, fondo celadón. Las pantallas muestran las webs de ejemplo y cambian cada 4 s con fundido; el puntero inclina levemente la escena. Botones debajo para elegir el ejemplo.
+- Misma dirección que los renders de la biblioteca: materiales mate, una luz de ventana suave desde la izquierda, sombras de contacto, sin reflejos fuertes ni brillos. Nada flota.
+- Carga solo en escritorio con puntero fino, WebGL, sin movimiento reducido ni ahorro de datos y con 4 GB/4 núcleos o más; después de `load` y del primer gesto. En táctil se queda el render fijo (mismo encuadre, generado con `scripts/poster.mjs`). Se pausa fuera de pantalla.
+
+## Imágenes de ejemplo (biblioteca de referencias)
+
+- Webs ficticias hechas en HTML y CSS (`scripts/referencias/webs/`) y capturadas con Playwright: texto legible, estructuras reales.
+- Objetos de marca (latas, tazas, papelería, frascos, cerámica) modelados y renderizados en Three.js con un estudio común (`scripts/referencias/estudio/`).
+- Piezas de branding, redes y presencia digital como composiciones HTML (`scripts/referencias/piezas/`).
+- Cuatro marcas ficticias, cada una con paleta y tipografías propias: Cerro Alegre (tostaduría), Salvia (cosmética natural), Taller Arcilla (cerámica), Faro (contabilidad). Siempre rotuladas "Ejemplo conceptual · marcas ficticias · no son clientes de Sekoa".
+- Regenerar: `python3 -m http.server 4400` en la raíz y `node scripts/referencias/generar.mjs todo`; luego copiar a `src/assets/referencias/` como WebP.
 
 ## Accesibilidad
 

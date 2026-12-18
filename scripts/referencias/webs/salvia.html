@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salvia — Cosmética natural</title>
+<link rel="stylesheet" href="../fuentes/fuentes.css">
+<style>
+:root{--hueso:#eee9e0;--oliva:#6e7458;--arcilla:#c9a58a;--negro:#1b1b19}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter Tight',sans-serif;background:var(--hueso);color:var(--negro);font-size:17px;line-height:1.5}
+nav{display:flex;align-items:center;justify-content:space-between;padding:24px 56px}
+.logo{font-family:'Instrument Serif';font-style:italic;font-size:40px;line-height:1}
+nav .links{display:flex;gap:30px;font-size:14px;letter-spacing:.02em}
+nav .bag{font-size:14px;border-bottom:1px solid}
+.hero{position:relative;margin:0 24px;border-radius:18px;overflow:hidden;height:720px}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.hero .t{position:relative;padding:72px 64px;max-width:640px}
+.over{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--oliva);font-weight:500}
+h1{font-family:'Instrument Serif';font-weight:400;font-size:104px;line-height:.92;letter-spacing:-.02em;margin:18px 0 24px}
+h1 i{color:var(--oliva)}
+.hero p{font-size:19px;max-width:32ch;color:#3d3b35}
+.cta{display:inline-block;margin-top:30px;background:var(--negro);color:var(--hueso);padding:16px 28px;border-radius:99px;font-size:15px;font-weight:500}
+.ing{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:72px 56px 0;border-top:1px solid #c9c1b2}
+.ing div{padding:28px 24px 0 0}
+.ing b{font-family:'Instrument Serif';font-weight:400;font-size:34px;display:block}
+.ing span{font-size:15px;color:#5b584f}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:72px 24px}
+.duo figure{border-radius:18px;overflow:hidden;position:relative;aspect-ratio:1/1}
+.duo img{width:100%;height:100%;object-fit:cover}
+.duo figcaption{position:absolute;left:28px;bottom:26px;color:var(--hueso);font-family:'Instrument Serif';font-size:40px;line-height:1}
+.duo figcaption small{display:block;font-family:'Inter Tight';font-size:14px;margin-top:8px;opacity:.85}
+.band{background:var(--oliva);color:var(--hueso);padding:88px 56px;display:flex;justify-content:space-between;align-items:end}
+.band h2{font-family:'Instrument Serif';font-weight:400;font-size:72px;line-height:.95;max-width:12ch}
+.band .cta{background:var(--hueso);color:var(--negro)}
+@media(max-width:700px){
+ nav{padding:18px 20px}nav .links{display:none}.logo{font-size:34px}
+ .hero{margin:0 12px;height:640px;border-radius:14px}.hero img{object-position:62% 100%;top:auto;height:58%}
+ .hero .t{padding:36px 24px}h1{font-size:60px}.hero p{font-size:16px}.cta{margin-top:20px;padding:14px 22px}
+ .ing{grid-template-columns:1fr 1fr;margin:44px 20px 0}.ing b{font-size:26px}
+ .duo{grid-template-columns:1fr;margin:44px 12px}.band{display:block;padding:56px 20px}.band h2{font-size:48px;margin-bottom:24px}
+}
+</style></head><body>
+<nav><span class="logo">salvia</span><div class="links"><span>Productos</span><span>Ingredientes</span><span>Puntos de venta</span><span>Nosotras</span></div><span class="bag">Bolsa (0)</span></nav>
+<header class="hero"><img src="../salida/salvia-producto.png" alt=""><div class="t"><span class="over">Nueva línea · Romero y caléndula</span>
+<h1>Cuidado diario, <i>sin vueltas.</i></h1><p>Aceites, jabones y bálsamos con pocos ingredientes, hechos en pequeños lotes en Quilpué.</p><a class="cta" href="#">Conocer la línea</a></div></header>
+<section class="ing"><div><b>7</b><span>ingredientes o menos por producto</span></div><div><b>Lotes chicos</b><span>hechos a mano cada mes</span></div><div><b>Envase</b><span>de vidrio retornable</span></div><div><b>Sin perfume</b><span>sintético agregado</span></div></section>
+<section class="duo"><figure><img src="../salida/salvia-frasco.png" alt=""><figcaption>Aceite corporal<small>Romero · 200 ml</small></figcaption></figure><figure><img src="../salida/salvia-jabon.png" alt=""><figcaption>Jabón en barra<small>Avena y caléndula</small></figcaption></figure></section>
+<section class="band"><h2>Encuentra Salvia cerca de ti.</h2><a class="cta" href="#">Ver puntos de venta</a></section>
+</body></html>

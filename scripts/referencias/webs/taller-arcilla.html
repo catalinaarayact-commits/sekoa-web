@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taller Arcilla</title>
+<link rel="stylesheet" href="../fuentes/fuentes.css">
+<style>
+:root{--cal:#f4f1ec;--arcilla:#a4553a;--cobalto:#2f4aa0;--tinta:#161514}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--cal);color:var(--tinta);font-size:17px;line-height:1.5}
+nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:22px 40px;font-size:14px;text-transform:uppercase;letter-spacing:.08em}
+nav .l{display:flex;gap:26px}nav .r{display:flex;gap:26px;justify-content:end}
+.logo{font-family:Syne;font-weight:700;font-size:24px;letter-spacing:-.01em;text-transform:none}
+.big{font-family:Syne;font-weight:700;font-size:172px;line-height:.82;letter-spacing:-.05em;padding:20px 32px 0;color:var(--arcilla);white-space:nowrap}
+.big span{color:var(--tinta)}
+.row{display:grid;grid-template-columns:340px 1fr;gap:40px;padding:28px 40px 0}
+.row p{font-size:19px}
+.row .meta{margin-top:24px;font-size:13px;text-transform:uppercase;letter-spacing:.1em;display:flex;flex-direction:column;gap:6px}
+.row img{width:100%;aspect-ratio:18/11;object-fit:cover}
+.cls{display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid var(--tinta);margin:80px 40px 0}
+.cls article{padding:26px 26px 40px 0;border-right:1.5px solid var(--tinta);margin-right:26px}
+.cls article:last-child{border:0}
+.cls .n{font-family:Syne;font-size:15px;color:var(--cobalto);font-weight:700}
+.cls h3{font-family:Syne;font-weight:700;font-size:34px;line-height:1;margin:14px 0 12px;letter-spacing:-.02em}
+.cls p{font-size:15px;color:#55514b}
+.feat{display:grid;grid-template-columns:1fr 1fr;margin-top:80px}
+.feat img{width:100%;height:100%;object-fit:cover;aspect-ratio:1}
+.feat .t{background:var(--cobalto);color:var(--cal);padding:64px 56px;display:flex;flex-direction:column;justify-content:space-between}
+.feat h2{font-family:Syne;font-weight:700;font-size:64px;line-height:.95;letter-spacing:-.03em}
+.feat a{align-self:start;border:1.5px solid var(--cal);padding:14px 22px;font-size:14px;text-transform:uppercase;letter-spacing:.08em}
+@media(max-width:700px){
+ nav{grid-template-columns:1fr auto;padding:16px 18px}nav .l{display:none}nav .r span:not(:last-child){display:none}
+ .big{font-size:92px;padding:16px 16px 0;white-space:normal}
+ .row{grid-template-columns:1fr;padding:18px 18px 0;gap:18px}.row p{font-size:16px}.row figure{order:-1}
+ .cls{grid-template-columns:1fr;margin:48px 18px 0}.cls article{border-right:0;border-bottom:1.5px solid var(--tinta);margin:0;padding:22px 0}
+ .feat{grid-template-columns:1fr;margin-top:48px}.feat .t{padding:40px 20px}.feat h2{font-size:40px;margin-bottom:24px}
+}
+</style></head><body>
+<nav><div class="l"><span>Piezas</span><span>Clases</span><span>Encargos</span></div><span class="logo">taller arcilla</span><div class="r"><span>Estudio</span><span>Contacto</span></div></nav>
+<div class="big">Hecho <span>a mano.</span></div>
+<section class="row"><div><p>Somos un taller de cerámica en Ñuñoa. Hacemos objetos de uso diario en series cortas y enseñamos a tornear desde cero.</p>
+<div class="meta"><span>Clases de torno · martes y jueves</span><span>Encargos para restaurantes</span><span>Visitas con reserva</span></div></div>
+<figure><img src="../salida/ceramica.png" alt=""></figure></section>
+<section class="cls">
+<article><span class="n">01</span><h3>Torno inicial</h3><p>Cuatro sesiones para centrar, abrir y levantar tus primeras piezas.</p></article>
+<article><span class="n">02</span><h3>Esmaltes</h3><p>Preparamos esmaltes propios y probamos resultados en horno de alta.</p></article>
+<article><span class="n">03</span><h3>Encargos</h3><p>Vajilla a medida para cocinas y cafeterías, en series de 20 a 200 piezas.</p></article></section>
+<section class="feat"><img src="../salida/ceramica-detalle.png" alt=""><div class="t"><h2>Nueva serie: cuencos de mesa.</h2><a href="#">Ver la serie</a></div></section>
+</body></html>

@@ -2,7 +2,6 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Formulario from '../../components/Formulario.astro';
-import Pose from '../../components/Pose.astro';
 import { breadcrumbLd } from '../../lib/seo';
 
 const crumbs = [
@@ -30,7 +29,6 @@ const pasos = [
       <Formulario tipo="cotizacion" />
     </div>
     <aside class="cz__side" aria-labelledby="despues">
-      <Pose name="25_sosteniendo_celular" width={160} class="cz__pose" />
       <h2 id="despues" class="label">Qué pasa después</h2>
       <ol class="cz__steps">
         {pasos.map((p) => <li>{p}</li>)}
@@ -53,10 +51,6 @@ const pasos = [
     display: grid;
     gap: var(--s-4);
     align-content: start;
-  }
-  .cz__side :global(.cz__pose) {
-    width: 7rem;
-    height: auto;
   }
   .cz__steps {
     counter-reset: p;
