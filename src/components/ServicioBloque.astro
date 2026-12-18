@@ -6,6 +6,7 @@
  */
 import type { CollectionEntry } from 'astro:content';
 import ServicioVisual from './ServicioVisual.astro';
+import VisualWeb from './VisualWeb.astro';
 import Arrow from './Arrow.astro';
 
 interface Props {
@@ -18,7 +19,7 @@ const d = s.data;
 const num = String(n).padStart(2, '0');
 const banda = variante === 'banda' ? 'band-amarillo' : variante === 'negro' ? 'band-black' : '';
 ---
-<article id={s.id} class:list={['sb', `sb--${variante}`, banda]} aria-labelledby={`sb-${s.id}`}>
+<article id={s.id} class:list={['sb', `sb--${variante}`, banda, { 'sb--v3': s.id === 'diseno-web' }]} aria-labelledby={`sb-${s.id}`}>
   <div class="wrap sb__in">
     <header class="sb__head">
       <p class="sb__num label"><span aria-hidden="true">{num}</span> {d.nombreCorto}</p>
@@ -70,7 +71,7 @@ const banda = variante === 'banda' ? 'band-amarillo' : variante === 'negro' ? 'b
     </div>
 
     <div class="sb__visual">
-      <ServicioVisual id={s.id} />
+      {s.id === 'diseno-web' ? <VisualWeb /> : <ServicioVisual id={s.id} />}
     </div>
   </div>
 </article>
@@ -94,8 +95,9 @@ const banda = variante === 'banda' ? 'band-amarillo' : variante === 'negro' ? 'b
     align-items: baseline;
   }
   .sb__num span {
-    font-family: var(--f-serif);
-    font-style: italic;
+    font-family: var(--f-display);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
     font-size: 1.25rem;
     letter-spacing: 0;
     text-transform: none;
@@ -233,12 +235,84 @@ const banda = variante === 'banda' ? 'band-amarillo' : variante === 'negro' ? 'b
     .sb--negro .sb__col--mod { grid-column: auto; }
   }
 
+  /* Dirección visual 3 (Diseño web): jerarquía más clara, listas en superficies, visual fijo al bajar */
+  .sb--v3 {
+    border-top: 0;
+  }
+  .sb--v3 .sb__num {
+    font-size: var(--t-small);
+    color: var(--c-gris);
+  }
+  .sb--v3 .sb__num span {
+    display: inline-grid;
+    place-items: center;
+    min-width: 2.4rem;
+    height: 1.7rem;
+    padding-inline: 0.5rem;
+    border-radius: 7px;
+    background: rgb(125 196 206 / 0.22);
+    color: #1f5b63;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .sb--v3 .sb__title {
+    font-size: clamp(2.2rem, 1.4rem + 3vw, 4rem);
+    letter-spacing: -0.04em;
+    max-width: 12ch;
+  }
+  .sb--v3 .sb__lead {
+    color: #2a2a2c;
+  }
+  .sb--v3 .sb__h {
+    border-bottom: 0;
+    padding-bottom: 0;
+    margin-bottom: var(--s-3);
+    letter-spacing: 0.06em;
+    color: var(--c-gris);
+  }
+  .sb--v3 .sb__col {
+    padding: var(--s-5);
+    border-radius: 14px;
+    background: #f4f5f6;
+  }
+  .sb--v3 .sb__col--mod {
+    background: transparent;
+    padding: 0;
+  }
+  .sb--v3 .sb__list li::before {
+    top: 0.62em;
+    width: 0.4em;
+    height: 0.4em;
+    border-radius: 50%;
+    content: '';
+    background: var(--c-gris);
+  }
+  .sb--v3 .sb__list--ok li::before {
+    background: var(--c-celadon);
+    box-shadow: 0 0 0 3px rgb(125 196 206 / 0.25);
+  }
+  .sb--v3 .sb__mod > div {
+    padding: var(--s-4) var(--s-4) var(--s-4) var(--s-5);
+    border-left: 2px solid var(--c-celadon);
+    border-radius: 0 10px 10px 0;
+    background: linear-gradient(90deg, rgb(125 196 206 / 0.1), transparent);
+  }
+  @media (min-width: 1000px) {
+    .sb--v3 .sb__visual {
+      position: sticky;
+      top: 5.5rem;
+    }
+  }
+
   @media (max-width: 999px) {
     /* En celular el visual va después del titular, antes de los datos */
     .sb__visual { order: 2; margin-inline: calc(-1 * var(--gutter)); }
     .sb__head { order: 1; }
     .sb__info { order: 3; }
     .sb__acts { order: 4; }
-    .sb__visual :global(.sv__cap) { padding-inline: var(--gutter); }
+    .sb__visual :global(.sv__cap),
+    .sb__visual :global(.vw__cap),
+    .sb__visual :global(.vw__ctrl) { padding-inline: var(--gutter); }
+    .sb__visual :global(.vw__stage) { border-radius: 0; }
   }
 </style>

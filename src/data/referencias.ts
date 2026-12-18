@@ -77,3 +77,41 @@ export const colorServicio: Record<string, 'celadon' | 'bur' | 'amarillo' | 'gri
   'presencia-digital': 'gris',
   'soluciones-integradas': 'negro',
 };
+
+/*
+ * Dirección visual 3: imágenes de ejemplo creadas por Cata (diciembre 2026) con generación de imágenes.
+ * Siguen siendo marcas ficticias y se rotulan igual. Ver docs/recursos-y-licencias.md.
+ */
+import v3ArcillaWeb from '../assets/referencias/v3/arcilla-web.webp';
+import v3ArcillaMovil from '../assets/referencias/v3/arcilla-movil.webp';
+import v3ArcillaPresencia from '../assets/referencias/v3/arcilla-presencia.webp';
+import v3CerroWeb from '../assets/referencias/v3/cerro-web.webp';
+import v3CerroWebCompleta from '../assets/referencias/v3/cerro-web-completa.webp';
+import v3CerroLata from '../assets/referencias/v3/cerro-lata.webp';
+import v3CerroManual from '../assets/referencias/v3/cerro-manual.webp';
+import v3CerroIdentidad from '../assets/referencias/v3/cerro-identidad.webp';
+import v3CerroIdentidadAncha from '../assets/referencias/v3/cerro-identidad-ancha.webp';
+import v3FaroWeb from '../assets/referencias/v3/faro-web.webp';
+import v3SalviaPerfil from '../assets/referencias/v3/salvia-perfil.webp';
+import v3SalviaFormatos from '../assets/referencias/v3/salvia-formatos.webp';
+import v3SalviaLanding from '../assets/referencias/v3/salvia-landing-movil.webp';
+import v3SalviaAceite from '../assets/referencias/v3/salvia-aceite.webp';
+import v3SalviaJabones from '../assets/referencias/v3/salvia-jabones.webp';
+
+export const ref3 = {
+  arcillaWeb: { src: v3ArcillaWeb, alt: 'Portada del sitio de Taller Arcilla en computador: titular “Hecho a mano” sobre una foto de tazas, cuencos y un jarrón de cerámica.', marca: marcas.arcilla },
+  arcillaMovil: { src: v3ArcillaMovil, alt: 'Sitio de Taller Arcilla en celular: titular “Hecho a mano”, botón “Conoce el taller” y una sección de piezas.', marca: marcas.arcilla },
+  arcillaPresencia: { src: v3ArcillaPresencia, alt: 'Ficha en el mapa, resultado de búsqueda, página de contacto y perfil en redes de Taller Arcilla, con la misma dirección y horario en todos.', marca: marcas.arcilla },
+  cerroWeb: { src: v3CerroWeb, alt: 'Portada del sitio de Cerro Alegre: titular “Café de origen, tostado en Chile”, una bolsa de café y una taza.', marca: marcas.cerro },
+  cerroWebCompleta: { src: v3CerroWebCompleta, alt: 'Página completa del sitio de Cerro Alegre: portada, cafés de la semana, historia de la tostaduría y suscripción a novedades.', marca: marcas.cerro },
+  cerroLata: { src: v3CerroLata, alt: 'Lata de café Cerro Alegre con ilustración de cerros, junto a un tazón y una taza de espresso sobre fondo burdeos.', marca: marcas.cerro },
+  cerroManual: { src: v3CerroManual, alt: 'Manual de marca de Cerro Alegre abierto en las páginas de logotipo, variaciones, paleta de color y tipografías.', marca: marcas.cerro },
+  cerroIdentidad: { src: v3CerroIdentidad, alt: 'Papelería de Cerro Alegre vista desde arriba: hoja membretada, lata, tarjetas, posavasos y muestras de color.', marca: marcas.cerro },
+  cerroIdentidadAncha: { src: v3CerroIdentidadAncha, alt: 'Identidad de Cerro Alegre aplicada: lata, hoja membretada, tarjetas, posavasos y muestras de color sobre fondo burdeos.', marca: marcas.cerro },
+  faroWeb: { src: v3FaroWeb, alt: 'Portada del sitio de Faro, estudio contable: titular “Tu contabilidad al día, sin estrés” y un panel con el estado de documentos.', marca: marcas.faro },
+  salviaPerfil: { src: v3SalviaPerfil, alt: 'Perfil de Salvia en redes sociales: grilla que alterna fotos de producto y publicaciones de texto en verde oliva y crema.', marca: marcas.salvia },
+  salviaFormatos: { src: v3SalviaFormatos, alt: 'Tres historias y dos publicaciones de Salvia con el mismo sistema de tipografía, hojas y fotos de producto.', marca: marcas.salvia },
+  salviaLanding: { src: v3SalviaLanding, alt: 'Landing de Salvia en celular: “Cosmética natural”, productos destacados, ingredientes y beneficios.', marca: marcas.salvia },
+  salviaAceite: { src: v3SalviaAceite, alt: 'Frasco gotario de aceite facial Salvia sobre una piedra, con hojas de salvia y flores pequeñas.', marca: marcas.salvia },
+  salviaJabones: { src: v3SalviaJabones, alt: 'Dos jabones en barra Salvia, uno crema y uno verde, apilados sobre una piedra.', marca: marcas.salvia },
+} satisfies Record<string, Ref>;

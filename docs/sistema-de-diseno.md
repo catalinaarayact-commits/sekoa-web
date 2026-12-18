@@ -28,8 +28,9 @@ Reglas:
 
 ## Tipografía
 
-- **Bricolage Grotesque** (variable, autoalojada, latin y latin-ext). Títulos con ancho reducido (`font-stretch` 82 % y 88 %) y tracking negativo. Texto corrido en ancho normal.
-- **Libre Baskerville** itálica, solo para una frase de énfasis dentro de un título (clase `.serif`). Nunca en párrafos largos.
+- **General Sans** (variable 200–700) para titulares, peso 600, tracking negativo (`--track-display` −0,045em). La personalidad viene de escala, peso y composición.
+- **Switzer** (variable 100–900) para texto, interfaz y números.
+- Nunca dos familias ni dos colores dentro de un mismo titular. La clase `.serif` quedó neutralizada.
 - Escala fluida: `--t-display`, `--t-h1`…`--t-h4`, `--t-lead`, `--t-body` (17 px), `--t-small`, `--t-label` (13 px).
 
 ## Retícula y espacio
@@ -60,6 +61,8 @@ Reglas:
 - Transiciones entre páginas con View Transitions nativas (`@view-transition`), que el navegador omite si no las soporta.
 
 ## 3D y personaje
+
+> Desde el 18-12-2026 (fase 1 de la dirección visual final) el hero es `HeroEscena`: capas CSS 3D con acrílico celadón, volumen burdeos, computador y celular con imágenes de ejemplo, y el personaje como silueta pequeña. Lo de abajo describe la escena WebGL anterior, que ya no se usa en portada.
 
 - **El personaje no se usa en 3D.** La extrusión de la primera versión perdía su identidad (se leía como una mancha). Se usa solo en 2D, con los PNG oficiales, y solo donde tiene intención: una secuencia pequeña en "Qué es Sekoa" (portada), la sección de personalidad en Estudio, la página 404 y las confirmaciones de envío.
 - **3D de la portada** (`src/scripts/estudio-scene.ts`): computador gris frío y celular negro sobre un bloque amarillo, fondo celadón. Las pantallas muestran las webs de ejemplo y cambian cada 4 s con fundido; el puntero inclina levemente la escena. Botones debajo para elegir el ejemplo.

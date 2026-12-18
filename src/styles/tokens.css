@@ -29,10 +29,11 @@
   --error: var(--c-burdeos);
 
   /* Tipografía */
-  --f-sans: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
-  --f-serif: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
+  /* Dirección visual 3 (18-12-2026, pedido de Cata): General Sans en titulares, Switzer en texto e interfaz. */
+  --f-display: 'General Sans', 'Switzer', ui-sans-serif, system-ui, sans-serif;
+  --f-sans: 'Switzer', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --t-display: clamp(2.75rem, 1.4rem + 5vw, 6.25rem);
+  --t-display: clamp(2.6rem, 1.3rem + 4.6vw, 5.75rem);
   --t-h1: clamp(2.5rem, 1.7rem + 4vw, 5rem);
   --t-h2: clamp(2.1rem, 1.5rem + 2.8vw, 3.75rem);
   --t-h3: clamp(1.4rem, 1.2rem + 0.8vw, 1.875rem);
@@ -42,13 +43,13 @@
   --t-small: 0.9375rem;
   --t-label: 0.8125rem;
 
-  --lh-tight: 0.98;
-  --lh-head: 1.05;
+  --lh-tight: 0.96;
+  --lh-head: 1.04;
   --lh-body: 1.55;
-  --track-display: -0.035em;
-  --track-head: -0.02em;
-  --stretch-display: 82%;
-  --stretch-head: 88%;
+  --track-display: -0.045em;
+  --track-head: -0.03em;
+  --stretch-display: 100%;
+  --stretch-head: 100%;
 
   /* Espacio: escala de 4 */
   --s-1: 0.25rem;

@@ -83,7 +83,7 @@ test('robots y sitemap', async ({ request }) => {
 test('menú móvil: abre, enfoca y cierra con Escape', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  const btn = page.locator('button[aria-controls]').first();
+  const btn = page.locator('[data-menu-toggle]');
   await expect(btn).toHaveAttribute('aria-expanded', 'false');
   await btn.click();
   await expect(btn).toHaveAttribute('aria-expanded', 'true');
@@ -154,27 +154,53 @@ test.describe('formulario de cotización', () => {
   });
 });
 
-test('portada 3D: con movimiento reducido queda el render fijo', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
-  await page.waitForTimeout(1500);
-  await expect(page.locator('[data-estudio]')).not.toHaveClass(/is-3d/);
-  await expect(page.locator('[data-estudio] img').first()).toBeVisible();
-});
-
-test('portada 3D: se activa con WebGL, cambia de ejemplo y no deja errores', async ({ page }) => {
+test('portada: las pestañas cambian la escena, se manejan con teclado y no dejan errores', async ({ page }) => {
   const errores: string[] = [];
   page.on('pageerror', (e) => errores.push(e.message));
   page.on('console', (m) => m.type() === 'error' && errores.push(m.text()));
   await page.goto('/');
-  await page.waitForLoadState('load');
-  await page.mouse.move(400, 300);
-  await page.mouse.move(600, 400);
-  await expect(page.locator('[data-estudio]')).toHaveClass(/is-3d/, { timeout: 15_000 });
-  const segundo = page.locator('.e3d__btn').nth(1);
-  await segundo.click();
-  await expect(segundo).toHaveAttribute('aria-pressed', 'true');
+  const tabs = page.locator('.hs [role="tab"]');
+  await expect(tabs).toHaveCount(4);
+  await tabs.nth(1).click();
+  await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('[data-hs]')).toHaveAttribute('data-vista', 'branding');
+  await tabs.nth(1).press('ArrowRight');
+  await expect(tabs.nth(2)).toBeFocused();
+  await expect(page.locator('[data-hs]')).toHaveAttribute('data-vista', 'redes');
+  await expect(page.locator('.hs__cap')).toContainText('Ejemplo conceptual');
   expect(errores).toEqual([]);
+});
+
+test('portada: con movimiento reducido no hay cambio automático', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.waitForTimeout(7500);
+  await expect(page.locator('[data-hs]')).toHaveAttribute('data-vista', 'web');
+  await expect(page.locator('[data-hs-play]')).toBeHidden();
+});
+
+test('encabezado: el panel de servicios abre, muestra los cinco y cierra con Escape', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
+  const btn = page.locator('[data-svc-toggle]');
+  await btn.click();
+  await expect(btn).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('.psv a[data-svc]')).toHaveCount(5);
+  await page.keyboard.press('Escape');
+  await expect(btn).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator('#panel-servicios')).toBeHidden();
+});
+
+test('diseño web: alterna escritorio y celular, y avisa si un ejemplo no tiene vista móvil', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/#diseno-web');
+  const vw = page.locator('[data-vw]');
+  await vw.locator('[data-modo-btn="movil"]').click();
+  await expect(vw).toHaveAttribute('data-modo', 'movil');
+  await vw.locator('[data-proj-btn="faro"]').click();
+  await expect(vw).toHaveAttribute('data-modo', 'escritorio');
+  await expect(vw.locator('[data-vw-note]')).toContainText('solo tiene vista de escritorio');
+  await expect(vw.locator('figcaption')).toContainText('Ejemplo conceptual');
 });
 
 test('servicios: el catálogo muestra la información sin abrir nada y el índice lleva a cada servicio', async ({ page }) => {

@@ -1,0 +1,378 @@
+---
+/**
+ * Visual interactivo de Diseño web (dirección visual 3).
+ * Un navegador y un celular sobre una placa de acrílico celadón. Se puede alternar entre la vista
+ * de escritorio y la de celular del mismo proyecto, y cambiar entre tres ejemplos. En el ejemplo de
+ * Cerro Alegre la página completa avanza dentro del navegador a medida que bajas por la sección.
+ * Sin JavaScript, se ve la vista de escritorio de Taller Arcilla con el celular al lado.
+ */
+import { Image } from 'astro:assets';
+import { ref3, ROTULO } from '../data/referencias';
+
+interface Props {
+  eager?: boolean;
+}
+const { eager = false } = Astro.props;
+const loading = eager ? 'eager' : 'lazy';
+
+const proyectos = [
+  { id: 'arcilla', nombre: 'Taller Arcilla', url: 'tallerarcilla · ejemplo', esc: ref3.arcillaWeb, mov: ref3.arcillaMovil, largo: false },
+  { id: 'cerro', nombre: 'Cerro Alegre', url: 'cerroalegre · ejemplo', esc: ref3.cerroWebCompleta, mov: null, largo: true },
+  { id: 'faro', nombre: 'Faro', url: 'faro · ejemplo', esc: ref3.faroWeb, mov: null, largo: false },
+] as const;
+---
+<figure class="vw" data-vw data-proyecto="arcilla" data-modo="escritorio">
+  <div class="vw__ctrl">
+    <div class="vw__seg" role="group" aria-label="Vista">
+      <button type="button" aria-pressed="true" data-modo-btn="escritorio">
+        <svg viewBox="0 0 24 16" aria-hidden="true"><rect x="1" y="1" width="22" height="12" rx="1.5" /><path d="M7 15h10" /></svg>
+        Escritorio
+      </button>
+      <button type="button" aria-pressed="false" data-modo-btn="movil">
+        <svg viewBox="0 0 24 16" aria-hidden="true"><rect x="8" y="1" width="8" height="14" rx="1.5" /></svg>
+        Celular
+      </button>
+    </div>
+    <div class="vw__proj" role="group" aria-label="Ejemplo">
+      {proyectos.map((p, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-proj-btn={p.id}>{p.nombre}</button>)}
+    </div>
+  </div>
+
+  <div class="vw__stage">
+    <div class="vw__plate" aria-hidden="true"><i></i></div>
+
+    <div class="vw__browser">
+      <div class="vw__bar" aria-hidden="true">
+        <span class="vw__dots"><i></i><i></i><i></i></span>
+        {proyectos.map((p, i) => <span class:list={['vw__url', { 'is-on': i === 0 }]} data-p={p.id}>{p.url}</span>)}
+      </div>
+      <div class="vw__screen">
+        {
+          proyectos.map((p, i) => (
+            <Image
+              class:list={['vw__img', { 'is-on': i === 0, 'vw__img--largo': p.largo }]}
+              data-p={p.id}
+              src={p.esc.src}
+              alt={p.esc.alt}
+              widths={[600, 900, 1300]}
+              sizes="(min-width: 1000px) 50vw, 92vw"
+              format="webp"
+              quality={80}
+              loading={i === 0 ? loading : 'lazy'}
+              decoding="async"
+            />
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="vw__phone">
+      <div class="vw__phone-screen">
+        <Image class="vw__img is-on" data-p="arcilla" src={ref3.arcillaMovil.src} alt={ref3.arcillaMovil.alt} widths={[280, 480]} sizes="(min-width: 1000px) 16vw, 40vw" format="webp" quality={80} loading={loading} decoding="async" />
+        <span class="vw__island" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <p class="vw__note" aria-live="polite" data-vw-note></p>
+  </div>
+
+  <figcaption class="vw__cap">
+    <b>{ROTULO}</b>
+    {proyectos.map((p, i) => <span class:list={{ 'is-on': i === 0 }} data-p={p.id}>Marca ficticia: {p.esc.marca}. No es cliente de Sekoa.</span>)}
+  </figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-vw]').forEach((root) => {
+    const modoBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-modo-btn]')];
+    const projBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-proj-btn]')];
+    const note = root.querySelector<HTMLElement>('[data-vw-note]')!;
+    const conMovil = new Set(['arcilla']);
+    const nombre = (id: string) => projBtns.find((b) => b.dataset.projBtn === id)?.textContent?.trim() ?? '';
+
+    const sync = () => {
+      const p = root.dataset.proyecto!;
+      let m = root.dataset.modo!;
+      if (m === 'movil' && !conMovil.has(p)) {
+        m = 'escritorio';
+        root.dataset.modo = m;
+        note.textContent = `El ejemplo de ${nombre(p)} solo tiene vista de escritorio.`;
+      } else {
+        note.textContent = '';
+      }
+      modoBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.modoBtn === m)));
+      projBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.projBtn === p)));
+      root.querySelectorAll<HTMLElement>('[data-p]').forEach((el) => {
+        if (el.closest('.vw__phone')) return;
+        el.classList.toggle('is-on', el.dataset.p === p);
+      });
+      root.classList.toggle('sin-movil', !conMovil.has(p));
+    };
+    modoBtns.forEach((b) => b.addEventListener('click', () => { root.dataset.modo = b.dataset.modoBtn!; sync(); }));
+    projBtns.forEach((b) => b.addEventListener('click', () => { root.dataset.proyecto = b.dataset.projBtn!; sync(); }));
+
+    // La página larga avanza con el scroll de la sección (sin secuestrar el scroll).
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const block = root.closest('article') ?? root;
+      let raf = 0;
+      let on = false;
+      const update = () => {
+        const r = block.getBoundingClientRect();
+        const total = r.height + innerHeight * 0.4;
+        const p = Math.min(1, Math.max(0, (innerHeight * 0.7 - r.top) / total));
+        root.style.setProperty('--p', p.toFixed(4));
+      };
+      const onScroll = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); };
+      new IntersectionObserver(([e]) => {
+        if (e?.isIntersecting && !on) { on = true; addEventListener('scroll', onScroll, { passive: true }); update(); }
+        else if (!e?.isIntersecting && on) { on = false; removeEventListener('scroll', onScroll); }
+      }).observe(block);
+    }
+  });
+</script>
+
+<style>
+  .vw {
+    --p: 0;
+    --ease-o: cubic-bezier(0.16, 1, 0.3, 1);
+    margin: 0;
+    display: grid;
+    gap: var(--s-4);
+  }
+  .vw__ctrl {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--s-3);
+  }
+  .vw__seg,
+  .vw__proj {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 10px;
+    background: #eef0f1;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .vw button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 38px;
+    padding: 0 0.85rem;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--c-texto-suave);
+    white-space: nowrap;
+    flex: none;
+    transition: background-color var(--d-fast) var(--ease), color var(--d-fast) var(--ease);
+  }
+  .vw button:hover {
+    color: var(--c-negro);
+  }
+  .vw button[aria-pressed='true'] {
+    background: var(--c-blanco);
+    color: var(--c-negro);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 4px 12px -4px rgb(0 0 0 / 0.12);
+  }
+  .vw button svg {
+    width: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+  }
+  .vw.sin-movil [data-modo-btn='movil'] {
+    opacity: 0.45;
+  }
+
+  /* Escenario: superficie fría con profundidad, sin bloque plano */
+  .vw__stage {
+    container-type: inline-size;
+    position: relative;
+    aspect-ratio: 1.3;
+    border-radius: 18px;
+    background:
+      radial-gradient(80% 70% at 70% 100%, rgb(111 111 113 / 0.14), transparent 70%),
+      linear-gradient(180deg, #f7f8f9, #eceef0);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .vw__plate {
+    position: absolute;
+    left: 14%;
+    top: 9%;
+    width: 80%;
+    height: 78%;
+    border-radius: 2.4cqw;
+    background:
+      linear-gradient(110deg, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0) 30%),
+      linear-gradient(160deg, rgb(125 196 206 / 0.75), rgb(125 196 206 / 0.4));
+    border: 1px solid rgb(255 255 255 / 0.75);
+    box-shadow: 0 3cqw 6cqw -2.5cqw rgb(40 110 120 / 0.45);
+    transform: rotate(-4deg) translateX(calc(var(--p) * -3cqw));
+    z-index: -1;
+  }
+  .vw__plate i {
+    position: absolute;
+    left: 1.4cqw;
+    right: 1.4cqw;
+    bottom: -1cqw;
+    height: 1cqw;
+    border-radius: 0 0 1cqw 1cqw;
+    background: rgb(92 170 182 / 0.6);
+  }
+
+  .vw__browser {
+    position: absolute;
+    left: 5%;
+    top: 12%;
+    width: 78%;
+    border-radius: 1.2cqw;
+    background: var(--c-blanco);
+    box-shadow:
+      0 0 0 1px rgb(0 0 0 / 0.07),
+      0 3cqw 6cqw -2cqw rgb(0 0 0 / 0.35);
+    overflow: hidden;
+    transition: transform 800ms var(--ease-o), opacity 500ms var(--ease), filter 500ms var(--ease);
+    transform-origin: 20% 50%;
+  }
+  .vw__bar {
+    display: flex;
+    align-items: center;
+    gap: 1.4cqw;
+    height: 4cqw;
+    padding-inline: 1.6cqw;
+    background: #f3f4f5;
+    border-bottom: 1px solid #e4e6e8;
+    font-size: clamp(0.55rem, 1.35cqw, 0.75rem);
+    color: #444;
+  }
+  .vw__dots {
+    display: flex;
+    gap: 0.7cqw;
+  }
+  .vw__dots i {
+    width: 1.1cqw;
+    height: 1.1cqw;
+    border-radius: 50%;
+    background: #d3d5d8;
+  }
+  .vw__url {
+    display: none;
+    margin-inline: auto;
+    padding: 0.4cqw 2cqw;
+    border-radius: 0.8cqw;
+    background: var(--c-blanco);
+    transform: translateX(-3cqw);
+  }
+  .vw__url.is-on {
+    display: block;
+  }
+  .vw__screen {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #f4f4f4;
+  }
+  .vw__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    opacity: 0;
+    transition: opacity 500ms var(--ease);
+  }
+  .vw__img.is-on {
+    opacity: 1;
+  }
+  .vw__img--largo {
+    height: auto;
+    transform: translateY(calc(var(--p) * -58%));
+  }
+
+  .vw__phone {
+    position: absolute;
+    right: 5%;
+    bottom: 7%;
+    width: 22%;
+    padding: 0.7cqw;
+    border-radius: 3.4cqw;
+    background: linear-gradient(145deg, #3a3a3c, #0b0b0c 40%);
+    box-shadow:
+      inset 0 0 0 1px #4a4a4c,
+      0 3cqw 5cqw -1.5cqw rgb(0 0 0 / 0.45);
+    transition: transform 800ms var(--ease-o), opacity 500ms var(--ease);
+    transform-origin: 70% 100%;
+  }
+  .vw__phone-screen {
+    position: relative;
+    aspect-ratio: 9 / 17.2;
+    border-radius: 2.7cqw;
+    overflow: hidden;
+    background: #f4f4f4;
+  }
+  .vw__phone .vw__img {
+    opacity: 1;
+  }
+  .vw__island {
+    position: absolute;
+    top: 3%;
+    left: 50%;
+    width: 30%;
+    height: 3.4%;
+    border-radius: 99px;
+    background: #0b0b0c;
+    transform: translateX(-50%);
+  }
+
+  /* Alternancia escritorio / celular */
+  .vw[data-modo='movil'] .vw__browser {
+    transform: translateX(-4%) scale(0.9);
+    opacity: 0.55;
+    filter: saturate(0.6) blur(1px);
+  }
+  .vw[data-modo='movil'] .vw__phone {
+    transform: translateX(-62%) scale(1.7);
+  }
+  .vw.sin-movil .vw__phone {
+    transform: translateY(14%) scale(0.9);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .vw__note {
+    position: absolute;
+    left: 5%;
+    bottom: 4%;
+    font-size: var(--t-label);
+    color: var(--c-gris);
+  }
+  .vw__cap {
+    font-size: var(--t-label);
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em;
+  }
+  .vw__cap b {
+    color: var(--c-negro);
+    font-weight: 600;
+  }
+  .vw__cap span:not(.is-on) {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vw__browser,
+    .vw__phone,
+    .vw__img {
+      transition: none;
+    }
+  }
+</style>

@@ -13,7 +13,9 @@
     "test:e2e": "playwright test --project=e2e",
     "capturas": "node scripts/capturas.mjs",
     "lighthouse": "bash scripts/lighthouse.sh",
-    "pages:dev": "wrangler pages dev dist"
+    "pages:dev": "wrangler pages dev dist",
+    "predev": "node scripts/fuentes.mjs",
+    "prebuild": "node scripts/fuentes.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",

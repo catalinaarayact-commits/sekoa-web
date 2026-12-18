@@ -12,8 +12,9 @@ interface Props {
   class?: string;
   loading?: 'lazy' | 'eager';
   invert?: boolean;
+  [key: `data-${string}`]: string | undefined;
 }
-const { name, alt = '', width = 240, class: cls, loading = 'lazy', invert = false } = Astro.props;
+const { name, alt = '', width = 240, class: cls, loading = 'lazy', invert = false, ...rest } = Astro.props;
 const mod = poses[`../assets/personaje/${name}.png`];
 if (!mod) throw new Error(`Pose no encontrada: ${name}`);
 ---
@@ -26,6 +27,7 @@ if (!mod) throw new Error(`Pose no encontrada: ${name}`);
   quality={90}
   loading={loading}
   class:list={['pose', cls, { 'pose--invert': invert }]}
+  {...rest}
 />
 <style>
   .pose { width: 100%; height: auto; }
