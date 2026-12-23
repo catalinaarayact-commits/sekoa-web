@@ -24,7 +24,7 @@ Sitio oficial de Sekoa (estudio creativo digital, Chile). Astro 7 estático + Ty
 - Servicios y proyectos: `src/content/**.md` (esquema en `src/content.config.ts`). El campo `pendiente` muestra un aviso solo en desarrollo.
 - Preguntas generales y proceso: `src/data/estudio.ts`.
 - Reglas del formulario (cliente y servidor): `src/lib/cotizacion.ts`. Función: `functions/api/cotizar.ts`.
-- Hero de portada: `src/components/HeroEscena.astro` (escena en capas CSS 3D con pestañas). Header y panel de servicios: `src/components/Header.astro`. Visual de Diseño web: `src/components/VisualWeb.astro`. La escena WebGL antigua (`Escena3D.astro`, `estudio-scene.ts`) ya no se usa en portada.
+- Hero de portada: `src/components/HeroEscena.astro` (pestañas y escena en capas CSS de respaldo) + `src/scripts/hero-3d.ts` (escena WebGL real que se carga con el primer gesto). Visual de servicios en portada: `src/components/ServicioCapas.astro`. Header y panel de servicios: `src/components/Header.astro`. Visual de Diseño web: `src/components/VisualWeb.astro`. La escena WebGL antigua (`Escena3D.astro`, `estudio-scene.ts`) ya no se usa en portada.
 - Imágenes v3 (hechas por Cata): `src/assets/referencias/v3/`, catálogo `ref3` en `src/data/referencias.ts`.
 - Imágenes de ejemplo: `src/data/referencias.ts` (catálogo y rótulos), `src/components/ServicioVisual.astro` (composición por servicio). Fuentes para regenerarlas: `scripts/referencias/`.
 - Tokens: `src/styles/tokens.css`.

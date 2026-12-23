@@ -57,7 +57,7 @@ const faq = preguntasGenerales.slice(0, 5);
   </section>
 
   <!-- Qué es Sekoa -->
-  <section class="intro section band-amarillo" aria-labelledby="intro-titulo">
+  <section class="intro section" aria-labelledby="intro-titulo">
     <div class="wrap intro__in">
       <h2 id="intro-titulo" class="label">Qué es Sekoa</h2>
       <p class="intro__text">
@@ -118,7 +118,7 @@ const faq = preguntasGenerales.slice(0, 5);
   </section>
 
   <!-- Diferencias -->
-  <section class="dif section band-celadon" aria-labelledby="dif-titulo">
+  <section class="dif section dif--capas" aria-labelledby="dif-titulo">
     <div class="wrap dif__in">
       <h2 id="dif-titulo" class="dif__title">Por qué trabajar con un estudio pequeño, a propósito.</h2>
       <ul role="list" class="dif__list">
@@ -425,5 +425,19 @@ const faq = preguntasGenerales.slice(0, 5);
     .faq-home {
       grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
     }
+  }
+
+  /* Diferencias: tarjetas sobre una superficie fría, el celadón aparece como acento y no como bloque */
+  .dif--capas {
+    background:
+      radial-gradient(50% 70% at 85% 10%, color-mix(in srgb, var(--c-celadon) 18%, transparent), transparent 70%),
+      linear-gradient(180deg, #f6f7f8, #eef0f2);
+  }
+  .dif--capas :global(.dif__list > li) {
+    background: rgb(255 255 255 / 0.8);
+    border: 1px solid #e3e6e8;
+    border-radius: 14px;
+    padding: var(--s-5);
+    box-shadow: 0 18px 40px -28px rgb(0 0 0 / 0.25);
   }
 </style>

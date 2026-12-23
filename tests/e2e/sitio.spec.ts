@@ -222,9 +222,21 @@ test('portada: cada servicio muestra qué resuelve y qué incluye', async ({ pag
 test('imágenes de ejemplo: siempre rotuladas como conceptuales', async ({ page }) => {
   for (const ruta of ['/', '/servicios/', '/servicios/branding/']) {
     await page.goto(ruta);
-    const figs = page.locator('.sv');
+    const figs = page.locator('.sv, .sc');
     const n = await figs.count();
     expect(n).toBeGreaterThan(0);
     for (let i = 0; i < n; i++) await expect(figs.nth(i).locator('figcaption')).toContainText('Ejemplo conceptual');
   }
+});
+
+test('servicios en portada: los botones traen una pieza al frente y Escape la suelta', async ({ page }) => {
+  await page.goto('/');
+  const fig = page.locator('#branding [data-sc]');
+  const btn = fig.locator('[data-sc-btn]').nth(1);
+  await btn.click();
+  await expect(btn).toHaveAttribute('aria-pressed', 'true');
+  await expect(fig.locator('[data-sc-capa]').nth(1)).toHaveClass(/is-on/);
+  await btn.focus();
+  await page.keyboard.press('Escape');
+  await expect(btn).toHaveAttribute('aria-pressed', 'false');
 });

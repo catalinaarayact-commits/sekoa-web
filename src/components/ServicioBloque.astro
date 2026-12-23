@@ -5,7 +5,7 @@
  * `variante` cambia la composición para que los servicios no se lean como una plantilla repetida.
  */
 import type { CollectionEntry } from 'astro:content';
-import ServicioVisual from './ServicioVisual.astro';
+import ServicioCapas from './ServicioCapas.astro';
 import VisualWeb from './VisualWeb.astro';
 import Arrow from './Arrow.astro';
 
@@ -17,9 +17,10 @@ interface Props {
 const { s, n, variante } = Astro.props;
 const d = s.data;
 const num = String(n).padStart(2, '0');
-const banda = variante === 'banda' ? 'band-amarillo' : variante === 'negro' ? 'band-black' : '';
+// Sin bandas de color plano (dirección visual final): el color vive en las piezas, no en el fondo.
+const banda = '';
 ---
-<article id={s.id} class:list={['sb', `sb--${variante}`, banda, { 'sb--v3': s.id === 'diseno-web' }]} aria-labelledby={`sb-${s.id}`}>
+<article id={s.id} class:list={['sb', `sb--${variante}`, banda, 'sb--v3']} aria-labelledby={`sb-${s.id}`}>
   <div class="wrap sb__in">
     <header class="sb__head">
       <p class="sb__num label"><span aria-hidden="true">{num}</span> {d.nombreCorto}</p>
@@ -71,7 +72,7 @@ const banda = variante === 'banda' ? 'band-amarillo' : variante === 'negro' ? 'b
     </div>
 
     <div class="sb__visual">
-      {s.id === 'diseno-web' ? <VisualWeb /> : <ServicioVisual id={s.id} />}
+      {s.id === 'diseno-web' ? <VisualWeb /> : <ServicioCapas id={s.id} />}
     </div>
   </div>
 </article>
