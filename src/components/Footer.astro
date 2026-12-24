@@ -111,10 +111,8 @@ const year = new Date().getFullYear();
   }
   .ft__mark {
     color: var(--c-blanco);
-    width: 112%;
-    margin-left: -3%;
-    margin-top: var(--s-6);
-    margin-bottom: -9%;
+    width: min(100% - 2 * var(--gutter, 1.25rem), 88rem);
+    margin: var(--s-7) auto var(--s-6);
   }
   .ft__mark :global(.logo) {
     display: block;
@@ -126,11 +124,6 @@ const year = new Date().getFullYear();
     }
     .ft__intro {
       grid-column: auto;
-    }
-    .ft__mark {
-      width: 104%;
-      margin-left: -1.5%;
-      margin-bottom: -7%;
     }
   }
 </style>

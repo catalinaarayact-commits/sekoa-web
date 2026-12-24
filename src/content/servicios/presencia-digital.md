@@ -1,7 +1,7 @@
 ---
 titulo: Presencia digital y SEO local
 nombreCorto: Presencia digital
-orden: 4
+orden: 6
 estado: disponible
 seoTitulo: Presencia digital y SEO local para negocios en Chile
 descripcion: Ordenamos la información de tu negocio en los lugares donde te buscan, para que tus potenciales clientes te encuentren y te contacten. Sin promesas de posiciones.

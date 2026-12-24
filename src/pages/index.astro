@@ -2,14 +2,13 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import HeroSuperficies from '../components/HeroSuperficies.astro';
-import ServicioBloque from '../components/ServicioBloque.astro';
+import ServicioBloque, { type Variante } from '../components/ServicioBloque.astro';
 import Pose from '../components/Pose.astro';
 import ProyectoDestacado from '../components/ProyectoDestacado.astro';
 import Proceso from '../components/Proceso.astro';
 import Faq from '../components/Faq.astro';
 import Cierre from '../components/Cierre.astro';
 import Icon from '../components/Icon.astro';
-import ovalo from '../assets/iconos/09_ovalo_gestual_burdeos.png';
 import Arrow from '../components/Arrow.astro';
 import { diferencias, preguntasGenerales } from '../data/estudio';
 import { faqLd } from '../lib/seo';
@@ -18,7 +17,15 @@ const proyectos = (await getCollection('proyectos', (p) => !p.data.borrador)).so
 const servicios = (await getCollection('servicios')).sort((a, b) => a.data.orden - b.data.orden);
 const disponibles = servicios.filter((x) => x.data.estado === 'disponible');
 const proximos = servicios.filter((x) => x.data.estado === 'proximamente');
-const variantes = ['derecha', 'ancho', 'banda', 'izquierda', 'derecha'] as const;
+const variantes: Record<string, Variante> = {
+  'diseno-web': 'lado',
+  branding: 'ancho',
+  rebranding: 'lado-inv',
+  'social-brand-kit': 'ancho',
+  'meta-ads': 'oscuro',
+  'presencia-digital': 'ancho',
+  'soluciones-integradas': 'ancho',
+};
 const faq = preguntasGenerales.slice(0, 5);
 ---
 <Base
@@ -51,19 +58,18 @@ const faq = preguntasGenerales.slice(0, 5);
   <section class="intro section" aria-labelledby="intro-titulo">
     <div class="wrap intro__in">
       <h2 id="intro-titulo" class="label">Qué es Sekoa</h2>
-      <p class="intro__text">
-        Sekoa es un estudio creativo digital. Trabajamos con pymes, emprendimientos y profesionales independientes que
-        necesitan verse profesionales y ser{' '}
-        <span class="intro__mark">fáciles de encontrar<span class="intro__oval" aria-hidden="true" style={`--oval:url(${ovalo.src})`} /></span>:
-        diseñamos su identidad, construimos su sitio web y ordenamos cómo aparecen en internet, sin separar la estética de
-        lo que tiene que funcionar.
-      </p>
-      <div class="intro__foot">
+      <div class="intro__body">
+        <p class="intro__text">
+          Sekoa es un estudio creativo digital. Trabajamos con pymes, emprendimientos y profesionales independientes que
+          necesitan verse profesionales y ser fáciles de encontrar: diseñamos su identidad, construimos su sitio web y
+          ordenamos cómo aparecen en internet, sin separar la estética de lo que tiene que funcionar.
+        </p>
         <a class="link" href="/estudio/">Conoce el estudio <Arrow /></a>
-        <div class="intro__fig" aria-hidden="true">
-          <Pose name="01_frontal_neutro" width={56} />
-        </div>
       </div>
+      <figure class="intro__fig" aria-hidden="true">
+        <Pose name="10_presentando" width={150} />
+        <span class="intro__suelo"></span>
+      </figure>
     </div>
   </section>
 
@@ -71,9 +77,14 @@ const faq = preguntasGenerales.slice(0, 5);
   <section class="svc" aria-labelledby="servicios-titulo">
     <div class="wrap svc__head">
       <h2 id="servicios-titulo">Lo que hacemos</h2>
-      <p class="lead">Cinco servicios que puedes contratar por separado o juntos. En cada uno te contamos qué resuelve, qué incluye y en qué modalidades viene. El detalle completo y el proceso están en su página.</p>
+      <p class="lead">Servicios que puedes contratar por separado o juntos. En cada uno te contamos qué resuelve, qué incluye y en qué modalidades viene. El detalle completo y el proceso están en su página.</p>
+      <nav class="svc__idx" aria-label="Servicios">
+        <ol role="list">
+          {disponibles.map((x, i) => <li><a href={`#${x.id}`}><span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{x.data.nombreCorto}</a></li>)}
+        </ol>
+      </nav>
     </div>
-    {disponibles.map((x, i) => <ServicioBloque s={x} n={i + 1} variante={variantes[i % variantes.length]!} />)}
+    {disponibles.map((x, i) => <ServicioBloque s={x} n={i + 1} variante={variantes[x.id] ?? 'lado'} />)}
     {
       proximos.length > 0 && (
         <p class="wrap svc__soon small">
@@ -209,53 +220,55 @@ const faq = preguntasGenerales.slice(0, 5);
     font-weight: 450;
     max-width: 30ch;
   }
-  /* El óvalo se mide desde la palabra y deja aire a los lados, para que su trazo
-     pase por los espacios y no por las letras. */
-  .intro__mark {
-    position: relative;
-    isolation: isolate;
-    white-space: nowrap;
-    padding-inline: 0.22em;
-    margin-inline: -0.04em -0.2em;
+  .intro__body {
+    display: grid;
+    gap: var(--s-5);
+    justify-items: start;
   }
-  .intro__oval {
-    background: var(--oval) center / 100% 100% no-repeat;
+  /* El personaje se presenta junto al texto: apoyado en una línea de suelo, con sombra de contacto. */
+  .intro__fig {
+    margin: 0;
+    position: relative;
+    justify-self: end;
+    width: 6.5rem;
+    padding-bottom: 2px;
+  }
+  .intro__fig :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    position: relative;
+  }
+  .intro__suelo {
     position: absolute;
-    left: -0.12em;
-    right: -0.12em;
-    top: -40%;
-    height: 180%;
-    transform: rotate(4deg);
-    z-index: -1;
-    max-width: none;
-    pointer-events: none;
+    left: -140%;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--c-negro);
+  }
+  .intro__suelo::before {
+    content: '';
+    position: absolute;
+    left: 28%;
+    width: 62%;
+    bottom: 0;
+    height: 10px;
+    background: radial-gradient(closest-side, rgb(0 0 0 / 0.22), transparent);
+    transform: translateY(50%);
   }
   @media (min-width: 900px) {
     .intro__in {
-      grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+      grid-template-columns: minmax(0, 3fr) minmax(0, 7fr) minmax(0, 2fr);
       column-gap: var(--col-gap);
+      align-items: end;
     }
-    .intro__in > :last-child {
-      grid-column: 2;
+    .intro__in > h2 {
+      align-self: start;
     }
-  }
-
-  .intro__foot {
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
-    gap: var(--s-5);
-    flex-wrap: wrap;
-  }
-  .intro__fig {
-    display: flex;
-    align-items: end;
-    gap: var(--s-4);
-    height: 5.5rem;
-  }
-  .intro__fig :global(img) {
-    height: 100%;
-    width: auto;
+    .intro__fig {
+      width: 8.5rem;
+    }
   }
 
   /* Servicios */
@@ -269,6 +282,39 @@ const faq = preguntasGenerales.slice(0, 5);
     font-size: var(--t-h1);
     letter-spacing: var(--track-display);
     line-height: var(--lh-tight);
+  }
+  .svc__idx {
+    grid-column: 1 / -1;
+    margin-top: var(--s-4);
+  }
+  .svc__idx ol {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--c-negro);
+  }
+  .svc__idx li {
+    flex: 1 1 9rem;
+  }
+  .svc__idx a {
+    display: flex;
+    gap: var(--s-2);
+    align-items: baseline;
+    min-height: 2.75rem;
+    padding: var(--s-3) var(--s-3) var(--s-3) 0;
+    font-weight: 500;
+    text-decoration: none;
+    color: inherit;
+  }
+  .svc__idx a span {
+    white-space: nowrap;
+    font-size: var(--t-label);
+    color: var(--c-gris);
+    font-variant-numeric: tabular-nums;
+  }
+  .svc__idx a:hover {
+    color: var(--c-burdeos);
   }
   .svc__soon {
     padding-block: var(--s-6);

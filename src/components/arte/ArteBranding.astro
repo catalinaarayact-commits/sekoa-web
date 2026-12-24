@@ -1,0 +1,82 @@
+---
+/**
+ * Branding: composición editorial con fotografías de aplicaciones de identidad de una marca ficticia
+ * (Cerro Alegre). Sin contenedores grises ni imágenes encimadas: tres fotos en retícula, con pie.
+ */
+import { Image } from 'astro:assets';
+import identidad from '../../assets/referencias/v3/cerro-identidad.webp';
+import manual from '../../assets/referencias/v3/cerro-manual.webp';
+import lata from '../../assets/referencias/v3/cerro-lata.webp';
+---
+<figure class="br">
+  <div class="br__grid">
+    <div class="br__a">
+      <Image src={identidad} alt="Papelería de Cerro Alegre: hoja membretada, tarjetas, sticker, muestras de color y envase de café." widths={[700, 1100, 1499]} sizes="(min-width: 64rem) 58vw, 100vw" />
+      <span class="br__pie">Papelería y paleta</span>
+    </div>
+    <div class="br__b">
+      <Image src={manual} alt="Manual de marca de Cerro Alegre abierto en las páginas de logotipo, colores y tipografías." widths={[500, 800, 1200]} sizes="(min-width: 64rem) 34vw, 100vw" />
+      <span class="br__pie">Manual de marca</span>
+    </div>
+    <div class="br__c">
+      <Image src={lata} alt="Envase de café de Cerro Alegre junto a dos tazas." widths={[500, 800, 1200]} sizes="(min-width: 64rem) 34vw, 100vw" />
+      <span class="br__pie">Envase</span>
+    </div>
+  </div>
+  <figcaption class="caption"><strong>Ejemplo conceptual.</strong> Cerro Alegre es una marca ficticia (tostaduría). No es cliente de Sekoa.</figcaption>
+</figure>
+<style>
+  .br {
+    margin: 0;
+    display: grid;
+    gap: var(--s-3);
+  }
+  .br__grid {
+    display: grid;
+    gap: var(--s-3);
+  }
+  .br__grid > div {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--r-window);
+  }
+  .br__grid :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .br__a {
+    aspect-ratio: 1499 / 1049;
+  }
+  .br__b,
+  .br__c {
+    aspect-ratio: 3 / 2;
+  }
+  .br__pie {
+    position: absolute;
+    left: var(--s-3);
+    bottom: var(--s-3);
+    padding: 0.3rem 0.55rem;
+    background: rgb(255 255 255 / 0.92);
+    color: var(--ink);
+    font-size: var(--t-label);
+    font-weight: 500;
+    border-radius: var(--r-control);
+  }
+  @media (min-width: 48rem) {
+    .br__grid {
+      grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr);
+      grid-template-rows: 1fr 1fr;
+    }
+    .br__a {
+      grid-row: 1 / 3;
+      aspect-ratio: auto;
+      min-height: 100%;
+    }
+    .br__b,
+    .br__c {
+      aspect-ratio: auto;
+    }
+  }
+</style>

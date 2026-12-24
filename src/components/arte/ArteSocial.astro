@@ -1,0 +1,211 @@
+---
+/**
+ * Social Brand Kit: un celular con el perfil, una publicación y una historia de la misma marca
+ * ficticia (Salvia), junto a la foto de sus plantillas. Las pantallas de publicación e historia son
+ * HTML real dentro de un celular de proporción correcta.
+ */
+import { Image } from 'astro:assets';
+import Celular from './Celular.astro';
+import perfil from '../../assets/referencias/v3/salvia-perfil.webp';
+import aceite from '../../assets/referencias/v3/salvia-aceite.webp';
+import jabones from '../../assets/referencias/v3/salvia-jabones.webp';
+import formatos from '../../assets/referencias/v3/salvia-formatos.webp';
+
+const vistas = [
+  { id: 'perfil', label: 'Perfil' },
+  { id: 'post', label: 'Publicación' },
+  { id: 'historia', label: 'Historia' },
+];
+---
+<figure class="so" data-so>
+  <div class="so__grid">
+    <div class="so__phone">
+      <Celular label="Perfil, publicación e historia de Salvia en un celular">
+        <div class="so__scr" data-scr="perfil">
+          <Image src={perfil} alt="" widths={[390, 780]} sizes="(min-width: 64rem) 18rem, 60vw" />
+        </div>
+        <div class="so__scr so__post" data-scr="post" hidden>
+          <div class="so__bar"><span class="so__av">s</span><b>salvia</b><i>···</i></div>
+          <div class="so__media"><Image src={aceite} alt="" widths={[390, 780]} sizes="(min-width: 64rem) 18rem, 60vw" /></div>
+          <div class="so__acts" aria-hidden="true"><i></i><i></i><i></i></div>
+          <p class="so__cap"><b>salvia</b> Aceite facial hidratante, con ingredientes de origen vegetal. Nuevo en la tienda.</p>
+        </div>
+        <div class="so__scr so__story" data-scr="historia" hidden>
+          <Image src={jabones} alt="" widths={[390, 780]} sizes="(min-width: 64rem) 18rem, 60vw" />
+          <span class="so__prog" aria-hidden="true"><i></i></span>
+          <span class="so__sav"><span class="so__av">s</span>salvia</span>
+          <p class="so__st">Jabones<br />artesanales</p>
+        </div>
+      </Celular>
+      <div class="so__seg" role="group" aria-label="Formato">
+        {vistas.map((v, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-v={v.id}>{v.label}</button>)}
+      </div>
+    </div>
+    <div class="so__photo">
+      <Image src={formatos} alt="Plantillas de historias y publicaciones de Salvia impresas sobre fondo amarillo, con la misma tipografía, colores y fotos de producto." widths={[700, 1100, 1536]} sizes="(min-width: 64rem) 44vw, 100vw" />
+    </div>
+  </div>
+  <figcaption class="caption"><strong>Ejemplo conceptual.</strong> Salvia es una marca ficticia (cosmética natural). No es cliente de Sekoa.</figcaption>
+</figure>
+
+<script>
+  for (const el of document.querySelectorAll<HTMLElement>('[data-so]')) {
+    const btns = [...el.querySelectorAll<HTMLButtonElement>('[data-v]')];
+    btns.forEach((b) =>
+      b.addEventListener('click', () => {
+        for (const x of btns) x.setAttribute('aria-pressed', String(x === b));
+        for (const s of el.querySelectorAll<HTMLElement>('[data-scr]')) s.hidden = s.dataset.scr !== b.dataset.v;
+      }),
+    );
+  }
+</script>
+
+<style>
+  .so {
+    margin: 0;
+    display: grid;
+    gap: var(--s-3);
+  }
+  .so__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-5);
+    align-items: end;
+  }
+  .so__phone {
+    display: grid;
+    gap: var(--s-4);
+    justify-items: center;
+  }
+  .so__phone :global(.cel) {
+    max-width: 17rem;
+  }
+  .so__scr {
+    position: absolute;
+    inset: 0;
+    font-family: var(--f-sans);
+    color: #111;
+  }
+  .so__scr :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .so__scr[hidden] {
+    display: none !important;
+  }
+  .so__bar {
+    display: flex;
+    align-items: center;
+    gap: 3cqw;
+    padding: 14cqw 4cqw 3cqw;
+    font-size: 3.6cqw;
+  }
+  .so__bar i {
+    margin-left: auto;
+    font-style: normal;
+  }
+  .so__av {
+    display: inline-grid;
+    place-items: center;
+    width: 8cqw;
+    height: 8cqw;
+    border-radius: 50%;
+    background: #6b7a45;
+    color: #f3efd9;
+    font: 600 4cqw/1 Georgia, serif;
+  }
+  .so__media {
+    aspect-ratio: 4 / 5;
+  }
+  .so__acts {
+    display: flex;
+    gap: 4cqw;
+    padding: 3cqw 4cqw;
+  }
+  .so__acts i {
+    width: 6cqw;
+    height: 6cqw;
+    border: 0.5cqw solid #111;
+    border-radius: 1.6cqw;
+  }
+  .so__cap {
+    margin: 0;
+    padding: 0 4cqw;
+    font-size: 3.4cqw;
+    line-height: 1.4;
+  }
+  .so__story {
+    background: #000;
+  }
+  .so__prog {
+    position: absolute;
+    top: 11cqw;
+    left: 3cqw;
+    right: 3cqw;
+    height: 0.8cqw;
+    background: rgb(255 255 255 / 0.45);
+    border-radius: 1cqw;
+  }
+  .so__prog i {
+    display: block;
+    width: 55%;
+    height: 100%;
+    background: #fff;
+    border-radius: 1cqw;
+  }
+  .so__sav {
+    position: absolute;
+    top: 15cqw;
+    left: 4cqw;
+    display: flex;
+    gap: 2.5cqw;
+    align-items: center;
+    color: #fff;
+    font-size: 3.6cqw;
+    font-weight: 600;
+    text-shadow: 0 1px 4px rgb(0 0 0 / 0.4);
+  }
+  .so__st {
+    position: absolute;
+    left: 7cqw;
+    right: 7cqw;
+    top: 30cqw;
+    margin: 0;
+    font: 400 11cqw/1 Georgia, serif;
+    font-style: italic;
+    color: #3f4a22;
+  }
+  .so__seg {
+    display: inline-flex;
+    border: 1px solid var(--ink);
+    border-radius: var(--r-control);
+  }
+  .so__seg button {
+    min-height: var(--hit);
+    padding: 0 var(--s-4);
+    background: none;
+    border: 0;
+    font: 500 var(--t-small) / 1 var(--f-sans);
+    cursor: pointer;
+  }
+  .so__seg button + button {
+    border-left: 1px solid var(--ink);
+  }
+  .so__seg button[aria-pressed='true'] {
+    background: var(--ink);
+    color: #fff;
+  }
+  .so__photo :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--r-window);
+  }
+  @media (min-width: 48rem) {
+    .so__grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+  }
+</style>

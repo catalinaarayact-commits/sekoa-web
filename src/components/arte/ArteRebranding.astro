@@ -1,0 +1,153 @@
+---
+/**
+ * Comparador antes/después de un rebranding (marca ficticia Faro, ejemplo conceptual).
+ * Las dos imágenes tienen la misma composición; un control deslizante nativo (accesible con teclado
+ * y táctil) revela la versión renovada. Sin JavaScript se ven las dos, una sobre otra.
+ * Fuente de las imágenes: scripts/referencias/faro/rebranding.html.
+ */
+import { Image } from 'astro:assets';
+import antes from '../../assets/referencias/rebranding/faro-antes.webp';
+import despues from '../../assets/referencias/rebranding/faro-despues.webp';
+---
+<figure class="rb" data-rb>
+  <div class="rb__stage" style="--pos: 50%">
+    <Image class="rb__img" src={antes} alt="Antes: sitio, tarjeta y publicación de Faro con degradados, emojis, varias tipografías y mensajes en mayúsculas." widths={[800, 1200, 1600]} sizes="(min-width: 64rem) 60vw, 100vw" />
+    <div class="rb__after">
+      <Image class="rb__img" src={despues} alt="Después: el mismo sitio, tarjeta y publicación con una identidad ordenada: una tipografía, azul profundo, celadón y mensajes claros." widths={[800, 1200, 1600]} sizes="(min-width: 64rem) 60vw, 100vw" />
+    </div>
+    <span class="rb__tag rb__tag--a" aria-hidden="true">Antes</span>
+    <span class="rb__tag rb__tag--d" aria-hidden="true">Después</span>
+    <span class="rb__line" aria-hidden="true"><span class="rb__knob"></span></span>
+    <input class="rb__range" type="range" min="0" max="100" value="50" aria-label="Comparar antes y después del rebranding" data-range />
+  </div>
+  <figcaption class="caption"><strong>Ejemplo conceptual.</strong> Faro es una marca ficticia (estudio contable). No es cliente de Sekoa.</figcaption>
+</figure>
+
+<script>
+  for (const el of document.querySelectorAll<HTMLElement>('[data-rb]')) {
+    const stage = el.querySelector<HTMLElement>('.rb__stage')!;
+    const r = el.querySelector<HTMLInputElement>('[data-range]')!;
+    el.classList.add('is-js');
+    const set = () => {
+      stage.style.setProperty('--pos', `${r.value}%`);
+      r.setAttribute('aria-valuetext', Number(r.value) < 15 ? 'Antes' : Number(r.value) > 85 ? 'Después' : `${r.value} % después`);
+    };
+    r.addEventListener('input', set);
+    set();
+  }
+</script>
+
+<style>
+  .rb {
+    margin: 0;
+    display: grid;
+    gap: var(--s-3);
+  }
+  .rb__stage {
+    position: relative;
+    aspect-ratio: 1600 / 1000;
+    overflow: hidden;
+    border-radius: var(--r-window);
+    background: #fff;
+    box-shadow: inset 0 0 0 1px var(--rule);
+  }
+  .rb__stage :global(.rb__img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .rb__after {
+    position: absolute;
+    inset: 0;
+  }
+  /* Sin JS: las dos versiones una bajo otra (la primera es "antes"). */
+  .rb:not(.is-js) .rb__stage {
+    aspect-ratio: auto;
+  }
+  .rb:not(.is-js) .rb__after {
+    position: static;
+  }
+  .rb:not(.is-js) .rb__line,
+  .rb:not(.is-js) .rb__range {
+    display: none;
+  }
+  .rb.is-js .rb__after {
+    clip-path: inset(0 0 0 var(--pos));
+  }
+  .rb__line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos);
+    width: 2px;
+    margin-left: -1px;
+    background: #fff;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12);
+    pointer-events: none;
+  }
+  .rb__knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+  }
+  .rb__knob::before,
+  .rb__knob::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    border: solid var(--ink);
+    border-width: 0 0 2px 2px;
+  }
+  .rb__knob::before {
+    left: 12px;
+    transform: translateY(-50%) rotate(45deg);
+  }
+  .rb__knob::after {
+    right: 12px;
+    transform: translateY(-50%) rotate(-135deg);
+  }
+  .rb__range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    touch-action: pan-y;
+  }
+  .rb__range:focus-visible ~ .rb__line .rb__knob,
+  .rb__stage:has(.rb__range:focus-visible) .rb__knob {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .rb__tag {
+    position: absolute;
+    top: var(--s-3);
+    padding: 0.35rem 0.6rem;
+    font: 600 var(--t-label) / 1 var(--f-sans);
+    background: #fff;
+    color: var(--ink);
+    border-radius: var(--r-control);
+    pointer-events: none;
+  }
+  .rb__tag--a {
+    left: var(--s-3);
+  }
+  .rb__tag--d {
+    right: var(--s-3);
+    background: var(--ink);
+    color: #fff;
+  }
+  .rb:not(.is-js) .rb__tag {
+    display: none;
+  }
+</style>

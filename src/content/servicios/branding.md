@@ -33,6 +33,12 @@ modalidades:
   - nombre: Branding completo
     paraQuien: Para negocios que necesitan un sistema visual más amplio.
     texto: Estrategia, identidad, recursos gráficos, aplicaciones y un manual de marca completo.
+  - nombre: Sistemas de identidad
+    paraQuien: Para marcas que necesitan reglas y recursos para crecer en muchos formatos.
+    texto: Recursos gráficos, retícula, iconografía y reglas para aplicar la identidad de forma consistente.
+  - nombre: Aplicaciones visuales
+    paraQuien: Para marcas con identidad definida que necesitan llevarla a piezas concretas.
+    texto: Diseño de papelería, envases, señalética u otras piezas a partir de tu identidad.
 incluye:
   - Conversación inicial sobre tu negocio, tu público y tu competencia.
   - Propuesta de concepto y dirección creativa.
@@ -77,5 +83,5 @@ preguntas:
 complementarios:
   - diseno-web
   - social-brand-kit
-pendiente: Los entregables exactos de Branding esencial y completo dependen del documento comercial aprobado, que aún no se entrega.
+pendiente: Los entregables exactos de Branding esencial, completo, Sistemas de identidad y Aplicaciones visuales dependen del documento comercial aprobado, que aún no se entrega.
 ---

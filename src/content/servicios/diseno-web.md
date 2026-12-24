@@ -4,8 +4,8 @@ nombreCorto: Diseño web
 orden: 1
 estado: disponible
 seoTitulo: Diseño y desarrollo web para pymes en Chile
-descripcion: Landing pages y sitios web a medida para pymes y emprendimientos en Chile. Claros, adaptados a celular, rápidos y fáciles de actualizar.
-resumen: Landing pages y sitios con secciones, diseñados para tu negocio y construidos para que carguen rápido, se lean bien en el celular y puedas actualizarlos.
+descripcion: Landing pages, webs corporativas y catálogos a medida para pymes y emprendimientos en Chile. Claros, adaptados a celular, rápidos y fáciles de actualizar.
+resumen: Landing pages, webs corporativas y catálogos, diseñados para tu negocio y construidos para que carguen rápido, se lean bien en el celular y puedas actualizarlos.
 pose: 20_dentro_de_ventana
 icono: 02_ventanas_web
 titular: Un sitio que explica tu negocio en el primer minuto.
@@ -32,12 +32,15 @@ modalidades:
   - nombre: Landing page
     paraQuien: Para un servicio, un producto o una campaña puntual.
     texto: Una sola página, larga y enfocada en una acción, como pedir una cotización o escribir por WhatsApp.
-  - nombre: Sitio web con secciones
+  - nombre: Web corporativa
     paraQuien: Para negocios que necesitan presentar varios servicios, trabajos o información.
     texto: Varias páginas conectadas, por ejemplo inicio, servicios, trabajos, nosotros y contacto.
-  - nombre: Web Brand Basics
-    paraQuien: Para negocios que necesitan sitio pero todavía no tienen identidad visual.
-    texto: Una base visual mínima para que el sitio se vea coherente. No reemplaza un proyecto de branding completo.
+  - nombre: Web catálogo
+    paraQuien: Para negocios que necesitan mostrar sus productos o servicios de forma ordenada.
+    texto: Un catálogo navegable de productos o servicios, con un canal directo para consultar o cotizar.
+notas:
+  - titulo: Web Brand Basics, incluida cuando corresponde
+    texto: Si tu negocio todavía no tiene identidad visual, el sitio incluye una base visual sencilla (uso del nombre, colores y tipografías) para que se vea coherente. No es un proyecto de branding completo; si lo necesitas, te recomendamos Branding o Rebranding.
 incluye:
   - Reunión inicial para entender tu negocio, tu público y lo que necesitas del sitio.
   - Propuesta de estructura de páginas y contenidos.
@@ -88,5 +91,5 @@ proyectos:
   - eks
   - soildesertech
   - agrohubs
-pendiente: El alcance exacto de Landing page, Sitio web con secciones y Web Brand Basics depende del documento comercial aprobado, que aún no se entrega.
+pendiente: El alcance exacto de Landing page, Web corporativa, Web catálogo (cantidad de productos, filtros, quién carga el contenido) y de la actualización de contenidos depende del documento comercial aprobado, que aún no se entrega.
 ---

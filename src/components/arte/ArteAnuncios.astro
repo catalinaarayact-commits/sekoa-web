@@ -1,0 +1,338 @@
+---
+/**
+ * Meta Ads: explorador de ubicaciones. La misma pieza de una marca ficticia (Cerro Alegre) adaptada a
+ * feed, historias, reels y Facebook, dentro de un celular de proporción real. Las pantallas son HTML.
+ * No muestra métricas ni resultados: solo cómo se ve y qué exige cada formato.
+ */
+import { Image } from 'astro:assets';
+import Celular from './Celular.astro';
+import lata from '../../assets/referencias/v3/cerro-lata.webp';
+
+const ubicaciones = [
+  { id: 'feed', nombre: 'Feed de Instagram', formato: 'Imagen o carrusel 4:5', nota: 'Se ve entre las publicaciones de las cuentas que la persona sigue.' },
+  { id: 'historia', nombre: 'Historias', formato: 'Vertical 9:16', nota: 'Pantalla completa, entre historias. El mensaje tiene que leerse en segundos.' },
+  { id: 'reels', nombre: 'Reels', formato: 'Video vertical 9:16', nota: 'Video corto con sonido; la marca y la acción deben verse sin depender del audio.' },
+  { id: 'facebook', nombre: 'Feed de Facebook', formato: 'Imagen 1:1 o 4:5', nota: 'Con texto principal sobre la imagen y botón de acción debajo.' },
+];
+---
+<figure class="ad" data-ad>
+  <div class="ad__grid">
+    <div class="ad__phone">
+      <Celular label="Anuncio de Cerro Alegre en distintas ubicaciones de Instagram y Facebook">
+        <div class="ad__scr ad__feed" data-scr="feed">
+          <div class="ad__top">Inicio</div>
+          <div class="ad__hd"><span class="ad__av">CA</span><span><b>cerroalegre.cafe</b><small>Publicidad</small></span></div>
+          <div class="ad__m45"><Image src={lata} alt="" widths={[390, 780]} sizes="18rem" /></div>
+          <div class="ad__cta"><span>Comprar café</span><span>›</span></div>
+          <p class="ad__tx"><b>cerroalegre.cafe</b> Café de origen, tostado esta semana en Valparaíso.</p>
+        </div>
+        <div class="ad__scr ad__story" data-scr="historia" hidden>
+          <Image src={lata} alt="" widths={[390, 780]} sizes="18rem" />
+          <span class="ad__prog"><i></i></span>
+          <span class="ad__sh"><span class="ad__av">CA</span>cerroalegre.cafe <small>Publicidad</small></span>
+          <p class="ad__big">Tostado<br />esta semana.</p>
+          <span class="ad__pill">Comprar café</span>
+        </div>
+        <div class="ad__scr ad__story ad__reel" data-scr="reels" hidden>
+          <Image src={lata} alt="" widths={[390, 780]} sizes="18rem" />
+          <span class="ad__play" aria-hidden="true"></span>
+          <span class="ad__sh ad__sh--b"><span class="ad__av">CA</span>cerroalegre.cafe <small>Publicidad</small></span>
+          <span class="ad__pill ad__pill--b">Comprar café</span>
+        </div>
+        <div class="ad__scr ad__fb" data-scr="facebook" hidden>
+          <div class="ad__top ad__top--fb">Inicio</div>
+          <div class="ad__hd"><span class="ad__av">CA</span><span><b>Cerro Alegre Tostaduría</b><small>Publicidad</small></span></div>
+          <p class="ad__tx">Café de origen, tostado en pequeños lotes. Despacho a todo Chile.</p>
+          <div class="ad__m11"><Image src={lata} alt="" widths={[390, 780]} sizes="18rem" /></div>
+          <div class="ad__fbcta"><span><small>cerroalegre.cl</small><b>Café de la semana</b></span><span class="ad__btn">Comprar</span></div>
+        </div>
+      </Celular>
+    </div>
+    <div class="ad__list" role="group" aria-label="Ubicación del anuncio">
+      {
+        ubicaciones.map((u, i) => (
+          <button type="button" class="ad__opt" aria-pressed={i === 0 ? 'true' : 'false'} data-v={u.id}>
+            <span class="ad__on">{u.nombre}</span>
+            <span class="ad__fmt">{u.formato}</span>
+            <span class="ad__nota">{u.nota}</span>
+          </button>
+        ))
+      }
+      <p class="ad__inv"><strong>Inversión y gestión son cosas distintas.</strong> La inversión publicitaria se paga directamente a Meta; nuestra gestión de campañas es un servicio aparte.</p>
+    </div>
+  </div>
+  <figcaption class="caption"><strong>Ejemplo conceptual.</strong> Cerro Alegre es una marca ficticia (tostaduría). No es cliente de Sekoa. Sin cifras de campaña: no mostramos resultados que no son reales.</figcaption>
+</figure>
+
+<script>
+  for (const el of document.querySelectorAll<HTMLElement>('[data-ad]')) {
+    const btns = [...el.querySelectorAll<HTMLButtonElement>('[data-v]')];
+    btns.forEach((b) =>
+      b.addEventListener('click', () => {
+        for (const x of btns) x.setAttribute('aria-pressed', String(x === b));
+        for (const s of el.querySelectorAll<HTMLElement>('[data-scr]')) s.hidden = s.dataset.scr !== b.dataset.v;
+      }),
+    );
+  }
+</script>
+
+<style>
+  .ad {
+    margin: 0;
+    display: grid;
+    gap: var(--s-4);
+  }
+  .ad__grid {
+    display: grid;
+    gap: var(--s-6);
+    align-items: center;
+  }
+  .ad__phone {
+    display: flex;
+    justify-content: center;
+  }
+  .ad__phone :global(.cel) {
+    max-width: 17.5rem;
+  }
+  .ad__scr {
+    position: absolute;
+    inset: 0;
+    font-family: var(--f-sans);
+    color: #111;
+    background: #fff;
+  }
+  .ad__scr[hidden] {
+    display: none !important;
+  }
+  .ad__scr :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ad__top {
+    padding: 13cqw 4cqw 2cqw;
+    font-weight: 700;
+    font-size: 4.4cqw;
+  }
+  .ad__top--fb {
+    color: #1a56db;
+  }
+  .ad__hd {
+    display: flex;
+    align-items: center;
+    gap: 2.6cqw;
+    padding: 2cqw 3.5cqw;
+    font-size: 3.4cqw;
+    line-height: 1.2;
+  }
+  .ad__hd small {
+    display: block;
+    font-size: 2.8cqw;
+    color: #555;
+  }
+  .ad__av {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 8cqw;
+    height: 8cqw;
+    border-radius: 50%;
+    background: #6e1f1f;
+    color: #f4e9dd;
+    font: 700 2.8cqw/1 Georgia, serif;
+  }
+  .ad__m45 {
+    aspect-ratio: 4 / 5;
+  }
+  .ad__m45 :global(img) {
+    object-position: 46% 50%;
+  }
+  .ad__m11 {
+    aspect-ratio: 1;
+  }
+  .ad__cta {
+    display: flex;
+    justify-content: space-between;
+    padding: 3cqw 3.5cqw;
+    background: #6e1f1f;
+    color: #fff;
+    font-size: 3.4cqw;
+    font-weight: 600;
+  }
+  .ad__tx {
+    margin: 0;
+    padding: 2.6cqw 3.5cqw;
+    font-size: 3.3cqw;
+    line-height: 1.4;
+  }
+  .ad__story {
+    background: #000;
+    color: #fff;
+  }
+  .ad__story :global(img) {
+    object-position: 42% 50%;
+  }
+  .ad__prog {
+    position: absolute;
+    top: 11cqw;
+    left: 3cqw;
+    right: 3cqw;
+    height: 0.8cqw;
+    background: rgb(255 255 255 / 0.45);
+    border-radius: 1cqw;
+  }
+  .ad__prog i {
+    display: block;
+    width: 35%;
+    height: 100%;
+    background: #fff;
+  }
+  .ad__sh {
+    position: absolute;
+    top: 15cqw;
+    left: 4cqw;
+    display: flex;
+    align-items: center;
+    gap: 2.5cqw;
+    font-size: 3.4cqw;
+    font-weight: 600;
+    text-shadow: 0 1px 4px rgb(0 0 0 / 0.5);
+  }
+  .ad__sh small {
+    font-weight: 400;
+    opacity: 0.85;
+  }
+  .ad__sh--b {
+    top: auto;
+    bottom: 26cqw;
+  }
+  .ad__big {
+    position: absolute;
+    left: 6cqw;
+    right: 6cqw;
+    top: 28cqw;
+    margin: 0;
+    font: 600 11cqw/0.98 var(--f-display);
+    letter-spacing: -0.02em;
+    text-shadow: 0 2px 18px rgb(0 0 0 / 0.35);
+  }
+  .ad__pill {
+    position: absolute;
+    left: 50%;
+    bottom: 10cqw;
+    transform: translateX(-50%);
+    padding: 3cqw 7cqw;
+    border-radius: 99px;
+    background: #fff;
+    color: #111;
+    font-size: 3.6cqw;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .ad__pill--b {
+    left: 4cqw;
+    right: 4cqw;
+    transform: none;
+    text-align: center;
+    border-radius: 2cqw;
+  }
+  .ad__play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 16cqw;
+    height: 16cqw;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: rgb(0 0 0 / 0.35);
+  }
+  .ad__play::after {
+    content: '';
+    position: absolute;
+    left: 40%;
+    top: 30%;
+    border-style: solid;
+    border-width: 3.2cqw 0 3.2cqw 5.4cqw;
+    border-color: transparent transparent transparent #fff;
+  }
+  .ad__fbcta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 3cqw 3.5cqw;
+    background: #f0f2f5;
+    font-size: 3.3cqw;
+  }
+  .ad__fbcta small {
+    display: block;
+    color: #555;
+    font-size: 2.8cqw;
+  }
+  .ad__btn {
+    padding: 2cqw 4cqw;
+    border-radius: 1.4cqw;
+    background: #e4e6eb;
+    font-weight: 600;
+  }
+
+  .ad__list {
+    display: grid;
+    border-top: 1px solid currentColor;
+  }
+  .ad__opt {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.25rem var(--s-4);
+    padding: var(--s-4) 0;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+    color: inherit;
+    text-align: left;
+    font-family: var(--f-sans);
+    cursor: pointer;
+    opacity: 0.62;
+    transition: opacity var(--d-fast) var(--ease);
+  }
+  .ad__opt:hover,
+  .ad__opt[aria-pressed='true'] {
+    opacity: 1;
+  }
+  .ad__on {
+    font: 600 var(--t-h4) / 1.2 var(--f-display);
+  }
+  .ad__opt[aria-pressed='true'] .ad__on::before {
+    content: '';
+    display: inline-block;
+    width: 0.5em;
+    height: 0.5em;
+    margin-right: 0.5em;
+    border-radius: 50%;
+    background: var(--c-amarillo);
+    vertical-align: 0.12em;
+  }
+  .ad__fmt {
+    font-size: var(--t-small);
+    align-self: center;
+  }
+  .ad__nota {
+    grid-column: 1 / -1;
+    font-size: var(--t-small);
+    max-width: 46ch;
+    display: none;
+  }
+  .ad__opt[aria-pressed='true'] .ad__nota {
+    display: block;
+  }
+  .ad__inv {
+    margin: var(--s-5) 0 0;
+    font-size: var(--t-small);
+    max-width: 46ch;
+  }
+  @media (min-width: 48rem) {
+    .ad__grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    }
+  }
+</style>

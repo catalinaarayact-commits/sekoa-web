@@ -1,0 +1,36 @@
+---
+/**
+ * Soluciones integradas: todas las superficies de una misma marca ficticia (Taller Arcilla) juntas,
+ * renderizadas con la misma escena 3D del hero (continuidad visual entre el inicio y el cierre de servicios).
+ */
+---
+<figure class="in">
+  <div class="in__crop"><img src="/escena/render/sistema-d.webp" width="1520" height="1120" loading="lazy" decoding="async" alt="Sitio web, celular con el perfil de redes, tarjeta con el logo, publicación impresa y paleta de Taller Arcilla juntos sobre una mesa blanca: la misma identidad en todos los soportes." /></div>
+  <figcaption class="caption"><strong>Ejemplo conceptual.</strong> Taller Arcilla es una marca ficticia (cerámica). No es cliente de Sekoa.</figcaption>
+</figure>
+<style>
+  .in {
+    margin: 0;
+    display: grid;
+    gap: var(--s-3);
+  }
+  /* El render tiene mucho aire alrededor de la mesa: se recorta hacia las piezas. */
+  .in__crop {
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+  }
+  .in img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 60%;
+    transform: scale(1.28);
+    transform-origin: 50% 58%;
+  }
+  @media (min-width: 48rem) {
+    .in__crop {
+      aspect-ratio: 16 / 10;
+    }
+  }
+</style>

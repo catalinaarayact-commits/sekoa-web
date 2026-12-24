@@ -7,7 +7,10 @@
 export const SERVICIOS_OPCIONES = [
   { value: 'diseno-web', label: 'Sitio web' },
   { value: 'branding', label: 'Identidad de marca' },
+  { value: 'rebranding', label: 'Rebranding' },
+  { value: 'rebranding-web', label: 'Rebranding + sitio web' },
   { value: 'social-brand-kit', label: 'Social Brand Kit' },
+  { value: 'meta-ads', label: 'Campañas en Meta Ads' },
   { value: 'presencia-digital', label: 'Presencia digital' },
   { value: 'soluciones-integradas', label: 'Marca y sitio juntos' },
   { value: 'no-se', label: 'Todavía no lo sé' },

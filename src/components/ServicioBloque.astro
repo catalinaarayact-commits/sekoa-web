@@ -2,38 +2,59 @@
 /**
  * Un servicio completo en la portada: qué es, qué resuelve, qué incluye, modalidades y su visual.
  * Toda la información comercial queda visible sin abrir nada; la página del servicio la complementa.
- * `variante` cambia la composición para que los servicios no se lean como una plantilla repetida.
+ *
+ * Cada servicio tiene su propio tratamiento visual (src/components/arte/) y una composición distinta
+ * (`variante`), para que la portada no se lea como una serie de módulos idénticos.
  */
 import type { CollectionEntry } from 'astro:content';
-import ServicioCapas from './ServicioCapas.astro';
-import VisualWeb from './VisualWeb.astro';
+import ArteServicio from './arte/ArteServicio.astro';
 import Arrow from './Arrow.astro';
 
+export type Variante = 'lado' | 'lado-inv' | 'ancho' | 'oscuro';
 interface Props {
   s: CollectionEntry<'servicios'>;
   n: number;
-  variante: 'derecha' | 'izquierda' | 'banda' | 'ancho' | 'negro';
+  variante: Variante;
 }
 const { s, n, variante } = Astro.props;
 const d = s.data;
 const num = String(n).padStart(2, '0');
-// Sin bandas de color plano (dirección visual final): el color vive en las piezas, no en el fondo.
-const banda = '';
+const integradas = s.id === 'soluciones-integradas';
+const destacada = integradas ? d.modalidades[0] : undefined;
+const modalidades = integradas ? d.modalidades.slice(1) : d.modalidades;
 ---
-<article id={s.id} class:list={['sb', `sb--${variante}`, banda, 'sb--v3']} aria-labelledby={`sb-${s.id}`}>
+<article id={s.id} class:list={['sb', `sb--${variante}`, `sb--${s.id}`]} aria-labelledby={`sb-${s.id}`}>
   <div class="wrap sb__in">
     <header class="sb__head">
-      <p class="sb__num label"><span aria-hidden="true">{num}</span> {d.nombreCorto}</p>
+      <p class="sb__num"><span aria-hidden="true">{num}</span>{d.nombreCorto}</p>
       <h3 id={`sb-${s.id}`} class="sb__title">{d.titulo}</h3>
       <p class="sb__lead">{d.resumen}</p>
     </header>
+
+    {
+      destacada && (
+        <div class="sb__dest">
+          <p class="sb__dest-k">Solución destacada</p>
+          <h4 class="sb__dest-t">{destacada.nombre}</h4>
+          <p class="sb__dest-p">{destacada.paraQuien}</p>
+          <p class="sb__dest-x">{destacada.texto}</p>
+          <a class="btn btn--accent" href="/cotizar/?servicio=rebranding-web">
+            Cotizar Rebranding + web <Arrow />
+          </a>
+        </div>
+      )
+    }
+
+    <div class="sb__visual">
+      <ArteServicio id={s.id} />
+    </div>
 
     <div class="sb__info">
       {
         d.problemas.length > 0 && (
           <div class="sb__col">
             <h4 class="sb__h">Lo que resuelve</h4>
-            <ul role="list" class="sb__list sb__list--x">
+            <ul role="list" class="sb__list">
               {d.problemas.slice(0, 3).map((p) => <li>{p}</li>)}
             </ul>
           </div>
@@ -43,18 +64,18 @@ const banda = '';
         d.incluye.length > 0 && (
           <div class="sb__col">
             <h4 class="sb__h">Qué incluye</h4>
-            <ul role="list" class="sb__list sb__list--ok">
+            <ul role="list" class="sb__list">
               {d.incluye.slice(0, 5).map((p) => <li>{p}</li>)}
             </ul>
           </div>
         )
       }
       {
-        d.modalidades.length > 0 && (
-          <div class="sb__col sb__col--mod">
-            <h4 class="sb__h">Modalidades</h4>
+        modalidades.length > 0 && (
+          <div class="sb__col">
+            <h4 class="sb__h">{integradas ? 'Otras combinaciones' : 'Modalidades'}</h4>
             <dl class="sb__mod">
-              {d.modalidades.map((m) => (
+              {modalidades.map((m) => (
                 <div>
                   <dt>{m.nombre}</dt>
                   <dd>{m.paraQuien}</dd>
@@ -64,254 +85,244 @@ const banda = '';
           </div>
         )
       }
+      {
+        d.notas.length > 0 && (
+          <div class="sb__notas">
+            {d.notas.map((x) => (
+              <p>
+                <strong>{x.titulo}.</strong> {x.texto}
+              </p>
+            ))}
+          </div>
+        )
+      }
     </div>
 
     <div class="sb__acts">
-      <a class="btn" href={`/cotizar/?servicio=${s.id}`}>Cotizar este servicio <Arrow /></a>
+      <a class:list={['btn', variante === 'oscuro' && 'btn--light']} href={`/cotizar/?servicio=${s.id}`}>Cotizar este servicio <Arrow /></a>
       <a class="link" href={`/servicios/${s.id}/`}>Alcance, proceso y preguntas <Arrow /></a>
-    </div>
-
-    <div class="sb__visual">
-      {s.id === 'diseno-web' ? <VisualWeb /> : <ServicioCapas id={s.id} />}
     </div>
   </div>
 </article>
 
 <style>
   .sb {
-    padding-block: var(--s-9);
+    padding-block: var(--section);
     border-top: 1px solid var(--rule);
-  }
-  .sb.band-amarillo,
-  .sb.band-black {
-    border-top: 0;
   }
   .sb__in {
     display: grid;
-    gap: var(--s-6);
+    gap: var(--s-7);
+    grid-template-columns: minmax(0, 1fr);
   }
   .sb__num {
     display: flex;
     gap: var(--s-3);
     align-items: baseline;
+    margin: 0;
+    font-size: var(--t-small);
+    font-weight: 500;
   }
   .sb__num span {
-    font-family: var(--f-display);
-    font-weight: 500;
     font-variant-numeric: tabular-nums;
-    font-size: 1.25rem;
-    letter-spacing: 0;
-    text-transform: none;
+    color: var(--c-gris);
   }
   .sb__title {
+    margin-top: var(--s-4);
     font-size: var(--t-h2);
     line-height: var(--lh-head);
     letter-spacing: var(--track-head);
-    font-stretch: var(--stretch-head);
-    margin-top: var(--s-3);
-    max-width: 16ch;
+    max-width: 14ch;
+    text-wrap: balance;
   }
   .sb__lead {
-    font-size: var(--t-lead);
     margin-top: var(--s-4);
-    max-width: 40ch;
+    font-size: var(--t-lead);
+    line-height: 1.45;
+    max-width: 38ch;
   }
   .sb__info {
     display: grid;
     gap: var(--s-6);
   }
   .sb__h {
-    font-size: var(--t-label);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    font-weight: 600;
-    padding-bottom: var(--s-3);
-    border-bottom: 1px solid var(--ink);
-    margin-bottom: var(--s-3);
+    margin: 0 0 var(--s-3);
+    padding-top: var(--s-3);
+    border-top: 1px solid currentColor;
+    font: 600 var(--t-small) / 1.3 var(--f-sans);
   }
   .sb__list {
     display: grid;
     gap: var(--s-2);
+    margin: 0;
+    padding: 0;
     font-size: var(--t-small);
-    line-height: 1.45;
+    line-height: 1.5;
   }
   .sb__list li {
-    padding-left: 1.4em;
+    padding-left: 1.1em;
     position: relative;
   }
   .sb__list li::before {
+    content: '';
     position: absolute;
     left: 0;
-    top: 0;
-    font-weight: 600;
-  }
-  .sb__list--x li::before {
-    content: '—';
-    color: var(--muted);
-  }
-  .sb__list--ok li::before {
-    content: '+';
+    top: 0.62em;
+    width: 0.45em;
+    height: 1px;
+    background: currentColor;
   }
   .sb__mod {
     display: grid;
     gap: var(--s-3);
-    font-size: var(--t-small);
+    margin: 0;
   }
   .sb__mod dt {
     font-weight: 600;
+    font-size: var(--t-small);
   }
   .sb__mod dd {
+    margin: 0.1rem 0 0;
+    font-size: var(--t-small);
     color: var(--muted);
-    line-height: 1.4;
+  }
+  .sb__notas {
+    font-size: var(--t-small);
+    max-width: 62ch;
+  }
+  .sb__notas p {
+    margin: 0;
+    padding: var(--s-3) var(--s-4);
+    border-left: 2px solid var(--c-celadon);
+    background: color-mix(in srgb, var(--c-celadon) 10%, #fff);
   }
   .sb__acts {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--s-4) var(--s-6);
     align-items: center;
-  }
-  .band-black .sb__acts :global(.btn) {
-    background: var(--c-blanco);
-    color: var(--c-negro);
-    border-color: var(--c-blanco);
+    gap: var(--s-4) var(--s-6);
   }
 
-  @media (min-width: 1000px) {
-    .sb {
-      padding-block: var(--s-10);
-    }
+  /* Destacado de Soluciones integradas: Rebranding + Desarrollo web */
+  .sb__dest {
+    display: grid;
+    gap: var(--s-3);
+    padding: var(--s-6);
+    background: var(--c-burdeos);
+    color: #fff;
+  }
+  .sb__dest-k {
+    margin: 0;
+    font-size: var(--t-small);
+    color: rgb(255 255 255 / 0.75);
+  }
+  .sb__dest-t {
+    margin: 0;
+    font: 600 var(--t-h3) / 1.1 var(--f-display);
+    letter-spacing: var(--track-head);
+  }
+  .sb__dest-p {
+    margin: 0;
+    font-size: var(--t-lead);
+    line-height: 1.4;
+    max-width: 36ch;
+  }
+  .sb__dest-x {
+    margin: 0 0 var(--s-3);
+    color: rgb(255 255 255 / 0.82);
+    max-width: 52ch;
+  }
+  .sb__dest :global(.btn) {
+    justify-self: start;
+    background: #fff;
+    color: var(--c-burdeos);
+    border-color: #fff;
+  }
+
+  /* Oscuro (Meta Ads) */
+  .sb--oscuro {
+    background: var(--c-negro);
+    color: #fff;
+    border-top: 0;
+  }
+  .sb--oscuro .sb__num span,
+  .sb--oscuro .sb__mod dd {
+    color: var(--c-texto-suave-osc);
+  }
+  .sb--oscuro :global(.caption) {
+    color: var(--c-texto-suave-osc);
+  }
+  .sb--oscuro :global(.caption strong),
+  .sb--oscuro :global(.link) {
+    color: #fff;
+  }
+
+  @media (min-width: 64rem) {
     .sb__in {
       grid-template-columns: repeat(12, minmax(0, 1fr));
       column-gap: var(--col-gap);
-      row-gap: var(--s-6);
-      align-items: start;
+      row-gap: var(--s-8);
     }
     .sb__info {
-      grid-template-columns: 1fr 1fr;
-      gap: var(--s-6) var(--col-gap);
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: var(--col-gap);
     }
-    .sb__col--mod {
-      grid-column: span 2;
+    .sb__notas {
+      grid-column: 1 / -1;
     }
-    .sb__mod {
-      grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-      gap: var(--s-4) var(--col-gap);
+    .sb__acts {
+      grid-column: 1 / -1;
+      margin-top: calc(var(--s-6) * -1);
     }
-
-    /* Texto a la izquierda, visual a la derecha */
-    .sb--derecha .sb__head,
-    .sb--derecha .sb__info,
-    .sb--derecha .sb__acts { grid-column: 1 / 6; }
-    .sb--derecha .sb__visual { grid-column: 6 / 13; grid-row: 1 / 4; }
-
-    /* Visual a la izquierda, más ancho, sangrando hasta el borde */
-    .sb--izquierda .sb__visual { grid-column: 1 / 8; grid-row: 1 / 4; margin-left: calc(-1 * var(--gutter)); }
-    .sb--izquierda .sb__head,
-    .sb--izquierda .sb__info,
-    .sb--izquierda .sb__acts { grid-column: 8 / 13; }
-
-    /* Banda de color: titular arriba a lo ancho, visual y datos lado a lado */
-    .sb--banda .sb__head { grid-column: 1 / 13; display: grid; grid-template-columns: 7fr 5fr; grid-template-areas: 'num num' 'tit lead'; column-gap: var(--col-gap); align-items: end; }
-    .sb--banda .sb__num { grid-area: num; }
-    .sb--banda .sb__title { grid-area: tit; }
-    .sb--banda .sb__lead { grid-area: lead; margin-top: 0; }
-    .sb--banda .sb__visual { grid-column: 1 / 8; grid-row: 2 / 4; }
-    .sb--banda .sb__info { grid-column: 8 / 13; grid-template-columns: 1fr; }
-    .sb--banda .sb__col--mod { grid-column: auto; }
-    .sb--banda .sb__acts { grid-column: 8 / 13; }
-
-    /* Ancho: datos en tres columnas, visual completo debajo */
-    .sb--ancho .sb__head { grid-column: 1 / 6; }
-    .sb--ancho .sb__info { grid-column: 6 / 13; grid-template-columns: 1fr 1fr; }
-    .sb--ancho .sb__acts { grid-column: 6 / 13; }
-    .sb--ancho .sb__visual { grid-column: 1 / 13; margin-inline: calc(-1 * var(--gutter)); }
-    .sb--ancho .sb__visual :global(.sv__cap) { padding-inline: var(--gutter); }
-
-    /* Negro: compacto, visual a la derecha */
-    .sb--negro .sb__head,
-    .sb--negro .sb__info,
-    .sb--negro .sb__acts { grid-column: 1 / 6; }
-    .sb--negro .sb__visual { grid-column: 6 / 13; grid-row: 1 / 4; }
-    .sb--negro .sb__info { grid-template-columns: 1fr; }
-    .sb--negro .sb__col--mod { grid-column: auto; }
-  }
-
-  /* Dirección visual 3 (Diseño web): jerarquía más clara, listas en superficies, visual fijo al bajar */
-  .sb--v3 {
-    border-top: 0;
-  }
-  .sb--v3 .sb__num {
-    font-size: var(--t-small);
-    color: var(--c-gris);
-  }
-  .sb--v3 .sb__num span {
-    display: inline-grid;
-    place-items: center;
-    min-width: 2.4rem;
-    height: 1.7rem;
-    padding-inline: 0.5rem;
-    border-radius: var(--r-control);
-    background: rgb(125 196 206 / 0.22);
-    color: #1f5b63;
-    font-size: 0.85rem;
-    font-weight: 600;
-  }
-  .sb--v3 .sb__title {
-    font-size: clamp(2.2rem, 1.4rem + 3vw, 4rem);
-    letter-spacing: var(--track-display);
-    max-width: 18ch;
-  }
-  .sb--v3 .sb__lead {
-    color: #2a2a2c;
-  }
-  .sb--v3 .sb__h {
-    border-bottom: 0;
-    padding-bottom: 0;
-    margin-bottom: var(--s-3);
-    letter-spacing: 0.06em;
-    color: var(--c-gris);
-  }
-  /* Columnas con regla negra arriba, sin tarjeta gris: lectura de catálogo, no de panel SaaS. */
-  .sb--v3 .sb__col {
-    padding-top: var(--s-4);
-    border-top: 1px solid var(--c-negro);
-  }
-  .sb--v3 .sb__col--mod {
-    background: transparent;
-    padding: 0;
-  }
-  .sb--v3 .sb__list li::before {
-    top: 0.62em;
-    width: 0.4em;
-    height: 0.4em;
-    border-radius: 50%;
-    content: '';
-    background: var(--c-gris);
-  }
-  .sb--v3 .sb__list--ok li::before {
-    background: var(--c-celadon);
-    box-shadow: 0 0 0 3px rgb(125 196 206 / 0.25);
-  }
-  .sb--v3 .sb__mod > div {
-    padding: var(--s-4) var(--s-4) var(--s-4) var(--s-5);
-    border-left: 2px solid var(--c-celadon);
-  }
-  @media (min-width: 1000px) {
-    .sb--v3 .sb__visual {
+    /* lado: texto a la izquierda, visual a la derecha */
+    .sb--lado .sb__head,
+    .sb--oscuro .sb__head {
+      grid-column: 1 / 6;
+      align-self: start;
       position: sticky;
-      top: 5.5rem;
+      top: 7rem;
     }
-  }
-
-  @media (max-width: 999px) {
-    /* En celular el visual va después del titular, antes de los datos */
-    .sb__visual { order: 2; margin-inline: calc(-1 * var(--gutter)); }
-    .sb__head { order: 1; }
-    .sb__info { order: 3; }
-    .sb__acts { order: 4; }
-    .sb__visual :global(.sv__cap),
-    .sb__visual :global(.vw__cap),
-    .sb__visual :global(.vw__ctrl) { padding-inline: var(--gutter); }
-    .sb__visual :global(.vw__stage) { border-radius: 0; }
+    .sb--lado .sb__visual,
+    .sb--oscuro .sb__visual {
+      grid-column: 6 / -1;
+    }
+    /* lado invertido: visual a la izquierda */
+    .sb--lado-inv .sb__visual {
+      grid-column: 1 / 8;
+      grid-row: 1;
+    }
+    .sb--lado-inv .sb__head {
+      grid-column: 8 / -1;
+      grid-row: 1;
+      align-self: center;
+    }
+    /* ancho: titular y bajada en una fila, visual a todo el ancho */
+    .sb--ancho .sb__head {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--col-gap);
+      align-items: end;
+    }
+    .sb--ancho .sb__head > .sb__num,
+    .sb--ancho .sb__head > .sb__title {
+      grid-column: 1 / 8;
+    }
+    .sb--ancho .sb__head > .sb__lead {
+      grid-column: 8 / -1;
+      grid-row: 2;
+      margin: 0;
+    }
+    .sb--ancho .sb__visual {
+      grid-column: 1 / -1;
+    }
+    .sb--ancho .sb__dest {
+      grid-column: 1 / 6;
+      align-self: start;
+    }
+    .sb--ancho .sb__dest + .sb__visual {
+      grid-column: 6 / -1;
+    }
   }
 </style>

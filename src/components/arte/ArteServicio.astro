@@ -1,0 +1,21 @@
+---
+/** Visual propio de cada servicio (portada, catálogo y página del servicio). */
+import VisualWeb from '../VisualWeb.astro';
+import ArteBranding from './ArteBranding.astro';
+import ArteRebranding from './ArteRebranding.astro';
+import ArteSocial from './ArteSocial.astro';
+import ArteAnuncios from './ArteAnuncios.astro';
+import ArtePresencia from './ArtePresencia.astro';
+import ArteIntegradas from './ArteIntegradas.astro';
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+---
+{id === 'diseno-web' && <VisualWeb />}
+{id === 'branding' && <ArteBranding />}
+{id === 'rebranding' && <ArteRebranding />}
+{id === 'social-brand-kit' && <ArteSocial />}
+{id === 'meta-ads' && <ArteAnuncios />}
+{id === 'presencia-digital' && <ArtePresencia />}
+{id === 'soluciones-integradas' && <ArteIntegradas />}

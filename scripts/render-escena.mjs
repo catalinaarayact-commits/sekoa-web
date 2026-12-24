@@ -50,7 +50,7 @@ for (const { w, h, sufijo } of formatos) {
   page.on('pageerror', (e) => console.error(e.message));
   await page.goto(`http://localhost:${port}/?w=${w}&h=${h}`);
   await page.waitForFunction('window.__ok', null, { timeout: 120000 });
-  for (const estado of ['web', 'identidad', 'redes', 'anuncios']) {
+  for (const estado of ['web', 'identidad', 'redes', 'anuncios', ...(sufijo === 'd' ? ['sistema'] : [])]) {
     const data = await page.evaluate((e) => window.__e.capturar(e, 'image/webp'), estado);
     writeFileSync(`${out}/${estado}-${sufijo}.webp`, Buffer.from(data.split(',')[1], 'base64'));
     console.log('render:', `${estado}-${sufijo}.webp`);

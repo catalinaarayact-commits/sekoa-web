@@ -1,0 +1,46 @@
+---
+/**
+ * Celular dibujado en CSS, con pantalla de proporción real (390 × 844). El contenido va en el slot y
+ * ocupa la pantalla completa: nunca se estira ni se recorta una captura de escritorio dentro.
+ */
+interface Props {
+  class?: string;
+  label?: string;
+}
+const { class: cls, label } = Astro.props;
+---
+<div class:list={['cel', cls]} role={label ? 'img' : undefined} aria-label={label}>
+  <div class="cel__screen"><slot /></div>
+  <span class="cel__isla" aria-hidden="true"></span>
+</div>
+<style>
+  .cel {
+    position: relative;
+    width: 100%;
+    padding: 3.2%;
+    border-radius: 15% / 7%;
+    background: #1d1e20;
+    box-shadow:
+      inset 0 0 0 1.5px #5b5d61,
+      0 30px 60px -28px rgb(0 0 0 / 0.45),
+      0 12px 18px -14px rgb(0 0 0 / 0.3);
+  }
+  .cel__screen {
+    position: relative;
+    aspect-ratio: 390 / 844;
+    border-radius: 12% / 5.6%;
+    overflow: hidden;
+    background: #fff;
+    container-type: inline-size;
+  }
+  .cel__isla {
+    position: absolute;
+    top: 4.6%;
+    left: 50%;
+    width: 27%;
+    height: 2.6%;
+    transform: translateX(-50%);
+    border-radius: 99px;
+    background: #050505;
+  }
+</style>

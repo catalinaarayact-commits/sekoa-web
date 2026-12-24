@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<title>Faro · antes y después (marca ficticia, ejemplo conceptual de rebranding)</title>
+<!--
+  Ejemplo conceptual de rebranding para una marca ficticia (Faro, estudio contable). No es cliente de Sekoa.
+  #antes y #despues tienen exactamente la misma composición, para el comparador de la portada.
+  Capturar a 1600×1000.
+-->
+<style>
+@font-face{font-family:I;src:url(../arcilla/instr.woff2);font-weight:400 700}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1600px;height:1000px;overflow:hidden}
+.s{display:none;width:1600px;height:1000px;padding:70px;gap:40px;grid-template-columns:1fr 420px}
+.s.on{display:grid}
+.web{border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.col{display:grid;gap:40px;grid-template-rows:250px 1fr}
+.card,.post{border-radius:8px;overflow:hidden;position:relative}
+/* ---------- ANTES: identidad hecha a la rápida ---------- */
+#antes{background:#fff;font-family:Arial,Helvetica,sans-serif}
+#antes .web{background:#fff;box-shadow:0 0 0 1px #bbb}
+#antes .nav{background:linear-gradient(#2f6fd6,#1b4fa3);color:#fff;display:flex;align-items:center;gap:18px;padding:16px 30px}
+#antes .nav b{font:bold 30px Georgia,serif;text-shadow:2px 2px 0 #0b2a5c;font-style:italic}
+#antes .nav span{font-size:15px;margin-left:auto;display:flex;gap:22px;text-decoration:underline}
+#antes .hero{flex:1;background:linear-gradient(135deg,#7fb2ff,#e8f1ff);padding:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px}
+#antes .hero h1{font:bold 54px Georgia,serif;color:#163d82;text-shadow:3px 3px 0 #fff,4px 4px 0 #89a}
+#antes .hero p{font-size:20px;color:#333;max-width:38ch}
+#antes .hero .b{background:linear-gradient(#ffb43a,#f08a00);color:#fff;font:bold 22px Arial;padding:16px 36px;border-radius:30px;border:2px solid #c66f00;box-shadow:0 4px 0 #a55c00}
+#antes .ico{font-size:80px;line-height:1}
+#antes .card{background:linear-gradient(160deg,#fff,#dfe8f7);box-shadow:0 0 0 1px #bbb;padding:28px;display:flex;flex-direction:column;justify-content:space-between}
+#antes .card b{font:bold italic 34px Georgia,serif;color:#1b4fa3;text-shadow:1px 1px 0 #9ab}
+#antes .card p{font-size:15px;color:#444;line-height:1.5}
+#antes .post{background:#1b4fa3;color:#ff0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;gap:16px}
+#antes .post h3{font:bold 44px Impact,Arial Black,sans-serif;text-transform:uppercase;line-height:1.05;color:#ffeb3b;text-shadow:3px 3px 0 #c00}
+#antes .post p{color:#fff;font-size:20px}
+/* ---------- DESPUÉS: identidad renovada ---------- */
+#despues{background:#fff;font-family:I,sans-serif;color:#10222F}
+#despues .web{background:#F7F8F6;box-shadow:0 0 0 1px #d5dadb}
+#despues .nav{display:flex;align-items:center;gap:14px;padding:22px 40px;border-bottom:1px solid #dde2e2}
+#despues .nav b{font-size:28px;font-weight:600;letter-spacing:-.02em}
+#despues .nav span{margin-left:auto;display:flex;gap:30px;font-size:16px;color:#3d4c57}
+#despues .hero{flex:1;display:grid;grid-template-columns:1.1fr .9fr}
+#despues .hero .t{padding:64px 48px;display:flex;flex-direction:column;justify-content:center;gap:24px}
+#despues .hero h1{font-size:66px;font-weight:600;line-height:1;letter-spacing:-.035em}
+#despues .hero p{font-size:20px;line-height:1.5;color:#4a5963;max-width:30ch}
+#despues .hero .b{align-self:flex-start;background:#10222F;color:#fff;font-weight:600;font-size:18px;padding:16px 26px;border-radius:4px}
+#despues .panel{background:#10222F;color:#E9EEEF;padding:48px 40px;display:flex;flex-direction:column;justify-content:flex-end;gap:14px}
+#despues .panel .r{display:flex;justify-content:space-between;border-top:1px solid #2e4352;padding-top:14px;font-size:17px}
+#despues .panel .r i{font-style:normal;color:#7DC4CE}
+#despues .card{background:#10222F;color:#E9EEEF;padding:34px;display:flex;flex-direction:column;justify-content:space-between}
+#despues .card .m{display:flex;align-items:center;gap:12px;font-size:32px;font-weight:600;letter-spacing:-.02em}
+#despues .card p{font-size:15px;color:#9fb0b9;line-height:1.5}
+#despues .post{background:#7DC4CE;padding:36px;display:flex;flex-direction:column;justify-content:space-between}
+#despues .post h3{font-size:46px;font-weight:600;line-height:1.02;letter-spacing:-.03em}
+#despues .post p{font-size:17px;color:#10222F}
+.mark{width:34px;height:34px;flex:none}
+</style>
+
+<section class="s" id="antes">
+  <div class="web">
+    <div class="nav"><span class="ico" style="font-size:34px">🗼</span><b>Faro Contadores</b><span><u>Inicio</u><u>Servicios</u><u>Quienes Somos</u><u>Contactenos</u></span></div>
+    <div class="hero"><div class="ico">💼📊</div><h1>Bienvenidos a Faro Contadores</h1><p>Somos un estudio contable con experiencia. Contabilidad, impuestos, remuneraciones y mucho más. ¡Consúltenos sin compromiso!</p><span class="b">CONTÁCTENOS AQUÍ</span></div>
+  </div>
+  <div class="col">
+    <div class="card"><b>🗼 Faro Contadores</b><p>Contabilidad · Impuestos · Remuneraciones<br>Asesorías · Trámites · Y MUCHO MÁS</p></div>
+    <div class="post"><h3>¡Declara tu renta con nosotros!</h3><p>📞 Llámanos ya 📞</p></div>
+  </div>
+</section>
+
+<section class="s" id="despues">
+  <div class="web">
+    <div class="nav"><svg class="mark" viewBox="0 0 34 34" fill="none" stroke="#10222F" stroke-width="2.4"><path d="M12 31h10M13.5 31l2-19h3l2 19M14.5 12h5M17 12V6"/><path d="M8 7l-4-2M26 7l4-2M8 12H3M26 12h5" stroke="#7DC4CE"/></svg><b>Faro</b><span><span>Servicios</span><span>Cómo trabajamos</span><span>Equipo</span><span>Contacto</span></span></div>
+    <div class="hero">
+      <div class="t"><h1>Tu contabilidad, clara y al día.</h1><p>Contabilidad, impuestos y remuneraciones para pymes, con plazos que sabes de antemano.</p><span class="b">Agendar una conversación</span></div>
+      <div class="panel"><svg viewBox="0 0 34 34" width="120" height="120" fill="none" stroke="#2e4352" stroke-width="1.2" style="margin-bottom:auto"><path d="M12 31h10M13.5 31l2-19h3l2 19M14.5 12h5M17 12V6"/><path d="M8 7l-4-2M26 7l4-2M8 12H3M26 12h5" stroke="#7DC4CE"/></svg><div class="r"><span>Contabilidad mensual</span><i>Pymes</i></div><div class="r"><span>Impuestos y renta</span><i>Personas y empresas</i></div><div class="r"><span>Remuneraciones</span><i>Equipos pequeños</i></div></div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card"><div class="m"><svg class="mark" viewBox="0 0 34 34" fill="none" stroke="#E9EEEF" stroke-width="2.4"><path d="M12 31h10M13.5 31l2-19h3l2 19M14.5 12h5M17 12V6"/><path d="M8 7l-4-2M26 7l4-2M8 12H3M26 12h5" stroke="#7DC4CE"/></svg>Faro</div><p>Estudio contable<br>Contabilidad · Impuestos · Remuneraciones</p></div>
+    <div class="post"><h3>Operación renta, sin correr a última hora.</h3><p>Agenda antes del 15 de abril →</p></div>
+  </div>
+</section>
+
+<script>document.getElementById(location.hash.slice(1)||'antes').classList.add('on')</script>
+</html>

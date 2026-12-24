@@ -11,7 +11,7 @@ import Icon from '../../components/Icon.astro';
 import Arrow from '../../components/Arrow.astro';
 import Cierre from '../../components/Cierre.astro';
 import Pendiente from '../../components/Pendiente.astro';
-import ServicioVisual from '../../components/ServicioVisual.astro';
+import ArteServicio from '../../components/arte/ArteServicio.astro';
 import { colorServicio } from '../../data/referencias';
 import { breadcrumbLd } from '../../lib/seo';
 
@@ -69,7 +69,7 @@ const crumbs = [
                 <Pendiente nota={d.pendiente} />
               </header>
 
-              <ServicioVisual id={s.id} amplio />
+              <div class="cat__arte"><ArteServicio id={s.id} /></div>
 
               <div class="cat__grid">
                 {d.problemas.length > 0 && (
@@ -281,7 +281,7 @@ const crumbs = [
   .cat__title {
     font-size: var(--t-h1);
     letter-spacing: -0.035em;
-    font-stretch: 82%;
+    font-stretch: var(--stretch-display);
     line-height: 0.95;
     margin-top: var(--s-3);
   }

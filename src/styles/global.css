@@ -472,3 +472,15 @@ em.serif {
 .band-amarillo a:hover {
   color: var(--c-burdeos);
 }
+
+/* Rótulo de ejemplos conceptuales y pies de imagen */
+.caption {
+  margin: 0;
+  font-size: var(--t-label);
+  line-height: 1.45;
+  color: var(--muted);
+}
+.caption strong {
+  color: var(--ink);
+  font-weight: 600;
+}

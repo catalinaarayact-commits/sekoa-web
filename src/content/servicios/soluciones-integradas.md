@@ -1,7 +1,7 @@
 ---
 titulo: Soluciones integradas
 nombreCorto: Soluciones integradas
-orden: 5
+orden: 7
 estado: disponible
 seoTitulo: Identidad, web y presencia digital en un solo proyecto
 descripcion: Combinaciones de branding, diseño web y presencia digital trabajadas como un solo proyecto, para negocios que necesitan partir o renovarse completos.
@@ -15,6 +15,7 @@ problemas:
   - Tienes piezas hechas por distintas personas que no se parecen entre sí.
   - Quieres un solo equipo responsable del resultado.
 paraQuien:
+  - Empresas con trayectoria que necesitan renovar marca y sitio a la vez.
   - Emprendimientos que parten desde cero.
   - Negocios que hacen un cambio de imagen completo.
 beneficios:
@@ -23,6 +24,9 @@ beneficios:
   - titulo: Menos coordinación
     texto: Una sola conversación y un solo equipo, en lugar de coordinar a varios proveedores.
 modalidades:
+  - nombre: Rebranding + Desarrollo web
+    paraQuien: Para empresas que ya existen y necesitan modernizar su identidad y su presencia digital al mismo tiempo.
+    texto: Renovamos la marca y construimos el sitio sobre esa identidad renovada, para que ambos salgan juntos y con el mismo criterio.
   - nombre: Marca + Web
     paraQuien: Para negocios que necesitan identidad y sitio.
     texto: Branding y un sitio web construido sobre esa identidad.
@@ -49,6 +53,7 @@ preguntas:
   - q: ¿Puedo armar mi propia combinación?
     a: Sí. Las combinaciones son una guía. Cuéntanos qué necesitas y te proponemos el orden de trabajo.
 complementarios:
+  - rebranding
   - branding
   - diseno-web
   - presencia-digital

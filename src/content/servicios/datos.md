@@ -1,7 +1,7 @@
 ---
 titulo: Datos y visualización
 nombreCorto: Datos
-orden: 7
+orden: 9
 estado: proximamente
 seoTitulo: Datos y visualización para pymes
 descripcion: Paneles e informes claros para entender cómo le va a tu negocio. Área en preparación en Sekoa.

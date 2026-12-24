@@ -1,0 +1,67 @@
+---
+/**
+ * Presencia digital: cómo se conectan los canales de un negocio (ficha en el mapa, búsqueda, sitio
+ * y redes) con los mismos datos. Imagen de Taller Arcilla (marca ficticia) hecha por Cata.
+ */
+import { Image } from 'astro:assets';
+import presencia from '../../assets/referencias/v3/arcilla-presencia.webp';
+const puntos = [
+  { n: '01', t: 'Búsqueda y mapa', d: 'La ficha del negocio muestra el mismo nombre, dirección y horario que el sitio.' },
+  { n: '02', t: 'Sitio web', d: 'La página de contacto repite esos datos y lleva a cómo llegar o escribir.' },
+  { n: '03', t: 'Redes', d: 'El perfil enlaza al sitio y usa la misma información, sin versiones distintas.' },
+];
+---
+<figure class="pr">
+  <div class="pr__img">
+    <Image src={presencia} alt="Ficha de Taller Arcilla en un mapa y en un resultado de búsqueda, su página de contacto en un computador y su perfil en un celular, con el mismo horario y dirección en todos." widths={[700, 1100, 1536]} sizes="(min-width: 64rem) 60vw, 100vw" />
+  </div>
+  <ol class="pr__list" role="list">
+    {puntos.map((p) => <li><span>{p.n}</span><b>{p.t}</b><p>{p.d}</p></li>)}
+  </ol>
+  <figcaption class="caption"><strong>Ejemplo conceptual.</strong> Taller Arcilla es una marca ficticia (cerámica). No es cliente de Sekoa.</figcaption>
+</figure>
+<style>
+  .pr {
+    margin: 0;
+    display: grid;
+    gap: var(--s-5);
+  }
+  .pr__img :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--r-window);
+  }
+  .pr__list {
+    display: grid;
+    gap: var(--s-4);
+    margin: 0;
+    padding: 0;
+  }
+  .pr__list li {
+    display: grid;
+    grid-template-columns: 2.25rem 1fr;
+    gap: 0.2rem var(--s-3);
+    padding-top: var(--s-3);
+    border-top: 1px solid var(--ink);
+  }
+  .pr__list span {
+    grid-row: 1 / 3;
+    font: 500 var(--t-small) / 1.4 var(--f-display);
+    color: var(--c-gris);
+    font-variant-numeric: tabular-nums;
+  }
+  .pr__list b {
+    font: 600 var(--t-h4) / 1.2 var(--f-display);
+  }
+  .pr__list p {
+    margin: 0;
+    font-size: var(--t-small);
+    color: var(--muted);
+  }
+  @media (min-width: 48rem) {
+    .pr__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

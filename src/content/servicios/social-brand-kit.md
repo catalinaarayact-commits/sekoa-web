@@ -1,7 +1,7 @@
 ---
 titulo: Social Brand Kit
 nombreCorto: Social Brand Kit
-orden: 3
+orden: 4
 estado: disponible
 seoTitulo: Social Brand Kit, plantillas de marca para redes sociales
 descripcion: Un sistema de plantillas y recursos gráficos para que tus redes sociales usen tu identidad de forma coherente. No es gestión mensual de redes.

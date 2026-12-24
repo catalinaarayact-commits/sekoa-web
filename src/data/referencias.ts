@@ -73,7 +73,9 @@ export const ROTULO = 'Ejemplo conceptual';
 export const colorServicio: Record<string, 'celadon' | 'bur' | 'amarillo' | 'gris' | 'negro'> = {
   'diseno-web': 'celadon',
   branding: 'bur',
+  rebranding: 'bur',
   'social-brand-kit': 'amarillo',
+  'meta-ads': 'amarillo',
   'presencia-digital': 'gris',
   'soluciones-integradas': 'negro',
 };

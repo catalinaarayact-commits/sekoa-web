@@ -26,6 +26,8 @@ const servicios = defineCollection({
     modalidades: z
       .array(z.object({ nombre: z.string(), paraQuien: z.string(), texto: z.string() }))
       .default([]),
+    // Aclaraciones destacadas (p. ej. Web Brand Basics como base incluida, no como branding completo).
+    notas: z.array(z.object({ titulo: z.string(), texto: z.string() })).default([]),
     incluye: z.array(z.string()).default([]),
     noIncluye: z.array(z.string()).default([]),
     proceso: z.array(paso).default([]),

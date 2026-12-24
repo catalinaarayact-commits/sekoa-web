@@ -1,8 +1,7 @@
 ---
 import { getCollection, getEntries } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import ServicioVisual from '../../components/ServicioVisual.astro';
-import { colorServicio } from '../../data/referencias';
+import ArteServicio from '../../components/arte/ArteServicio.astro';
 import Icon from '../../components/Icon.astro';
 import Arrow from '../../components/Arrow.astro';
 import Faq from '../../components/Faq.astro';
@@ -48,11 +47,23 @@ if (d.preguntas.length) ld.push(faqLd(d.preguntas));
           <a class="link" href="#alcance">Ver qué incluye</a>
         </div>
       </div>
-      <div class:list={['sh__stage', `sh__stage--${colorServicio[s.id]}`]}>
-        <ServicioVisual id={s.id} eager />
-      </div>
+    </div>
+    <div class="wrap sh__arte">
+      <ArteServicio id={s.id} />
     </div>
   </header>
+
+  {
+    d.notas.length > 0 && (
+      <section class="wrap sh__notas" aria-label="Notas sobre el alcance">
+        {d.notas.map((x) => (
+          <p>
+            <strong>{x.titulo}.</strong> {x.texto}
+          </p>
+        ))}
+      </section>
+    )
+  }
 
   {
     d.problemas.length > 0 && (
@@ -267,29 +278,23 @@ if (d.preguntas.length) ld.push(faqLd(d.preguntas));
     gap: var(--s-4) var(--s-6);
     align-items: center;
   }
-  .sh__stage {
-    position: relative;
-    margin-inline: calc(-1 * var(--gutter));
-    padding-bottom: var(--s-4);
+  .sh__arte {
+    padding-bottom: var(--s-8);
   }
-  .sh__stage :global(.sv__cap) {
-    padding-inline: var(--gutter);
+  .sh__notas {
+    padding-bottom: var(--s-7);
+  }
+  .sh__notas p {
+    margin: 0;
+    max-width: 68ch;
+    padding: var(--s-4) var(--s-5);
+    border-left: 2px solid var(--c-celadon);
+    background: color-mix(in srgb, var(--c-celadon) 10%, #fff);
   }
   @media (min-width: 900px) {
-    .sh__in {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    }
     .sh__text {
-      padding: var(--s-8) var(--s-6) var(--s-7) 0;
-      border-right: 1px solid var(--c-negro);
-    }
-    .sh__stage {
-      margin: 0 calc(-1 * var(--gutter)) 0 0;
-      padding: var(--s-8) 0 var(--s-5) var(--s-6);
-      align-self: start;
-    }
-    .sh__stage :global(.sv__cap) {
-      padding-inline: 0 var(--gutter);
+      padding: var(--s-8) 0 var(--s-7);
+      max-width: 52rem;
     }
   }
 

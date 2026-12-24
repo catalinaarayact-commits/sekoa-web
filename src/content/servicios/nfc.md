@@ -1,7 +1,7 @@
 ---
 titulo: Tecnología NFC
 nombreCorto: NFC
-orden: 6
+orden: 8
 estado: proximamente
 seoTitulo: Tarjetas y etiquetas NFC con identidad de marca
 descripcion: Tarjetas y etiquetas NFC que conectan un objeto físico con tus reseñas, redes o contacto. Área en preparación en Sekoa.

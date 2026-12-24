@@ -20,7 +20,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
-export type Estado = 'web' | 'identidad' | 'redes' | 'anuncios';
+export type Estado = 'web' | 'identidad' | 'redes' | 'anuncios' | 'sistema';
 export const ESTADOS: Estado[] = ['web', 'identidad', 'redes', 'anuncios'];
 
 type Tipo = 'pantalla' | 'celular' | 'papel' | 'carton';
@@ -60,6 +60,16 @@ const PIEZAS: DefPieza[] = [
 
 const L = 0.13; // inclinación habitual de una pieza de pie
 const COMPOSICION: Record<Estado, Record<string, Pose>> = {
+  // Todas las superficies juntas: se usa como imagen fija en Soluciones integradas.
+  sistema: {
+    pantalla: { x: -0.45, z: -0.5, yaw: 0.12, lean: L },
+    post2: { x: -2.35, z: 0.3, yaw: 0.45, lean: L },
+    tarjeta: { x: 2.2, z: -0.25, yaw: -0.36, lean: 0.15 },
+    celular: { x: 1.2, z: 0.75, yaw: -0.2, lean: 0.12, tex: 'perfil' },
+    muestras: { x: -0.7, z: 1.0, yaw: 0.05, flat: true },
+    tarjeta2: { x: 2.35, z: 1.05, yaw: -0.2, flat: true },
+  },
+
   web: {
     pantalla: { x: -0.5, z: -0.15, yaw: 0.16, lean: L },
     celular: { x: 1.5, z: 0.5, yaw: -0.34, lean: 0.12, tex: 'movil' },
@@ -89,6 +99,7 @@ const COMPOSICION: Record<Estado, Record<string, Pose>> = {
 
 /** Elevación de la cámara por estado (el encuadre se calcula con la caja de las piezas). */
 const CAMARA: Record<Estado, { elev: number }> = {
+  sistema: { elev: 0.3 },
   web: { elev: 0.2 },
   identidad: { elev: 0.62 },
   redes: { elev: 0.24 },

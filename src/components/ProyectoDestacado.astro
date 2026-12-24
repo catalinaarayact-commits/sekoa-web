@@ -57,7 +57,9 @@ const mob = d.movil[0];
     box-shadow: 0 0 0 6px var(--c-negro);
   }
   .pd__title {
-    font-size: var(--t-h1);
+    /* Tamaño de h2: los nombres largos (Soil Desert Technologies) caben sin cortarse a mitad de palabra. */
+    font-size: var(--t-h2);
+    text-wrap: balance;
     letter-spacing: var(--track-display);
     line-height: var(--lh-tight);
     margin-block: var(--s-3) var(--s-4);
