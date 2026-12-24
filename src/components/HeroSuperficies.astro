@@ -1,0 +1,373 @@
+---
+/**
+ * Escena del hero: «Una marca, todas sus superficies».
+ *
+ * Antes de cargar WebGL se ve un render de la misma escena (scripts/render-escena.mjs), así que no
+ * hay salto cuando aparece la versión interactiva. Sin WebGL o sin JavaScript, las pestañas siguen
+ * funcionando con las imágenes. La escena interactiva se carga con el primer gesto del visitante.
+ *
+ * Toda la información comercial está en el HTML (pestañas, texto y enlace al servicio): la escena
+ * solo la ilustra.
+ */
+import Arrow from './Arrow.astro';
+
+const vistas = [
+  {
+    id: 'web',
+    tab: 'Sitio web',
+    titulo: 'Diseño y desarrollo web',
+    texto: 'Landing pages, sitios corporativos y catálogos que se entienden en el celular y se pueden actualizar.',
+    href: '/servicios/diseno-web/',
+    alt: 'Sitio web de Taller Arcilla en una pantalla grande y en un celular, con el mismo contenido adaptado a cada tamaño.',
+  },
+  {
+    id: 'identidad',
+    tab: 'Identidad',
+    titulo: 'Branding y rebranding',
+    texto: 'Logo, paleta, tipografías y aplicaciones para una marca nueva o para una que necesita ponerse al día.',
+    href: '/servicios/branding/',
+    alt: 'Tarjeta con el logo de Taller Arcilla de pie, hoja membretada, tarjeta personal y muestras de su paleta sobre la mesa.',
+  },
+  {
+    id: 'redes',
+    tab: 'Redes',
+    titulo: 'Social Brand Kit',
+    texto: 'Plantillas y recursos para que cada publicación use tu identidad sin partir de cero.',
+    href: '/servicios/social-brand-kit/',
+    alt: 'Perfil de Instagram de Taller Arcilla en un celular, entre dos publicaciones impresas con sus plantillas.',
+  },
+  {
+    id: 'anuncios',
+    tab: 'Anuncios',
+    titulo: 'Campañas en Meta Ads',
+    texto: 'Planificación, piezas y gestión de campañas en Instagram y Facebook, con seguimiento y ajustes.',
+    href: '/servicios/meta-ads/',
+    alt: 'Anuncio de Taller Arcilla en el feed de un celular y una historia publicitaria vertical.',
+  },
+] as const;
+const inicial = vistas[0].id;
+---
+<div class="hs" data-hs data-estado={inicial}>
+  <div class="hs__stage" data-stage>
+    {
+      vistas.map((v, i) => (
+        <picture class="hs__img" data-img={v.id} hidden={i !== 0 ? true : undefined}>
+          <source media="(max-width: 47.99rem)" srcset={`/escena/render/${v.id}-m.webp`} width="780" height="780" />
+          <img
+            src={`/escena/render/${v.id}-d.webp`}
+            width="1520"
+            height="1120"
+            alt={v.alt}
+            loading={i === 0 ? 'eager' : 'lazy'}
+            fetchpriority={i === 0 ? 'high' : undefined}
+            decoding="async"
+          />
+        </picture>
+      ))
+    }
+    <p class="hs__hint" data-hint hidden>
+      <span class="hs__hint-fino">Arrastra para girar la mesa · toca una pieza para acercarla</span>
+      <span class="hs__hint-mouse">Arrastra para girar la mesa · clic en una pieza para acercarla</span>
+    </p>
+    <button class="hs__volver" type="button" data-volver hidden>Volver a la mesa</button>
+  </div>
+
+  <div class="hs__ui">
+    <div class="hs__tabs" role="tablist" aria-label="Qué hacemos, en una misma marca">
+      {
+        vistas.map((v, i) => (
+          <button
+            class="hs__tab"
+            role="tab"
+            type="button"
+            id={`hs-tab-${v.id}`}
+            aria-controls={`hs-panel-${v.id}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+            data-tab={v.id}
+          >
+            <span class="hs__tn" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            {v.tab}
+          </button>
+        ))
+      }
+    </div>
+    {
+      vistas.map((v, i) => (
+        <div class="hs__panel" role="tabpanel" id={`hs-panel-${v.id}`} aria-labelledby={`hs-tab-${v.id}`} hidden={i !== 0 ? true : undefined} data-panel={v.id}>
+          <p class="hs__ptitle">{v.titulo}</p>
+          <p class="hs__ptext">{v.texto}</p>
+          <a class="link hs__plink" href={v.href}>Ver el servicio <Arrow /></a>
+        </div>
+      ))
+    }
+    <p class="hs__caption"><strong>Ejemplo conceptual.</strong> Taller Arcilla es una marca ficticia que usamos para mostrar el trabajo. No es cliente de Sekoa.</p>
+  </div>
+</div>
+
+<script>
+  type Estado = 'web' | 'identidad' | 'redes' | 'anuncios';
+  type Escena = { setEstado: (e: Estado) => void; listo: Promise<void>; destruir: () => void };
+
+  function webglDisponible() {
+    try {
+      const c = document.createElement('canvas');
+      return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl')));
+    } catch {
+      return false;
+    }
+  }
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-hs]')) {
+    const stage = root.querySelector<HTMLElement>('[data-stage]')!;
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+    const hint = root.querySelector<HTMLElement>('[data-hint]')!;
+    const volver = root.querySelector<HTMLButtonElement>('[data-volver]')!;
+    const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let escena: Escena | null = null;
+    let cargando = false;
+    let estado = root.dataset.estado as Estado;
+
+    function mostrar(e: Estado, foco = false) {
+      estado = e;
+      root.dataset.estado = e;
+      for (const t of tabs) {
+        const on = t.dataset.tab === e;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        if (on && foco) t.focus();
+      }
+      for (const p of root.querySelectorAll<HTMLElement>('[data-panel]')) p.hidden = p.dataset.panel !== e;
+      if (escena) escena.setEstado(e);
+      else {
+        // sin escena interactiva: cambia la imagen con un fundido corto
+        for (const img of root.querySelectorAll<HTMLElement>('[data-img]')) {
+          const on = img.dataset.img === e;
+          if (on) {
+            img.hidden = false;
+            img.querySelector('img')?.setAttribute('loading', 'eager');
+          }
+          img.classList.toggle('is-on', on);
+          if (!on) img.hidden = true;
+        }
+        cargar();
+      }
+    }
+
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => mostrar(t.dataset.tab as Estado));
+      t.addEventListener('keydown', (ev) => {
+        const k = ev.key;
+        let j = -1;
+        if (k === 'ArrowRight' || k === 'ArrowDown') j = (i + 1) % tabs.length;
+        else if (k === 'ArrowLeft' || k === 'ArrowUp') j = (i - 1 + tabs.length) % tabs.length;
+        else if (k === 'Home') j = 0;
+        else if (k === 'End') j = tabs.length - 1;
+        if (j >= 0) {
+          ev.preventDefault();
+          mostrar(tabs[j]!.dataset.tab as Estado, true);
+        }
+      });
+    });
+
+    volver.addEventListener('click', () => {
+      // un Escape sintético devuelve la cámara
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    });
+
+    async function cargar() {
+      if (escena || cargando || !webglDisponible()) return;
+      cargando = true;
+      try {
+        const { iniciarEscena } = await import('../scripts/escena-superficies');
+        escena = iniciarEscena({
+          contenedor: stage,
+          base: '/escena/arcilla/',
+          estado,
+          reducido,
+          onListo: () => {
+            root.classList.add('is-3d');
+            hint.hidden = false;
+          },
+          onFoco: (id) => {
+            volver.hidden = !id;
+            root.classList.toggle('is-foco', !!id);
+          },
+        });
+      } catch {
+        cargando = false;
+      }
+    }
+
+    // La escena interactiva se carga con el primer gesto (no compite con la carga inicial).
+    const gestos = ['pointermove', 'pointerdown', 'keydown', 'touchstart', 'wheel', 'scroll'] as const;
+    const primero = () => {
+      gestos.forEach((g) => window.removeEventListener(g, primero));
+      cargar();
+    };
+    gestos.forEach((g) => window.addEventListener(g, primero, { passive: true, once: true }));
+  }
+</script>
+
+<style>
+  .hs {
+    display: grid;
+    gap: var(--s-5);
+  }
+  .hs__stage {
+    position: relative;
+    aspect-ratio: 1520 / 1120;
+    background: #fff;
+    overflow: hidden;
+    touch-action: pan-y;
+  }
+  .hs__img,
+  .hs__img img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .hs__img.is-on {
+    animation: hs-in 420ms var(--ease) both;
+  }
+  @keyframes hs-in {
+    from {
+      opacity: 0;
+    }
+  }
+  .hs__stage :global(.escena__canvas) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    opacity: 0;
+    transition: opacity 360ms var(--ease);
+    cursor: grab;
+  }
+  .hs.is-3d .hs__stage :global(.escena__canvas) {
+    opacity: 1;
+  }
+  .hs__hint {
+    position: absolute;
+    left: 0;
+    bottom: var(--s-3);
+    margin: 0;
+    font-size: var(--t-label);
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .hs__hint-mouse {
+    display: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .hs__hint-fino {
+      display: none;
+    }
+    .hs__hint-mouse {
+      display: inline;
+    }
+  }
+  .hs.is-foco .hs__hint {
+    opacity: 0;
+  }
+  .hs__volver {
+    position: absolute;
+    right: 0;
+    bottom: var(--s-2);
+    min-height: var(--hit);
+    padding: 0 var(--s-4);
+    background: var(--ink);
+    color: #fff;
+    border: 0;
+    border-radius: var(--r-control);
+    font: 500 var(--t-small) / 1 var(--f-sans);
+    cursor: pointer;
+  }
+
+  .hs__tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--ink);
+  }
+  .hs__tab {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s-2);
+    min-height: var(--hit);
+    padding: var(--s-3) 0 var(--s-2);
+    background: none;
+    border: 0;
+    border-top: 3px solid transparent;
+    margin-top: -2px;
+    font: 500 var(--t-small) / 1.2 var(--f-sans);
+    color: var(--muted);
+    text-align: left;
+    cursor: pointer;
+    transition: color var(--d-fast) var(--ease), border-color var(--d-fast) var(--ease);
+  }
+  .hs__tab:hover {
+    color: var(--ink);
+  }
+  .hs__tab[aria-selected='true'] {
+    color: var(--ink);
+    border-top-color: var(--c-burdeos);
+  }
+  .hs__tn {
+    font-size: var(--t-label);
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+  .hs__panel {
+    display: grid;
+    grid-template-columns: minmax(0, 13rem) minmax(0, 1fr) auto;
+    gap: var(--s-2) var(--s-5);
+    align-items: baseline;
+    padding-top: var(--s-1);
+  }
+  .hs__ptitle {
+    margin: 0;
+    font: 600 var(--t-h4) / 1.15 var(--f-display);
+    letter-spacing: var(--track-head);
+  }
+  .hs__ptext {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--t-small);
+    max-width: 46ch;
+  }
+  .hs__plink {
+    white-space: nowrap;
+    font-size: var(--t-small);
+  }
+  .hs__caption {
+    margin: 0;
+    font-size: var(--t-label);
+    color: var(--muted);
+  }
+  .hs__caption strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  @media (max-width: 47.99rem) {
+    .hs__stage {
+      aspect-ratio: 1 / 1;
+      margin-inline: calc(var(--gutter) * -1);
+    }
+    .hs__hint {
+      left: var(--gutter);
+    }
+    .hs__volver {
+      right: var(--gutter);
+    }
+    .hs__tabs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .hs__panel {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

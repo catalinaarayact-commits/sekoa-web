@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<title>Taller Arcilla · superficies (marca ficticia, ejemplo conceptual)</title>
+<style>
+@font-face{font-family:F;src:url(fraunces.woff2);font-weight:100 900;font-style:normal}
+@font-face{font-family:I;src:url(instr.woff2);font-weight:400 700}
+:root{--arena:#ECE6DB;--arena2:#E2D9CA;--glaze:#8DB7B0;--glazeD:#35524E;--terra:#B05F3B;--ink:#26221E;--mute:#6E665D}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;font-family:I,system-ui,sans-serif;color:var(--ink)}
+.s{display:none;overflow:hidden;position:relative}
+.s.on{display:block}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.logo{display:flex;align-items:center;gap:10px;font-family:F;font-weight:420;line-height:.92;letter-spacing:-.01em}
+.logo svg{flex:none}
+.serif{font-family:F;font-weight:380;letter-spacing:-.015em}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--glazeD);color:#fff;font:600 14px I;padding:12px 18px;border-radius:999px}
+.btn.l{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+/* ---------- escritorio 1440x900 ---------- */
+#web{width:1440px;height:900px;background:var(--arena)}
+#web header{height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 64px}
+#web nav{display:flex;gap:34px;font-size:15px}
+#web nav b{font-weight:600;border-bottom:2px solid var(--glazeD);padding-bottom:4px}
+#web .hero{display:grid;grid-template-columns:520px 1fr;gap:0;height:500px;margin:0 64px;border-radius:6px;overflow:hidden;background:#fff}
+#web .hero .t{padding:52px 52px;display:flex;flex-direction:column;justify-content:space-between;background:#F6F2EB}
+#web .hero h1{font-size:68px;line-height:.98}
+#web .hero p{font-size:18px;line-height:1.5;color:var(--mute);max-width:34ch;margin:22px 0 30px}
+#web .row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:28px 64px 0}
+#web .row div{display:flex;gap:14px;align-items:baseline;border-top:1px solid #cfc5b5;padding-top:14px;font-size:15px}
+#web .row b{font-family:F;font-weight:400;font-size:22px}
+#web .pz{display:grid;grid-template-columns:300px 1fr 1fr 1fr;gap:20px;margin:40px 64px 0;align-items:start}
+#web .pz h2{font-size:40px;line-height:1}
+#web .pz div{height:220px;border-radius:4px;overflow:hidden}
+/* ---------- móvil 390x844 ---------- */
+#movil{width:390px;height:844px;background:var(--arena)}
+#movil .bar{height:47px;display:flex;justify-content:space-between;align-items:center;padding:0 28px;font:600 15px I}
+#movil header{display:flex;justify-content:space-between;align-items:center;padding:8px 20px 14px}
+#movil .ham{width:22px;height:12px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+#movil .ph{height:330px;margin:0 12px;border-radius:6px;overflow:hidden}
+#movil h1{font-size:52px;line-height:.95;margin:26px 20px 12px}
+#movil p{font-size:16px;line-height:1.5;color:var(--mute);margin:0 20px 20px}
+#movil .btn{margin-left:20px}
+#movil .mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:28px 12px 0}
+#movil .mini div{height:150px;border-radius:4px;overflow:hidden}
+/* ---------- tarjeta 1050x680 ---------- */
+.card{width:1050px;height:680px}
+#tarjeta{background:var(--glazeD);color:#F3EEE6;display:flex;align-items:center;justify-content:center}
+#tarjeta .logo{font-size:96px;gap:26px;color:#F3EEE6}
+#tarjeta2{background:#F6F2EB;padding:80px 90px;display:flex;flex-direction:column;justify-content:space-between}
+#tarjeta2 h3{font-family:F;font-weight:400;font-size:58px;line-height:1}
+#tarjeta2 .m{font-size:26px;line-height:1.6;color:var(--mute)}
+#tarjeta2 .k{display:flex;justify-content:space-between;align-items:end}
+/* ---------- hoja 1240x1754 ---------- */
+#hoja{width:1240px;height:1754px;background:#FBF9F5;padding:120px 130px;display:flex;flex-direction:column}
+#hoja .logo{font-size:58px;color:var(--glazeD)}
+#hoja .lin{margin-top:auto;border-top:2px solid var(--glaze);padding-top:28px;display:flex;justify-content:space-between;font-size:24px;color:var(--mute)}
+#hoja .tx{margin-top:200px;font-size:27px;line-height:1.75;color:#5a534b;max-width:42ch}
+#hoja .tx b{display:block;font-family:F;font-weight:400;font-size:44px;color:var(--ink);margin-bottom:34px}
+/* ---------- muestras 1200x500 ---------- */
+#muestras{width:1200px;height:500px;display:grid;grid-template-columns:2fr 1.4fr 1fr 1fr}
+#muestras div{padding:34px;display:flex;flex-direction:column;justify-content:flex-end;font:600 22px/1.4 I}
+#muestras span{font-weight:400;opacity:.75}
+/* ---------- post 1080x1350 ---------- */
+.post{width:1080px;height:1350px}
+#post1 .ph{position:absolute;inset:0}
+#post1 .cap{position:absolute;left:70px;right:70px;bottom:70px;color:#fff}
+#post1 .cap h4{font-family:F;font-weight:380;font-size:112px;line-height:.95;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+#post2{background:var(--glazeD);color:#F3EEE6;padding:90px;display:flex;flex-direction:column;justify-content:space-between}
+#post2 h4{font-family:F;font-weight:360;font-size:120px;line-height:.98}
+#post2 .k{display:flex;justify-content:space-between;align-items:end;font-size:34px}
+#post3{background:var(--arena)}
+#post3 .ph{position:absolute;left:70px;right:70px;top:70px;height:900px;border-radius:8px;overflow:hidden}
+#post3 .cap{position:absolute;left:70px;right:70px;bottom:80px;display:flex;justify-content:space-between;align-items:end}
+#post3 h4{font-family:F;font-weight:400;font-size:84px;line-height:1}
+#post3 .tag{font-size:30px;color:var(--mute);text-align:right;line-height:1.4}
+/* ---------- perfil instagram 390x844 ---------- */
+#perfil{width:390px;height:844px;background:#fff;font-size:13px}
+#perfil .bar{height:47px;display:flex;justify-content:space-between;align-items:center;padding:0 28px;font:600 15px I}
+#perfil .top{display:flex;justify-content:space-between;padding:6px 16px 12px;font-weight:700;font-size:17px}
+#perfil .hd{display:flex;align-items:center;gap:22px;padding:4px 16px}
+#perfil .av{width:84px;height:84px;border-radius:50%;background:var(--glazeD);display:grid;place-items:center;flex:none}
+#perfil .st{display:flex;gap:24px;text-align:center;font-size:13px}
+#perfil .st b{display:block;font-size:16px}
+#perfil .bio{padding:12px 16px;line-height:1.4}
+#perfil .bt{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 16px 14px}
+#perfil .bt div{background:#efefef;border-radius:8px;text-align:center;padding:8px;font-weight:600}
+#perfil .hl{display:flex;gap:14px;padding:0 16px 14px}
+#perfil .hl div{width:60px;text-align:center;font-size:11px}
+#perfil .hl i{display:block;width:60px;height:60px;border-radius:50%;border:1px solid #ddd;margin-bottom:5px;background:var(--arena);overflow:hidden}
+#perfil .gr{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+#perfil .gr div{aspect-ratio:4/5;overflow:hidden}
+/* ---------- historia publicitaria 1080x1920 ---------- */
+#historia{width:1080px;height:1920px;background:#000;color:#fff}
+#historia .ph{position:absolute;inset:0}
+#historia .pr{position:absolute;left:40px;right:40px;top:40px;height:6px;background:rgba(255,255,255,.4);border-radius:3px}
+#historia .pr i{display:block;width:40%;height:100%;background:#fff;border-radius:3px}
+#historia .who{position:absolute;left:40px;top:84px;display:flex;align-items:center;gap:22px;font-size:34px;font-weight:600}
+#historia .who i{width:78px;height:78px;border-radius:50%;background:var(--glazeD);display:grid;place-items:center}
+#historia .who span{font-weight:400;opacity:.85}
+#historia .msg{position:absolute;left:80px;right:80px;top:250px}
+#historia h4{font-family:F;font-weight:380;font-size:150px;line-height:.92;text-shadow:0 2px 40px rgba(0,0,0,.3)}
+#historia .cta{position:absolute;left:50%;transform:translateX(-50%);bottom:120px;background:#fff;color:var(--ink);font-size:38px;font-weight:600;padding:30px 60px;border-radius:999px}
+#historia .grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.15) 38%,rgba(0,0,0,0) 60%,rgba(0,0,0,.45))}
+/* ---------- anuncio en feed 390x844 ---------- */
+#feed{width:390px;height:844px;background:#fff;font-size:13px}
+#feed .bar{height:47px;display:flex;justify-content:space-between;align-items:center;padding:0 28px;font:600 15px I}
+#feed .ig{padding:6px 16px 10px;font:italic 600 24px F}
+#feed .ph{display:flex;align-items:center;gap:10px;padding:8px 12px}
+#feed .ph i{width:32px;height:32px;border-radius:50%;background:var(--glazeD);display:grid;place-items:center}
+#feed .ph b{display:block;font-size:13px}
+#feed .ph span{font-size:11px;color:#555}
+#feed .im{height:487px}
+#feed .cta{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:var(--glazeD);color:#fff;font-weight:600}
+#feed .ac{display:flex;gap:16px;padding:12px 14px 6px}
+#feed .ac i{width:22px;height:22px;border:2px solid #111;border-radius:6px}
+#feed .tx{padding:0 14px;line-height:1.4}
+</style>
+
+<!-- logotipo de la marca ficticia -->
+<template id="vaso"><svg viewBox="0 0 40 52" width="1em" height="1.3em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M14 3h12M15.5 3c0 6-1 8-5 13C6 21.5 5 27 5 33c0 9 6.5 16 15 16s15-7 15-16c0-6-1-11.5-5.5-17-4-5-5-7-5-13"/><path d="M9 33h22" opacity=".55"/></svg></template>
+
+<section class="s" id="web">
+  <header><div class="logo" style="font-size:30px"><i data-v></i><span>Taller<br>Arcilla</span></div>
+  <nav><b>Inicio</b><span>Colección</span><span>Talleres</span><span>Proceso</span><span>Visítanos</span></nav>
+  <span class="btn l">Reservar taller</span></header>
+  <div class="hero"><div class="t"><div><h1 class="serif">Hecho a mano, para usar todos los días.</h1><p>Cerámica de gres esmaltada en nuestro taller de Valparaíso. Piezas únicas y clases para grupos pequeños.</p><span class="btn">Ver la colección →</span></div></div><img src="fotos/f-mesa.jpg" alt=""></div>
+  <div class="row"><div><b>01</b>Producción local, en lotes pequeños</div><div><b>02</b>Esmaltes sin plomo, aptos para alimentos</div><div><b>03</b>Clases de torno los sábados</div></div>
+  <div class="pz"><h2 class="serif">Nuestras piezas</h2><div><img src="fotos/f-taza.jpg" alt=""></div><div><img src="fotos/f-cuencos.jpg" alt=""></div><div><img src="fotos/f-tazas.jpg" alt=""></div></div>
+</section>
+
+<section class="s" id="movil">
+  <div class="bar"><span>9:41</span><span>●●● ▮</span></div>
+  <header><div class="logo" style="font-size:21px"><i data-v></i><span>Taller<br>Arcilla</span></div><div class="ham"></div></header>
+  <div class="ph"><img src="fotos/f-tazas.jpg" alt=""></div>
+  <h1 class="serif">Hecho a mano.</h1>
+  <p>Cerámica de gres para usar todos los días. Piezas únicas y clases de torno.</p>
+  <span class="btn">Ver la colección →</span>
+  <div class="mini"><div><img src="fotos/f-taza.jpg" alt=""></div><div><img src="fotos/f-cuencos.jpg" alt=""></div></div>
+</section>
+
+<section class="s card" id="tarjeta"><div class="logo"><i data-v></i><span>Taller<br>Arcilla</span></div></section>
+<section class="s card" id="tarjeta2"><h3>Javiera Soto<br><span style="font-size:32px;color:var(--mute);font-family:I">Ceramista y fundadora</span></h3><div class="k"><div class="m">Taller y tienda<br>Cerro Alegre, Valparaíso<br>tallerarcilla.cl</div><div class="logo" style="font-size:46px;color:var(--glazeD)"><i data-v></i></div></div></section>
+
+<section class="s" id="hoja"><div class="logo"><i data-v></i><span>Taller<br>Arcilla</span></div><div class="tx"><b>Encargo de vajilla para restaurante</b>Gracias por visitar el taller. Te enviamos la propuesta de doce juegos de platos y cuencos en esmalte celadón, con muestras de color y tiempos de cocción.</div><div class="lin"><span>Cerro Alegre, Valparaíso</span><span>tallerarcilla.cl</span></div></section>
+
+<section class="s" id="muestras"><div style="background:#35524E;color:#F3EEE6">Celadón profundo<span>#35524E</span></div><div style="background:#8DB7B0">Esmalte celadón<span>#8DB7B0</span></div><div style="background:#B05F3B;color:#fff">Terracota<span>#B05F3B</span></div><div style="background:#ECE6DB">Arena<span>#ECE6DB</span></div></section>
+
+<section class="s post" id="post1"><div class="ph"><img src="fotos/f-jarron.jpg" alt=""></div><div class="cap"><h4>Nueva serie<br>celadón</h4></div></section>
+<section class="s post" id="post2"><div class="logo" style="font-size:44px;color:#F3EEE6"><i data-v></i><span>Taller<br>Arcilla</span></div><h4>Clases de torno los sábados.</h4><div class="k"><span>Grupos de seis personas</span><span>→</span></div></section>
+<section class="s post" id="post3"><div class="ph"><img src="fotos/f-cuencos.jpg" alt=""></div><div class="cap"><h4>Cuencos<br>de gres</h4><div class="tag">Hechos a mano<br>en Valparaíso</div></div></section>
+
+<section class="s" id="perfil">
+  <div class="bar"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="top"><span>tallerarcilla</span><span>≡</span></div>
+  <div class="hd"><div class="av"><div class="logo" style="font-size:30px;color:#F3EEE6"><i data-v></i></div></div><div class="st"><div><b>148</b>publicaciones</div><div><b>Valparaíso</b>tienda y taller</div></div></div>
+  <div class="bio"><b>Taller Arcilla</b><br>Cerámica de gres hecha a mano en Valparaíso.<br>Clases de torno · Encargos para restaurantes</div>
+  <div class="bt"><div>Seguir</div><div>Mensaje</div></div>
+  <div class="hl"><div><i><img src="fotos/f-taza.jpg" alt=""></i>Tienda</div><div><i><img src="fotos/f-cuencos.jpg" alt=""></i>Talleres</div><div><i style="background:var(--glazeD)"></i>Proceso</div><div><i><img src="fotos/f-mesa.jpg" alt=""></i>Encargos</div></div>
+  <div class="gr"><div><img src="p-post1.jpg" alt=""></div><div><img src="p-post2.jpg" alt=""></div><div><img src="p-post3.jpg" alt=""></div><div><img src="fotos/f-taza.jpg" alt=""></div><div style="background:#B05F3B"></div><div><img src="fotos/f-tazas.jpg" alt=""></div><div style="background:#8DB7B0"></div><div><img src="fotos/f-mesa.jpg" alt=""></div><div><img src="fotos/f-cuencos.jpg" alt=""></div></div>
+</section>
+
+<section class="s" id="historia"><div class="ph"><img src="fotos/f-tazas.jpg" alt=""></div><div class="grad"></div><div class="pr"><i></i></div><div class="who"><i><span class="logo" style="font-size:36px;color:#F3EEE6"><i data-v></i></span></i>tallerarcilla <span>· Publicidad</span></div><div class="msg"><h4>Tu primera clase de torno.</h4></div><div class="cta">Reservar cupo</div></section>
+
+<section class="s" id="feed">
+  <div class="bar"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="ig" style="font:700 17px I;font-style:normal">Inicio</div>
+  <div class="ph"><i><span class="logo" style="font-size:15px;color:#F3EEE6"><i data-v></i></span></i><div><b>tallerarcilla</b><span>Publicidad</span></div></div>
+  <div class="im"><img src="fotos/f-jarron.jpg" alt=""></div>
+  <div class="cta"><span>Ver la colección</span><span>›</span></div>
+  <div class="ac"><i></i><i></i><i></i></div>
+  <div class="tx"><b>tallerarcilla</b> Nueva serie celadón, hecha a mano en Valparaíso. Piezas únicas.</div>
+</section>
+
+<script>
+const v=document.getElementById('vaso').innerHTML;
+document.querySelectorAll('[data-v]').forEach(e=>e.outerHTML=v);
+const id=location.hash.slice(1)||'web';document.getElementById(id).classList.add('on');
+</script>
+</html>

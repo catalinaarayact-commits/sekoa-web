@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import HeroEscena from '../components/HeroEscena.astro';
+import HeroSuperficies from '../components/HeroSuperficies.astro';
 import ServicioBloque from '../components/ServicioBloque.astro';
 import Pose from '../components/Pose.astro';
 import ProyectoDestacado from '../components/ProyectoDestacado.astro';
@@ -30,7 +30,6 @@ const faq = preguntasGenerales.slice(0, 5);
   <section class="hero" aria-labelledby="hero-titulo">
     <div class="wrap hero__in">
       <div class="hero__text">
-        <p class="hero__kicker"><span aria-hidden="true"></span>Estudio creativo digital · Chile</p>
         <h1 id="hero-titulo" class="display hero__title">Marcas y sitios web para pymes que quieren verse como trabajan.</h1>
         <p class="hero__lede">
           Diseñamos la identidad visual, el sitio web, las redes y la presencia digital de negocios pequeños en Chile.
@@ -43,17 +42,9 @@ const faq = preguntasGenerales.slice(0, 5);
       </div>
 
       <div class="hero__stage">
-        <HeroEscena />
+        <HeroSuperficies />
       </div>
     </div>
-    <nav class="wrap hero__idx" aria-label="Servicios en esta página">
-      <span class="label">Servicios</span>
-      <ol role="list">
-        {disponibles.map((x, i) => (
-          <li><a href={`#${x.id}`} data-color={x.id}><span class="hero__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{x.data.nombreCorto}</a></li>
-        ))}
-      </ol>
-    </nav>
   </section>
 
   <!-- Qué es Sekoa -->
@@ -165,23 +156,10 @@ const faq = preguntasGenerales.slice(0, 5);
     gap: var(--s-5);
     align-content: center;
   }
-  .hero__kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-size: var(--t-small);
-    font-weight: 500;
-    color: var(--c-gris);
-  }
-  .hero__kicker span {
-    width: 0.55rem;
-    height: 0.55rem;
-    border-radius: 50%;
-    background: var(--c-burdeos);
-  }
   .hero__title {
-    max-width: 18ch;
-    font-size: clamp(2.4rem, 1.2rem + 3.4vw, 4.25rem);
+    max-width: 15ch;
+    font-size: clamp(2.4rem, 1.4rem + 3vw, 4.1rem);
+    font-weight: 600;
   }
   .hero__lede {
     max-width: 40ch;
@@ -207,56 +185,15 @@ const faq = preguntasGenerales.slice(0, 5);
       display: none;
     }
   }
-  .hero__idx {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--s-3) var(--s-6);
-    padding-block: var(--s-4);
-    border-top: 1px solid #e3e5e7;
-  }
-  .hero__idx ol {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s-1) var(--s-5);
-  }
-  .hero__idx a {
-    font-weight: 500;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55em;
-    min-height: var(--hit);
-  }
-  .hero__n {
-    font-family: var(--f-display);
-    font-variant-numeric: tabular-nums;
-    font-size: 0.8em;
-    color: var(--c-gris);
-  }
-  .hero__idx a::after {
-    content: '';
-    order: -1;
-    width: 0.5em;
-    height: 0.5em;
-    border-radius: 50%;
-    background: var(--c-negro);
-  }
-  .hero__idx a[data-color='diseno-web']::after { background: var(--c-celadon); }
-  .hero__idx a[data-color='branding']::after { background: var(--c-burdeos); }
-  .hero__idx a[data-color='social-brand-kit']::after { background: #d8cf86; }
-  .hero__idx a[data-color='presencia-digital']::after { background: var(--c-gris); }
-  .hero__idx a:hover { color: var(--c-burdeos); }
   @media (min-width: 1000px) {
     .hero__in {
       grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      align-items: center;
+      align-items: start;
       gap: var(--s-6);
-      min-height: min(calc(100svh - 9rem), 46rem);
-      padding-block: var(--s-5) var(--s-6);
+      padding-block: var(--s-6) var(--s-8);
     }
-    .hero__stage {
-      margin-right: calc(-0.5 * var(--gutter));
+    .hero__text {
+      padding-top: clamp(1rem, 6vh, 4.5rem);
     }
   }
 

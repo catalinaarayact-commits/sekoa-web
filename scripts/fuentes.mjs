@@ -1,4 +1,4 @@
-// Descarga General Sans y Switzer (Indian Type Foundry, licencia ITF FFL) desde Fontshare
+// Descarga Switzer (Indian Type Foundry, licencia ITF FFL) desde Fontshare
 // a public/fonts/fontshare/. Los archivos NO se suben al repositorio: el repositorio es público
 // y la licencia no permite redistribuir las fuentes. Sí permite servirlas desde el propio sitio.
 // Se ejecuta antes de dev y build. Licencia: docs/licencias/ITF-FFL.txt
@@ -6,7 +6,6 @@ import { mkdirSync, existsSync, writeFileSync, statSync } from 'node:fs';
 
 const dir = 'public/fonts/fontshare';
 const fuentes = [
-  { slug: 'general-sans@1', archivo: 'GeneralSans-Variable.woff2' },
   { slug: 'switzer@1', archivo: 'Switzer-Variable.woff2' },
 ];
 mkdirSync(dir, { recursive: true });

@@ -1,0 +1,12 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:B;src:url(../../../public/fonts/bricolage/BricolageGrotesque-latin.woff2);font-weight:200 800}
+@font-face{font-family:S;src:url(../../../public/fonts/fontshare/Switzer-Variable.woff2);font-weight:100 900}
+*{margin:0;box-sizing:border-box}body{width:1000px;height:580px;background:#0b0b0b;color:#fff;font-family:S;padding:56px 64px;display:flex;flex-direction:column;justify-content:space-between}
+.t{display:flex;justify-content:space-between;align-items:flex-start}.t img{height:58px}.t span{font:500 22px S;letter-spacing:.06em;text-transform:uppercase;color:#7DC4CE;padding-top:8px}
+h1{font:600 64px/1.02 B;font-variation-settings:'opsz' 96;letter-spacing:-.02em}
+p{font-size:25px;line-height:1.45;color:#bdbdbf}
+.b{display:flex;justify-content:space-between;align-items:end;border-top:1px solid #444;padding-top:22px;font-size:22px;color:#9a9a9c}
+</style><div class=t><img src="../../../src/assets/marca/logo_principal_blanco_FFFFFF.png" alt=""><span>Ejemplo conceptual</span></div>
+<div><h1 id=h></h1><p id=p></p></div>
+<div class=b><span>Taller Arcilla · marca ficticia</span><span id=n></span></div>
+<script>const D={web:['Sitio web','Escritorio y celular, con el mismo contenido.','01 / 04'],identidad:['Identidad visual','Logo, papelería y paleta de color.','02 / 04'],redes:['Redes sociales','Perfil y plantillas de publicación.','03 / 04'],anuncios:['Anuncios','Historia y publicación en el feed.','04 / 04']};const d=D[location.hash.slice(1)];h.textContent=d[0];p.textContent=d[1];n.textContent=d[2];</script>

@@ -29,8 +29,9 @@
   --error: var(--c-burdeos);
 
   /* Tipografía */
-  /* Dirección visual 3 (18-12-2026, pedido de Cata): General Sans en titulares, Switzer en texto e interfaz. */
-  --f-display: 'General Sans', 'Switzer', ui-sans-serif, system-ui, sans-serif;
+  /* Rediseño (24-12-2026): Bricolage Grotesque (Brand Book) en titulares, Switzer en texto e interfaz.
+     Se eligió tras probar siete combinaciones con contenido real (docs/rediseno/tipografia.md). */
+  --f-display: 'Bricolage Grotesque', 'Switzer', ui-sans-serif, system-ui, sans-serif;
   --f-sans: 'Switzer', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --t-display: clamp(2.6rem, 1.3rem + 4.6vw, 5.75rem);

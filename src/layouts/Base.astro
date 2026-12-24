@@ -65,7 +65,7 @@ const ld = [organizationLd(siteUrl), ...jsonLd];
     <meta name="twitter:card" content="summary_large_image" />
     {gsc && <meta name="google-site-verification" content={gsc} />}
 
-    <link rel="preload" href="/fonts/fontshare/GeneralSans-Variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/bricolage/BricolageGrotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/fontshare/Switzer-Variable.woff2" as="font" type="font/woff2" crossorigin />
     {ld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
   </head>
