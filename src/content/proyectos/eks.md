@@ -40,9 +40,6 @@ movil:
     alt: Portada del sitio de EKS en un celular, con una casa iluminada de noche.
     pie: Inicio, celular
 piezas:
-  - src: ../../assets/proyectos/eks/redes-terreno.jpg
-    alt: Pieza vertical para redes de EKS con una fotografía de obra en terreno.
-    pie: Historia 9:16, trabajo en terreno
   - src: ../../assets/proyectos/eks/redes-cerchas.jpg
     alt: Pieza vertical para redes de EKS con la estructura de cerchas de una obra.
     pie: Historia 9:16, estructura

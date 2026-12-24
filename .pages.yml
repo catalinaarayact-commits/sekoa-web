@@ -66,3 +66,32 @@ content:
       - { name: alcance, label: Qué hicimos, type: string, list: true }
       - { name: portada, label: Imagen de portada, type: image, required: true, options: { media: proyectos } }
       - { name: portadaAlt, label: Descripción de la imagen, type: string, required: true, description: "Describe la foto para personas que no pueden verla." }
+      - { name: direccionVisual, label: Dirección visual, type: text, required: true }
+      - { name: caracteristicas, label: Características, type: string, list: true }
+      - name: escritorio
+        label: Pantallas de escritorio
+        description: "La primera es la imagen grande de la página del proyecto."
+        type: object
+        list: true
+        fields:
+          - { name: src, label: Imagen, type: image, required: true, options: { media: proyectos } }
+          - { name: alt, label: Descripción de la imagen, type: string, required: true }
+          - { name: pie, label: Texto bajo la imagen, type: string, required: true }
+      - name: movil
+        label: Pantallas de celular
+        description: "Capturas verticales del sitio en un celular."
+        type: object
+        list: true
+        fields:
+          - { name: src, label: Imagen, type: image, required: true, options: { media: proyectos } }
+          - { name: alt, label: Descripción de la imagen, type: string, required: true }
+          - { name: pie, label: Texto bajo la imagen, type: string, required: true }
+      - name: piezas
+        label: Piezas para redes
+        description: "Historias y publicaciones de Instagram. Para sacar una, quítala aquí antes de borrar el archivo."
+        type: object
+        list: true
+        fields:
+          - { name: src, label: Imagen, type: image, required: true, options: { media: proyectos } }
+          - { name: alt, label: Descripción de la imagen, type: string, required: true }
+          - { name: pie, label: Texto bajo la imagen, type: string, required: true }
