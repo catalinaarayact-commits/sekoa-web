@@ -205,34 +205,25 @@ const crumbs = [
     gap: 0;
   }
 
-  /* Índice: barra horizontal fija en celular, columna lateral fija en escritorio */
+  /* Índice: lista completa a la vista en celular (sin barra de desplazamiento oculta),
+     columna lateral fija en escritorio */
   .cat-idx {
-    position: sticky;
-    top: 4.25rem;
-    z-index: 5;
-    background: var(--c-blanco);
-    margin-inline: calc(-1 * var(--gutter));
+    padding-block: var(--s-4);
     border-bottom: 1px solid var(--c-negro);
   }
   .cat-idx__t {
     display: none;
   }
   .cat-idx ol {
-    display: flex;
-    gap: var(--s-5);
-    overflow-x: auto;
-    padding-inline: var(--gutter);
-    scrollbar-width: none;
-  }
-  .cat-idx ol::-webkit-scrollbar {
-    display: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+    column-gap: var(--s-5);
   }
   .cat-idx a {
     display: inline-flex;
     align-items: center;
     gap: 0.5em;
-    white-space: nowrap;
-    min-height: 3rem;
+    min-height: 2.75rem;
     text-decoration: none;
     font-weight: 500;
     font-size: var(--t-small);
@@ -428,17 +419,19 @@ const crumbs = [
       align-items: start;
     }
     .cat-idx {
+      position: sticky;
       top: 6.5rem;
+      z-index: 5;
       margin: var(--s-8) 0 0;
+      padding-block: 0;
       border-bottom: 0;
-      background: none;
     }
     .cat-idx__t {
       display: block;
       margin-bottom: var(--s-4);
     }
     .cat-idx ol {
-      display: grid;
+      grid-template-columns: 1fr;
       gap: 0;
       padding: 0;
       overflow: visible;
