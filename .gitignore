@@ -12,3 +12,5 @@ docs/capturas/*.tmp
 docs/informes/lighthouse/*.json
 scripts/referencias/salida/
 public/fonts/fontshare/
+public/admin/
+tina/__generated__/

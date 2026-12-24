@@ -4,8 +4,8 @@
   "type": "module",
   "version": "1.0.0",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "dev": "tinacms dev --noTelemetry -c \"astro dev\"",
+    "build": "node scripts/construir.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "test": "playwright test",
@@ -14,8 +14,10 @@
     "capturas": "node scripts/capturas.mjs",
     "lighthouse": "bash scripts/lighthouse.sh",
     "pages:dev": "wrangler pages dev dist",
-    "predev": "node scripts/fuentes.mjs",
-    "prebuild": "node scripts/fuentes.mjs"
+    "predev": "node scripts/fuentes.mjs && node scripts/editor.mjs",
+    "prebuild": "node scripts/fuentes.mjs",
+    "sitio": "node scripts/editor.mjs && astro build",
+    "build:local": "tinacms build --local --noTelemetry --skip-cloud-checks -c \"npm run sitio\""
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
@@ -26,8 +28,13 @@
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.0",
+    "@tinacms/bridge": "^0.4.0",
+    "@tinacms/cli": "^4.0.7",
     "@types/three": "^0.187.0",
     "lighthouse": "^13.8.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tinacms": "^3.15.4",
     "typescript": "^6.0.3",
     "wrangler": "^4.173.1"
   }

@@ -9,6 +9,7 @@ import Icon from '../../components/Icon.astro';
 import Cierre from '../../components/Cierre.astro';
 import Pendiente from '../../components/Pendiente.astro';
 import { breadcrumbLd } from '../../lib/seo';
+import { edicionProyecto } from '../../lib/edicion';
 
 export async function getStaticPaths() {
   const all = await getCollection('proyectos', (p) => !p.data.borrador);
@@ -16,6 +17,7 @@ export async function getStaticPaths() {
 }
 const { p, all } = Astro.props;
 const d = p.data;
+const { formulario, campo } = await edicionProyecto(p.id);
 const servicios = (await getEntries(d.servicios)).filter((s) => s && s.data.estado === 'disponible');
 const otros = all.filter((o) => o.id !== p.id).sort((a, b) => a.data.orden - b.data.orden).slice(0, 2);
 const path = `/proyectos/${p.id}/`;
@@ -42,6 +44,10 @@ const ld = [
 ---
 <Base title={d.seoTitulo} description={d.descripcion} jsonLd={ld} type="article" serif={false}>
   <Pendiente nota={d.pendiente} />
+  <Fragment set:html={formulario} />
+  <script is:inline type="module">
+    if (window.self !== window.top) import('/editor/vista.js');
+  </script>
 
   <header class="ch">
     <div class="wrap">
@@ -49,13 +55,13 @@ const ld = [
         <a href="/">Inicio</a> / <a href="/proyectos/">Proyectos</a> / <span aria-current="page">{d.titulo}</span>
       </nav>
       {d.tipo === 'conceptual' && <p class="ch__concept">Proyecto conceptual, sin cliente</p>}
-      <h1 class="ch__title">{d.titulo}</h1>
+      <h1 class="ch__title" data-tina-field={campo('titulo')}>{d.titulo}</h1>
       <div class="ch__grid">
-        <p class="lead">{d.resumen}</p>
+        <p class="lead" data-tina-field={campo('resumen')}>{d.resumen}</p>
         <dl class="ch__meta">
-          <div><dt class="label">Rubro</dt><dd>{d.rubro}</dd></div>
-          {d.ubicacion && <div><dt class="label">Ubicación</dt><dd>{d.ubicacion}</dd></div>}
-          <div><dt class="label">Alcance</dt><dd>{d.alcance.join(', ')}</dd></div>
+          <div><dt class="label">Rubro</dt><dd data-tina-field={campo('rubro')}>{d.rubro}</dd></div>
+          {d.ubicacion && <div><dt class="label">Ubicación</dt><dd data-tina-field={campo('ubicacion')}>{d.ubicacion}</dd></div>}
+          <div><dt class="label">Alcance</dt><dd data-tina-field={campo('alcance')}>{d.alcance.join(', ')}</dd></div>
           {
             d.url && (
               <div>
@@ -78,10 +84,10 @@ const ld = [
     primera && (
       <section class="lead-shot" aria-label="Captura principal">
         <div class="wrap">
-          <div class="lead-shot__in" style={`max-width:${primera.src.width}px`}>
+          <div class="lead-shot__in" data-tina-field={campo('escritorio.0.src')} style={`max-width:${primera.src.width}px`}>
             <BrowserFrame src={primera.src} alt={primera.alt} url={d.url} sizes={`(min-width: 1400px) ${Math.min(1300, primera.src.width)}px, 100vw`} widths={[640, 960, 1280, 1600]} loading="eager" fetchpriority="high" />
           </div>
-          <p class="label cap">{primera.pie}. Captura del sitio publicado.</p>
+          <p class="label cap"><span data-tina-field={campo('escritorio.0.pie')}>{primera.pie}</span>. Captura del sitio publicado.</p>
         </div>
       </section>
     )
@@ -91,15 +97,15 @@ const ld = [
     <div class="wrap story">
       <div>
         <h2 class="label">Contexto</h2>
-        <p>{d.contexto}</p>
+        <p data-tina-field={campo('contexto')}>{d.contexto}</p>
       </div>
       <div>
         <h2 class="label">Necesidad</h2>
-        <p>{d.necesidad}</p>
+        <p data-tina-field={campo('necesidad')}>{d.necesidad}</p>
       </div>
       <div>
         <h2 class="label">Solución</h2>
-        <p>{d.solucion}</p>
+        <p data-tina-field={campo('solucion')}>{d.solucion}</p>
       </div>
     </div>
   </section>
@@ -110,19 +116,19 @@ const ld = [
         <div class="wrap">
           <div class="screens__head">
             <h2 id="pantallas">Pantallas</h2>
-            <p class="muted">{d.direccionVisual}</p>
+            <p class="muted" data-tina-field={campo('direccionVisual')}>{d.direccionVisual}</p>
           </div>
           <div class="screens">
-            {resto.map((s) => (
+            {resto.map((s, i) => (
               <figure class="screens__desk">
-                <BrowserFrame src={s.src} alt={s.alt} url={d.url} sizes="(min-width: 900px) 60vw, 100vw" />
-                <figcaption class="label">{s.pie}</figcaption>
+                <div data-tina-field={campo(`escritorio.${i + 1}.src`)}><BrowserFrame src={s.src} alt={s.alt} url={d.url} sizes="(min-width: 900px) 60vw, 100vw" /></div>
+                <figcaption class="label" data-tina-field={campo(`escritorio.${i + 1}.pie`)}>{s.pie}</figcaption>
               </figure>
             ))}
-            {d.movil.map((s) => (
+            {d.movil.map((s, i) => (
               <figure class="screens__mob">
-                <PhoneFrame src={s.src} alt={s.alt} />
-                <figcaption class="label">{s.pie}</figcaption>
+                <div data-tina-field={campo(`movil.${i}.src`)}><PhoneFrame src={s.src} alt={s.alt} /></div>
+                <figcaption class="label" data-tina-field={campo(`movil.${i}.pie`)}>{s.pie}</figcaption>
               </figure>
             ))}
           </div>
@@ -136,11 +142,11 @@ const ld = [
       <section class="section" aria-labelledby="piezas">
         <div class="wrap">
           <h2 id="piezas" class="sec-t">Piezas para redes</h2>
-          <div class="pieces">
-            {d.piezas.map((s) => (
+          <div class="pieces" data-lista={campo('piezas')}>
+            {d.piezas.map((s, i) => (
               <figure>
-                <Image src={s.src} alt={s.alt} widths={[320, 540, 800]} sizes="(min-width: 900px) 25vw, 50vw" format="webp" quality={80} />
-                <figcaption class="label">{s.pie}</figcaption>
+                <Image data-tina-field={campo(`piezas.${i}.src`)} src={s.src} alt={s.alt} widths={[320, 540, 800]} sizes="(min-width: 900px) 25vw, 50vw" format="webp" quality={80} />
+                <figcaption class="label" data-tina-field={campo(`piezas.${i}.pie`)}>{s.pie}</figcaption>
               </figure>
             ))}
           </div>
@@ -157,11 +163,11 @@ const ld = [
             <h2 id="carac">Qué tiene el sitio</h2>
             <p class="small muted">Características revisadas en el sitio publicado el {verificado}.</p>
           </div>
-          <ul role="list" class="feat">
-            {d.caracteristicas.map((c) => (
+          <ul role="list" class="feat" data-lista={campo('caracteristicas')}>
+            {d.caracteristicas.map((c, i) => (
               <li>
                 <Icon name="13_check" width={26} />
-                <span>{c}</span>
+                <span data-tina-field={campo(`caracteristicas.${i}`)}>{c}</span>
               </li>
             ))}
           </ul>

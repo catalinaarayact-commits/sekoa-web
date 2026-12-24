@@ -9,7 +9,7 @@ media:
   - name: proyectos
     label: Imágenes de proyectos
     input: src/assets/proyectos
-    output: ../../assets/proyectos
+    output: /assets/proyectos
     extensions: [jpg, jpeg, png, webp]
 
 content:

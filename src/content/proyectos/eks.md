@@ -23,24 +23,24 @@ caracteristicas:
   - Sección que presenta al arquitecto y las regiones donde trabaja el estudio.
   - Diseño adaptado a celular.
 verificadoEl: 2026-12-14
-portada: ../../assets/proyectos/eks/web-inicio.jpg
+portada: /assets/proyectos/eks/web-inicio.jpg
 portadaAlt: Portada del sitio de EKS con una casa de madera entre árboles y el logo eks en blanco.
 escritorio:
-  - src: ../../assets/proyectos/eks/web-inicio.jpg
+  - src: /assets/proyectos/eks/web-inicio.jpg
     alt: Portada del sitio de EKS en escritorio.
     pie: Inicio, escritorio
-  - src: ../../assets/proyectos/eks/web-obras.jpg
+  - src: /assets/proyectos/eks/web-obras.jpg
     alt: Página de obras del sitio de EKS en escritorio.
     pie: Obras, escritorio
-  - src: ../../assets/proyectos/eks/web-proyectos.jpg
+  - src: /assets/proyectos/eks/web-proyectos.jpg
     alt: Página de proyectos del sitio de EKS en escritorio.
     pie: Proyectos, escritorio
 movil:
-  - src: ../../assets/proyectos/eks/movil-inicio.jpg
+  - src: /assets/proyectos/eks/movil-inicio.jpg
     alt: Portada del sitio de EKS en un celular, con una casa iluminada de noche.
     pie: Inicio, celular
 piezas:
-  - src: ../../assets/proyectos/eks/redes-cerchas.jpg
+  - src: /assets/proyectos/eks/redes-cerchas.jpg
     alt: Pieza vertical para redes de EKS con la estructura de cerchas de una obra.
     pie: Historia 9:16, estructura
 servicios:

@@ -21,20 +21,20 @@ caracteristicas:
   - Contacto por correo, teléfono y WhatsApp.
   - Diseño adaptado a celular.
 verificadoEl: 2026-12-14
-portada: ../../assets/proyectos/soildesertech/web-inicio.jpg
+portada: /assets/proyectos/soildesertech/web-inicio.jpg
 portadaAlt: Sección de inicio del sitio de Soil Desert Technologies con el titular y el empaque de DesertMyc.
 escritorio:
-  - src: ../../assets/proyectos/soildesertech/web-portada.jpg
+  - src: /assets/proyectos/soildesertech/web-portada.jpg
     alt: Portada del sitio de Soil Desert Technologies con video de hojas de cultivo.
     pie: Portada con video, escritorio
-  - src: ../../assets/proyectos/soildesertech/web-producto.jpg
+  - src: /assets/proyectos/soildesertech/web-producto.jpg
     alt: Sección del producto DesertMyc con el empaque y su descripción.
     pie: Producto, escritorio
-  - src: ../../assets/proyectos/soildesertech/web-asesoria.jpg
+  - src: /assets/proyectos/soildesertech/web-asesoria.jpg
     alt: Sección de asesoría agrícola con fotografía de laboratorio y lista de servicios.
     pie: Asesoría, escritorio
 movil:
-  - src: ../../assets/proyectos/soildesertech/movil-producto.jpg
+  - src: /assets/proyectos/soildesertech/movil-producto.jpg
     alt: Sección del producto DesertMyc en un celular.
     pie: Producto, celular
 servicios:
