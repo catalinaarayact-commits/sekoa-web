@@ -2,15 +2,16 @@
 
 /* Fuentes (rediseño, 24-12-2026):
    - Bricolage Grotesque en titulares: la tipografía del Brand Book de Sekoa. Licencia SIL OFL
-     (docs/licencias/OFL-Bricolage-Grotesque.txt), va en el repositorio. Ejes de peso, ancho y tamaño óptico.
+     (docs/licencias/OFL-Bricolage-Grotesque.txt), va en el repositorio. Instancia propia (fontTools): ancho fijo 100, peso 400–700 y tamaño óptico
+     completo, para bajar de 131 KB a 74 KB.
    - Switzer en texto e interfaz (Indian Type Foundry, ITF FFL, docs/licencias/ITF-FFL.txt). Se descarga con
      scripts/fuentes.mjs y no va al repositorio. */
 @font-face {
   font-family: 'Bricolage Grotesque';
   font-style: normal;
   font-display: swap;
-  font-weight: 200 800;
-  font-stretch: 75% 100%;
+  font-weight: 400 700;
+  font-stretch: 100%;
   src: url(/fonts/bricolage/BricolageGrotesque-latin.woff2) format('woff2');
 }
 @font-face {

@@ -28,7 +28,7 @@ Reglas:
 
 ## Tipografía
 
-- **General Sans** (variable 200–700) para titulares, peso 600, tracking negativo (`--track-display` −0,045em). La personalidad viene de escala, peso y composición.
+- **Bricolage Grotesque** (OFL, en el repositorio; instancia propia con ancho fijo, peso 400–700 y tamaño óptico) para titulares, peso 600. Es la fuente de titulares del Brand Book; su tamaño óptico le da carácter en tamaños grandes sin forzar el tracking.
 - **Switzer** (variable 100–900) para texto, interfaz y números.
 - Nunca dos familias ni dos colores dentro de un mismo titular. La clase `.serif` quedó neutralizada.
 - Escala fluida: `--t-display`, `--t-h1`…`--t-h4`, `--t-lead`, `--t-body` (17 px), `--t-small`, `--t-label` (13 px).

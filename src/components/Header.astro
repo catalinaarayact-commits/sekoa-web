@@ -1,7 +1,7 @@
 ---
 /**
  * Encabezado (dirección visual 3).
- * Escritorio: "Servicios" abre un panel con los cinco servicios y una vista previa de cada uno
+ * Escritorio: "Servicios" abre un panel con los servicios disponibles y una vista previa de cada uno
  * (imagen de ejemplo con marca ficticia) que cambia al pasar el cursor o el foco. El enlace
  * "Ver todos" lleva al catálogo, así que el panel nunca es el único camino a la información.
  * Al bajar, el encabezado se compacta y queda sobre un fondo blanco translúcido.
@@ -18,7 +18,9 @@ const servicios = (await getCollection('servicios', (s) => s.data.estado === 'di
 const preview: Record<string, Ref> = {
   'diseno-web': ref3.arcillaWeb,
   branding: ref3.cerroIdentidad,
+  rebranding: ref3.faroWeb,
   'social-brand-kit': ref3.salviaFormatos,
+  'meta-ads': ref3.cerroLata,
   'presencia-digital': ref3.arcillaPresencia,
   'soluciones-integradas': ref3.cerroWeb,
 };

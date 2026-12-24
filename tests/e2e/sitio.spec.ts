@@ -99,7 +99,7 @@ test('menú móvil: ocupa la pantalla y un ancla de la misma página lo cierra y
   const box = await page.locator('#menu-movil').boundingBox();
   expect(box!.height).toBeGreaterThan(500);
   // Sin force: el enlace debe recibir el clic, no el contenido de abajo.
-  await page.locator('#menu-movil .mnav__svc a', { hasText: 'Branding' }).click({ timeout: 3000 });
+  await page.locator('#menu-movil .mnav__svc a[href$="#branding"]').click({ timeout: 3000 });
   await expect(page).toHaveURL(/#branding$/);
   await expect(page.locator('#menu-movil')).toBeHidden();
   expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('');
@@ -176,18 +176,28 @@ test('portada: las pestañas cambian la escena, se manejan con teclado y no deja
   await expect(tabs).toHaveCount(4);
   await tabs.nth(1).click();
   await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
-  await expect(page.locator('[data-hs]')).toHaveAttribute('data-vista', 'branding');
+  await expect(page.locator('[data-hs]')).toHaveAttribute('data-estado', 'identidad');
   await tabs.nth(1).press('ArrowRight');
   await expect(tabs.nth(2)).toBeFocused();
-  await expect(page.locator('[data-hs]')).toHaveAttribute('data-vista', 'redes');
-  await expect(page.locator('.hs__cap')).toContainText('Ejemplo conceptual');
+  await expect(page.locator('[data-hs]')).toHaveAttribute('data-estado', 'redes');
+  await expect(page.locator('.hs__caption')).toContainText('Ejemplo conceptual');
   expect(errores).toEqual([]);
 });
 
 test('portada: el hero no cambia de pestaña solo; lo elige quien visita', async ({ page }) => {
   await page.goto('/');
   await page.waitForTimeout(7500);
-  await expect(page.locator('[data-hs]')).toHaveAttribute('data-vista', 'web');
+  await expect(page.locator('[data-hs]')).toHaveAttribute('data-estado', 'web');
+});
+
+test('portada: el titular y los botones del hero se ven sin WebGL ni JavaScript', async ({ browser }) => {
+  const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  const page = await ctx.newPage();
+  await page.goto('/');
+  await expect(page.locator('#hero-titulo')).toBeInViewport();
+  await expect(page.locator('.hero__actions .btn').first()).toBeInViewport();
+  await expect(page.locator('.hs__img').first()).toBeVisible();
+  await ctx.close();
 });
 
 test('portada en celular: las cuatro pestañas del hero se ven completas', async ({ page }) => {
@@ -204,13 +214,15 @@ test('portada en celular: las cuatro pestañas del hero se ven completas', async
   }
 });
 
-test('encabezado: el panel de servicios abre, muestra los cinco y cierra con Escape', async ({ page }) => {
+test('encabezado: el panel de servicios abre, incluye Rebranding y Meta Ads, y cierra con Escape', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/');
   const btn = page.locator('[data-svc-toggle]');
   await btn.click();
   await expect(btn).toHaveAttribute('aria-expanded', 'true');
-  await expect(page.locator('.psv a[data-svc]')).toHaveCount(5);
+  await expect(page.locator('.psv a[data-svc]')).toHaveCount(7);
+  await expect(page.locator('.psv a[data-svc="rebranding"]')).toBeVisible();
+  await expect(page.locator('.psv a[data-svc="meta-ads"]')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(btn).toHaveAttribute('aria-expanded', 'false');
   await expect(page.locator('#panel-servicios')).toBeHidden();
@@ -238,30 +250,53 @@ test('servicios: el catálogo muestra la información sin abrir nada y el índic
   await expect(page.locator('#branding h2')).toBeInViewport();
 });
 
-test('portada: cada servicio muestra qué resuelve y qué incluye', async ({ page }) => {
+test('portada: los siete servicios disponibles muestran qué resuelve y qué incluye', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.sb')).toHaveCount(5);
-  await expect(page.locator('.sb').first().getByRole('heading', { name: 'Qué incluye' })).toBeVisible();
+  await expect(page.locator('.sb')).toHaveCount(7);
+  for (const id of ['diseno-web', 'branding', 'rebranding', 'social-brand-kit', 'meta-ads', 'presencia-digital', 'soluciones-integradas']) {
+    await expect(page.locator(`#${id}.sb`).getByRole('heading', { name: 'Qué incluye' })).toBeVisible();
+  }
+  await expect(page.locator('#soluciones-integradas .sb__dest')).toContainText('Rebranding + Desarrollo web');
 });
 
 test('imágenes de ejemplo: siempre rotuladas como conceptuales', async ({ page }) => {
-  for (const ruta of ['/', '/servicios/', '/servicios/branding/']) {
+  for (const ruta of ['/', '/servicios/', '/servicios/branding/', '/servicios/meta-ads/']) {
     await page.goto(ruta);
-    const figs = page.locator('.sv, .sc');
+    const figs = page.locator('.sb__visual figure, .cat__arte figure, .sh__arte figure');
     const n = await figs.count();
     expect(n).toBeGreaterThan(0);
-    for (let i = 0; i < n; i++) await expect(figs.nth(i).locator('figcaption')).toContainText('Ejemplo conceptual');
+    for (let i = 0; i < n; i++) await expect(figs.nth(i)).toContainText('Ejemplo conceptual');
   }
 });
 
-test('servicios en portada: los botones traen una pieza al frente y Escape la suelta', async ({ page }) => {
+test('rebranding: el comparador antes y después se maneja con teclado', async ({ page }) => {
+  await page.goto('/#rebranding');
+  const r = page.locator('#rebranding [data-range]');
+  await r.focus();
+  await page.keyboard.press('Home');
+  await expect(r).toHaveValue('0');
+  await page.keyboard.press('End');
+  await expect(r).toHaveValue('100');
+});
+
+test('social y Meta Ads: los botones cambian la pantalla del celular', async ({ page }) => {
   await page.goto('/');
-  const fig = page.locator('#branding [data-sc]');
-  const btn = fig.locator('[data-sc-btn]').nth(1);
-  await btn.click();
-  await expect(btn).toHaveAttribute('aria-pressed', 'true');
-  await expect(fig.locator('[data-sc-capa]').nth(1)).toHaveClass(/is-on/);
-  await btn.focus();
-  await page.keyboard.press('Escape');
-  await expect(btn).toHaveAttribute('aria-pressed', 'false');
+  for (const sel of ['#social-brand-kit', '#meta-ads']) {
+    const btn = page.locator(`${sel} button[data-v]`).nth(1);
+    await btn.click();
+    await expect(btn).toHaveAttribute('aria-pressed', 'true');
+  }
+});
+
+test('Meta Ads: la inversión publicitaria se presenta separada de la gestión y sin cifras de resultados', async ({ page }) => {
+  await page.goto('/servicios/meta-ads/');
+  await expect(page.locator('main')).toContainText('Inversión y gestión son cosas distintas');
+  await expect(page.locator('main')).not.toContainText(/ROAS|garantizad[oa]s? (ventas|resultados)/i);
+});
+
+test('cotizar: los servicios nuevos se pueden preseleccionar desde un enlace', async ({ page }) => {
+  for (const id of ['rebranding', 'rebranding-web', 'meta-ads']) {
+    await page.goto(`/cotizar/?servicio=${id}`);
+    await expect(page.locator(`input[name="servicio"][value="${id}"]`)).toBeChecked();
+  }
 });
