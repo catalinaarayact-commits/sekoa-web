@@ -262,7 +262,7 @@ export function iniciarEscena(o: OpcionesEscena) {
   const ids = [...new Set(PIEZAS.flatMap((p) => p.tex))];
   const cargas = ids.map(
     (id) =>
-      new Promise<void>((res) => {
+      new Promise<void>((res, rej) => {
         loader.load(
           `${o.base}${id}.webp`,
           (t) => {
@@ -272,7 +272,7 @@ export function iniciarEscena(o: OpcionesEscena) {
             res();
           },
           undefined,
-          () => res(),
+          () => rej(new Error(`No se pudo cargar la textura ${id}`)),
         );
       }),
   );

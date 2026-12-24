@@ -180,9 +180,13 @@ const inicial = vistas[0].id;
       cargando = true;
       try {
         const { iniciarEscena } = await import('../scripts/escena-superficies');
+        // Las texturas están junto a los renders estáticos (escena/arcilla y escena/render): se toma la
+        // ruta de la imagen que ya cargó, así funciona también si el sitio se sirve bajo una subcarpeta.
+        const ref = stage.querySelector('img');
+        const base = ref ? new URL('../arcilla/', ref.currentSrc || ref.src).href : '/escena/arcilla/';
         escena = iniciarEscena({
           contenedor: stage,
-          base: '/escena/arcilla/',
+          base,
           estado,
           reducido,
           onListo: () => {
@@ -193,6 +197,11 @@ const inicial = vistas[0].id;
             volver.hidden = !id;
             root.classList.toggle('is-foco', !!id);
           },
+        });
+        // Si falta una textura, la escena 3D no se muestra: queda la imagen estática, que es idéntica.
+        escena.listo.catch(() => {
+          escena?.destruir();
+          escena = null;
         });
       } catch {
         cargando = false;
