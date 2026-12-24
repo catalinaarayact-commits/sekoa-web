@@ -87,5 +87,6 @@ complementarios:
 proyectos:
   - eks
   - soildesertech
+  - agrohubs
 pendiente: El alcance exacto de Landing page, Sitio web con secciones y Web Brand Basics depende del documento comercial aprobado, que aún no se entrega.
 ---

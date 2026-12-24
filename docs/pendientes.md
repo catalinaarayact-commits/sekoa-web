@@ -16,7 +16,7 @@ Todo lo que falta está marcado en el código: los datos en `null` no se muestra
 
 - **Alcance de los servicios.** No existe un documento aprobado con los alcances de Web Brand Basics, CONNECT MVP, Social Brand Kit, Branding esencial y completo, ni de las soluciones integradas. Los textos de `src/content/servicios/` se escribieron con el portafolio publicado y el Brand Book, y cada uno tiene una nota `pendiente`. Cata debe revisar qué incluye y qué no incluye cada uno.
 - **Soil Desert Technologies.** Confirmar que el alcance fue solo el sitio web. No se reprodujeron cifras ni testimonios del cliente.
-- **AgroHub.** El sitio no cargó desde ningún equipo durante el desarrollo. Hace falta la URL correcta o capturas para sumarlo.
+- **AgroHubs.** Sumado el 24-12-2026 con capturas de agrohubs.cl. Falta confirmar el alcance exacto del trabajo de Sekoa.
 - **Otros trabajos** (MCC, Refugio Queulat, Galpones Marga Marga, ezy): falta el permiso de cada cliente para mostrarlos.
 - **Logo vectorizado.** `src/assets/marca/*.svg` se vectorizó desde los PNG del kit (coincidencia mayor a 99 %). Reemplazar por el maestro vectorial cuando exista.
 - **"Estudio pequeño".** El sitio describe a Sekoa como un estudio pequeño, sin cifras. Confirmar que Cata está de acuerdo con esa frase.
