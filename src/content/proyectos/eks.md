@@ -1,20 +1,17 @@
 ---
-titulo: EKS
 orden: 1
 tipo: real
-rubro: Arquitectura y construcción
 ubicacion: Chile
 url: https://eks.cl
 seoTitulo: EKS, sitio web para un estudio de arquitectura y construcción
-descripcion: Caso de estudio de Sekoa. Sitio web y piezas para redes de EKS, estudio chileno de arquitectura y construcción, con la fotografía de obra como protagonista.
-resumen: Sitio web para un estudio de arquitectura y construcción, con la fotografía de obra como protagonista, y piezas verticales para redes con el mismo lenguaje.
-contexto: EKS es un estudio de arquitectura y construcción que lleva sus proyectos desde el diseño hasta la entrega, con obras en varias regiones de Chile.
-necesidad: Mostrar obras terminadas y proyectos en curso con la calidad que tienen en persona, y explicar que el estudio diseña y también construye.
-solucion: Un sitio sobrio y editorial, donde la fotografía ocupa el espacio principal y el texto acompaña. Las obras y los proyectos tienen secciones propias, y las piezas para redes siguen el mismo lenguaje visual.
-alcance:
-  - Diseño y desarrollo del sitio web
-  - Piezas verticales para redes sociales
-direccionVisual: Paleta neutra, tipografía de líneas finas y mucho espacio en blanco para que las fotografías de obra marquen el ritmo. Cada proyecto se presenta con número, categoría, ubicación y año.
+descripcion: >-
+  Caso de estudio de Sekoa. Sitio web y piezas para redes de EKS, estudio
+  chileno de arquitectura y construcción, con la fotografía de obra como
+  protagonista.
+direccionVisual: >-
+  Paleta neutra, tipografía de líneas finas y mucho espacio en blanco para que
+  las fotografías de obra marquen el ritmo. Cada proyecto se presenta con
+  número, categoría, ubicación y año.
 caracteristicas:
   - Páginas de Inicio, Obras, Proyectos y Contacto.
   - Índice de trabajos recientes numerados, con categoría, ubicación y año.
@@ -23,8 +20,6 @@ caracteristicas:
   - Sección que presenta al arquitecto y las regiones donde trabaja el estudio.
   - Diseño adaptado a celular.
 verificadoEl: 2026-12-14
-portada: ../../assets/proyectos/eks/web-inicio.jpg
-portadaAlt: Portada del sitio de EKS con una casa de madera entre árboles y el logo eks en blanco.
 escritorio:
   - src: ../../assets/proyectos/eks/web-inicio.jpg
     alt: Portada del sitio de EKS en escritorio.
@@ -48,4 +43,26 @@ piezas:
     pie: Historia 9:16, estructura
 servicios:
   - diseno-web
+titulo: EKS
+rubro: Arquitectura y construcción
+resumen: >-
+  Sitio web para un estudio de arquitectura y construcción, con la fotografía de
+  obra como protagonista, y piezas verticales para redes con el mismo lenguaje.
+contexto: >-
+  EKS es un estudio de arquitectura y construcción que lleva sus proyectos desde
+  el diseño hasta la entrega, con obras en varias regiones de Chile.
+necesidad: >-
+  Mostrar obras terminadas y proyectos en curso con la calidad que tienen en
+  persona, y explicar que el estudio diseña y también construye.
+solucion: >-
+  Un sitio sobrio y editorial, donde la fotografía ocupa el espacio principal y
+  el texto acompaña. Las obras y los proyectos tienen secciones propias, y las
+  piezas para redes siguen el mismo lenguaje visual.
+alcance:
+  - Diseño y desarrollo del sitio web
+  - Piezas verticales para redes sociales
+portada: ../../assets/proyectos/monograma_sk_negro_000000.png
+portadaAlt: >-
+  Portada del sitio de EKS con una casa de madera entre árboles y el logo eks en
+  blanco.
 ---
