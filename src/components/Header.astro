@@ -150,6 +150,8 @@ const otros = nav.filter((n) => n.href !== '/servicios/');
       }
     };
     toggle.addEventListener('click', () => set(toggle.getAttribute('aria-expanded') !== 'true'));
+    // Un enlace a una sección de la misma página no recarga: cerrar el menú y liberar el scroll.
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => set(false)));
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
         set(false);
@@ -188,6 +190,7 @@ const otros = nav.filter((n) => n.href !== '/servicios/');
       panel.addEventListener('pointerenter', () => window.clearTimeout(closeTimer));
       panel.addEventListener('pointerleave', () => { closeTimer = window.setTimeout(() => open(false), 220); });
     }
+    panel.querySelectorAll<HTMLAnchorElement>('a').forEach((a) => a.addEventListener('click', () => open(false)));
     panel.querySelectorAll<HTMLAnchorElement>('a[data-svc]').forEach((a) => {
       a.addEventListener('pointerenter', () => pick(a.dataset.svc!));
       a.addEventListener('focus', () => pick(a.dataset.svc!));
@@ -212,12 +215,21 @@ const otros = nav.filter((n) => n.href !== '/servicios/');
     position: sticky;
     top: 0;
     z-index: var(--z-header);
-    background: rgb(255 255 255 / 0.92);
-    -webkit-backdrop-filter: blur(14px) saturate(1.4);
-    backdrop-filter: blur(14px) saturate(1.4);
     border-bottom: 1px solid transparent;
     color: var(--c-negro);
     transition: border-color var(--d-mid) var(--ease), background-color var(--d-mid) var(--ease);
+  }
+  /* El desenfoque va en una capa propia: un backdrop-filter en .hdr volvería a .hdr el
+     bloque contenedor del menú móvil (position: fixed) y lo dejaría de 1 px de alto. */
+  .hdr::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgb(255 255 255 / 0.92);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    backdrop-filter: blur(14px) saturate(1.4);
+    pointer-events: none;
   }
   .hdr.is-scrolled,
   .hdr.has-panel,
