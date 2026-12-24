@@ -92,6 +92,19 @@ test('menú móvil: abre, enfoca y cierra con Escape', async ({ page }) => {
   await expect(btn).toHaveAttribute('aria-expanded', 'false');
 });
 
+test('menú móvil: ocupa la pantalla y un ancla de la misma página lo cierra y libera el scroll', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/servicios/');
+  await page.locator('[data-menu-toggle]').click();
+  const box = await page.locator('#menu-movil').boundingBox();
+  expect(box!.height).toBeGreaterThan(500);
+  // Sin force: el enlace debe recibir el clic, no el contenido de abajo.
+  await page.locator('#menu-movil .mnav__svc a', { hasText: 'Branding' }).click({ timeout: 3000 });
+  await expect(page).toHaveURL(/#branding$/);
+  await expect(page.locator('#menu-movil')).toBeHidden();
+  expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('');
+});
+
 test('enlace para saltar al contenido', async ({ page }) => {
   await page.goto('/');
   await page.keyboard.press('Tab');
