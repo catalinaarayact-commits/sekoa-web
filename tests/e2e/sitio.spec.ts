@@ -184,12 +184,24 @@ test('portada: las pestañas cambian la escena, se manejan con teclado y no deja
   expect(errores).toEqual([]);
 });
 
-test('portada: con movimiento reducido no hay cambio automático', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
+test('portada: el hero no cambia de pestaña solo; lo elige quien visita', async ({ page }) => {
   await page.goto('/');
   await page.waitForTimeout(7500);
   await expect(page.locator('[data-hs]')).toHaveAttribute('data-vista', 'web');
-  await expect(page.locator('[data-hs-play]')).toBeHidden();
+});
+
+test('portada en celular: las cuatro pestañas del hero se ven completas', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto('/');
+  for (const tab of await page.locator('.hs__tabs [role="tab"]').all()) {
+    const r = await tab.evaluate((el) => {
+      const b = el.getBoundingClientRect();
+      return { l: b.left, r: b.right, sw: el.scrollWidth, cw: el.clientWidth };
+    });
+    expect(r.l).toBeGreaterThanOrEqual(0);
+    expect(r.r).toBeLessThanOrEqual(320);
+    expect(r.sw).toBeLessThanOrEqual(r.cw + 1);
+  }
 });
 
 test('encabezado: el panel de servicios abre, muestra los cinco y cierra con Escape', async ({ page }) => {

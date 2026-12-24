@@ -43,11 +43,11 @@
   --t-small: 0.9375rem;
   --t-label: 0.8125rem;
 
-  --lh-tight: 0.96;
-  --lh-head: 1.04;
+  --lh-tight: 1.02;
+  --lh-head: 1.08;
   --lh-body: 1.55;
-  --track-display: -0.045em;
-  --track-head: -0.03em;
+  --track-display: -0.025em;
+  --track-head: -0.02em;
   --stretch-display: 100%;
   --stretch-head: 100%;
 

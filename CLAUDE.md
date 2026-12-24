@@ -34,4 +34,4 @@ Sitio oficial de Sekoa (estudio creativo digital, Chile). Astro 7 estático + Ty
 - Las clases que se pasan a un componente hijo necesitan `:global(.clase)` en el estilo del padre (estilos con alcance de Astro).
 - `[hidden]` está forzado a `display: none !important` en `global.css`.
 - `astro preview` es un proceso único en Astro 7: si ya hay uno corriendo, las pruebas lo reutilizan en el puerto 4321.
-- El hero cambia solo cada 6,5 s, con botón de pausa; se detiene con hover, foco, fuera de pantalla y con `prefers-reduced-motion`.
+- El hero no cambia solo: el visitante elige la pestaña (decisión de la auditoría del 24-12-2026).

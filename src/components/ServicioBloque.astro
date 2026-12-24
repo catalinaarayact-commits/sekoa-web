@@ -250,7 +250,7 @@ const banda = '';
     min-width: 2.4rem;
     height: 1.7rem;
     padding-inline: 0.5rem;
-    border-radius: 7px;
+    border-radius: var(--r-control);
     background: rgb(125 196 206 / 0.22);
     color: #1f5b63;
     font-size: 0.85rem;
@@ -258,8 +258,8 @@ const banda = '';
   }
   .sb--v3 .sb__title {
     font-size: clamp(2.2rem, 1.4rem + 3vw, 4rem);
-    letter-spacing: -0.04em;
-    max-width: 12ch;
+    letter-spacing: var(--track-display);
+    max-width: 18ch;
   }
   .sb--v3 .sb__lead {
     color: #2a2a2c;
@@ -271,10 +271,10 @@ const banda = '';
     letter-spacing: 0.06em;
     color: var(--c-gris);
   }
+  /* Columnas con regla negra arriba, sin tarjeta gris: lectura de catálogo, no de panel SaaS. */
   .sb--v3 .sb__col {
-    padding: var(--s-5);
-    border-radius: 14px;
-    background: #f4f5f6;
+    padding-top: var(--s-4);
+    border-top: 1px solid var(--c-negro);
   }
   .sb--v3 .sb__col--mod {
     background: transparent;
@@ -295,8 +295,6 @@ const banda = '';
   .sb--v3 .sb__mod > div {
     padding: var(--s-4) var(--s-4) var(--s-4) var(--s-5);
     border-left: 2px solid var(--c-celadon);
-    border-radius: 0 10px 10px 0;
-    background: linear-gradient(90deg, rgb(125 196 206 / 0.1), transparent);
   }
   @media (min-width: 1000px) {
     .sb--v3 .sb__visual {

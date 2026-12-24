@@ -53,9 +53,8 @@ const servicios = (await getCollection('servicios', (s) => s.data.estado === 'di
   }
   .ci__title {
     font-size: var(--t-h1);
-    letter-spacing: -0.035em;
-    font-stretch: 82%;
-    line-height: 0.98;
+    letter-spacing: var(--track-display);
+    line-height: var(--lh-tight);
     max-width: 16ch;
   }
   .ci__list {

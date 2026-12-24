@@ -70,9 +70,7 @@ const faq = preguntasGenerales.slice(0, 5);
       <div class="intro__foot">
         <a class="link" href="/estudio/">Conoce el estudio <Arrow /></a>
         <div class="intro__fig" aria-hidden="true">
-          <Pose name="01_frontal_neutro" width={70} />
-          <Pose name="29_transformacion_vertical" width={70} />
-          <Pose name="33_transformacion_circular" width={90} />
+          <Pose name="01_frontal_neutro" width={56} />
         </div>
       </div>
     </div>
@@ -182,7 +180,7 @@ const faq = preguntasGenerales.slice(0, 5);
     background: var(--c-burdeos);
   }
   .hero__title {
-    max-width: 12ch;
+    max-width: 18ch;
     font-size: clamp(2.6rem, 1.2rem + 4.2vw, 5rem);
   }
   .hero__lede {
@@ -274,18 +272,22 @@ const faq = preguntasGenerales.slice(0, 5);
     font-weight: 450;
     max-width: 30ch;
   }
+  /* El óvalo se mide desde la palabra y deja aire a los lados, para que su trazo
+     pase por los espacios y no por las letras. */
   .intro__mark {
     position: relative;
     isolation: isolate;
     white-space: nowrap;
+    padding-inline: 0.22em;
+    margin-inline: -0.04em -0.2em;
   }
   .intro__oval {
     background: var(--oval) center / 100% 100% no-repeat;
     position: absolute;
-    left: -6%;
-    top: -34%;
-    width: 112%;
-    height: 175%;
+    left: -0.12em;
+    right: -0.12em;
+    top: -40%;
+    height: 180%;
     transform: rotate(4deg);
     z-index: -1;
     max-width: none;
@@ -328,9 +330,8 @@ const faq = preguntasGenerales.slice(0, 5);
   }
   .svc__head h2 {
     font-size: var(--t-h1);
-    letter-spacing: -0.035em;
-    font-stretch: 82%;
-    line-height: 0.95;
+    letter-spacing: var(--track-display);
+    line-height: var(--lh-tight);
   }
   .svc__soon {
     padding-block: var(--s-6);
@@ -353,9 +354,8 @@ const faq = preguntasGenerales.slice(0, 5);
   }
   .sec-head h2 {
     font-size: var(--t-h1);
-    letter-spacing: -0.035em;
-    font-stretch: 82%;
-    line-height: 0.95;
+    letter-spacing: var(--track-display);
+    line-height: var(--lh-tight);
   }
   @media (min-width: 900px) {
     .sec-head--split {
@@ -419,7 +419,7 @@ const faq = preguntasGenerales.slice(0, 5);
   }
   .faq-home h2 {
     margin-bottom: var(--s-4);
-    max-width: 12ch;
+    max-width: 18ch;
   }
   @media (min-width: 900px) {
     .faq-home {
@@ -427,17 +427,9 @@ const faq = preguntasGenerales.slice(0, 5);
     }
   }
 
-  /* Diferencias: tarjetas sobre una superficie fría, el celadón aparece como acento y no como bloque */
-  .dif--capas {
-    background:
-      radial-gradient(50% 70% at 85% 10%, color-mix(in srgb, var(--c-celadon) 18%, transparent), transparent 70%),
-      linear-gradient(180deg, #f6f7f8, #eef0f2);
-  }
+  /* Diferencias: sobre blanco, cada punto con su regla negra, igual que el resto del sitio. */
   .dif--capas :global(.dif__list > li) {
-    background: rgb(255 255 255 / 0.8);
-    border: 1px solid #e3e6e8;
-    border-radius: 14px;
-    padding: var(--s-5);
-    box-shadow: 0 18px 40px -28px rgb(0 0 0 / 0.25);
+    padding-top: var(--s-4);
+    border-top: 1px solid var(--c-negro);
   }
 </style>

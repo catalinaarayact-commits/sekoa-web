@@ -263,10 +263,7 @@ const otros = nav.filter((n) => n.href !== '/servicios/');
   .hdr__nav ul {
     display: flex;
     align-items: center;
-    gap: 0.25rem;
-    padding: 4px;
-    border-radius: 12px;
-    background: #f2f3f4;
+    gap: var(--s-5);
   }
   .hdr__nav a,
   .hdr__btn {
@@ -275,9 +272,9 @@ const otros = nav.filter((n) => n.href !== '/servicios/');
     align-items: center;
     gap: 0.45rem;
     min-height: 38px;
-    padding: 0 0.95rem;
+    padding: 0;
     border: 0;
-    border-radius: 9px;
+    border-radius: 0;
     background: transparent;
     text-decoration: none;
     font-weight: 500;
@@ -288,26 +285,22 @@ const otros = nav.filter((n) => n.href !== '/servicios/');
   .hdr__nav a:hover,
   .hdr__btn:hover,
   .hdr__btn[aria-expanded='true'] {
-    background: var(--c-blanco);
     color: var(--c-negro);
-    box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
   }
+  /* Estado activo: una regla fina burdeos bajo el texto, sin cápsulas grises. */
   .hdr__nav a[aria-current='page'],
   .hdr__btn[aria-current='page'] {
-    background: var(--c-blanco);
     color: var(--c-negro);
   }
   .hdr__nav a[aria-current='page']::after,
   .hdr__btn[aria-current='page']::after {
     content: '';
     position: absolute;
-    left: 50%;
+    left: 0;
+    right: 0;
     bottom: 4px;
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
+    height: 2px;
     background: var(--c-burdeos);
-    transform: translateX(-50%);
   }
   .hdr__btn svg {
     transition: transform var(--d-fast) var(--ease);
@@ -323,7 +316,7 @@ const otros = nav.filter((n) => n.href !== '/servicios/');
     padding-inline: 1.1rem;
     background: var(--c-burdeos);
     color: var(--c-blanco);
-    border-radius: 9px;
+    border-radius: var(--r-control);
     text-decoration: none;
     font-weight: 500;
     transition: background-color var(--d-fast) var(--ease);
@@ -345,9 +338,9 @@ const otros = nav.filter((n) => n.href !== '/servicios/');
     height: var(--hit);
     display: grid;
     place-items: center;
-    background: #f2f3f4;
-    border: 0;
-    border-radius: 10px;
+    background: transparent;
+    border: 1px solid var(--c-linea);
+    border-radius: var(--r-control);
   }
   .hdr__bars {
     width: 18px;
@@ -404,12 +397,12 @@ const otros = nav.filter((n) => n.href !== '/servicios/');
     gap: var(--s-3);
     align-items: baseline;
     padding: 0.8rem 0.9rem;
-    border-radius: 10px;
+    border-radius: var(--r-control);
     text-decoration: none;
     transition: background-color var(--d-fast) var(--ease);
   }
   .psv__list a[data-svc].is-on {
-    background: #f2f3f4;
+    box-shadow: inset 2px 0 0 var(--c-burdeos);
   }
   .psv__n {
     font-family: var(--f-display);
@@ -463,8 +456,7 @@ const otros = nav.filter((n) => n.href !== '/servicios/');
     width: 100%;
     aspect-ratio: 3 / 2;
     object-fit: cover;
-    border-radius: 12px;
-    box-shadow: 0 20px 40px -24px rgb(0 0 0 / 0.45);
+    border-radius: var(--r-window);
   }
   .psv__fig figcaption {
     margin-top: 0.6rem;
@@ -511,7 +503,7 @@ const otros = nav.filter((n) => n.href !== '/servicios/');
     font-family: var(--f-display);
     font-size: clamp(1.9rem, 8.5vw, 2.6rem);
     font-weight: 600;
-    letter-spacing: -0.035em;
+    letter-spacing: var(--track-display);
     text-decoration: none;
   }
   .mnav a[aria-current='page'] {
@@ -534,8 +526,8 @@ const otros = nav.filter((n) => n.href !== '/servicios/');
     font-size: 0.95rem;
     font-weight: 500;
     letter-spacing: 0;
-    border-radius: 9px;
-    background: #f2f3f4;
+    border-radius: var(--r-control);
+    border: 1px solid var(--c-linea);
   }
 
   @media (min-width: 900px) {

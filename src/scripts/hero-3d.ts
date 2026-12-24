@@ -158,15 +158,10 @@ export function iniciarHero3D(o: Hero3DOpts) {
   panel.rotation.set(-0.05, 0.42, -0.06);
   panel.castShadow = true;
   desk.add(panel);
-  const panel2 = new THREE.Mesh(new RoundedBoxGeometry(1.35, 1.75, 0.14, 5, 0.06), acrilico);
-  panel2.position.set(3.1, 1.95, -0.9);
-  panel2.rotation.set(0.06, -0.62, 0.08);
-  panel2.castShadow = true;
-  desk.add(panel2);
   // cantos brillantes y una banda de reflejo: así el acrílico se lee como material, no como un bloque plano
   const canto = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.75 });
   const brillo = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.22, depthWrite: false });
-  for (const pn of [panel, panel2]) {
+  for (const pn of [panel]) {
     pn.add(new THREE.LineSegments(new THREE.EdgesGeometry(pn.geometry, 30), canto));
     const p = pn.geometry.parameters;
     const band = new THREE.Mesh(new THREE.PlaneGeometry(p.width * 0.16, p.height * 0.92), brillo);
@@ -181,7 +176,32 @@ export function iniciarHero3D(o: Hero3DOpts) {
   // Computador
   const alu = new THREE.MeshPhysicalMaterial({ color: C.aluminio, metalness: 1, roughness: 0.34, anisotropy: 0.7, anisotropyRotation: Math.PI / 2, clearcoat: 0.25 });
   const negroBrillo = new THREE.MeshPhysicalMaterial({ color: C.negro, metalness: 0.2, roughness: 0.22, clearcoat: 1 });
-  const teclado = new THREE.MeshStandardMaterial({ color: '#2a2c2f', roughness: 0.8 });
+  // Teclado: teclas dibujadas en una textura, en gris grafito sobre el aluminio (no un rectángulo plano).
+  const kc = document.createElement('canvas');
+  kc.width = 1024;
+  kc.height = 360;
+  const kx = kc.getContext('2d')!;
+  kx.fillStyle = '#9a9ea3';
+  kx.fillRect(0, 0, kc.width, kc.height);
+  const filas = [14, 14, 13, 12, 10];
+  filas.forEach((n, r) => {
+    const h = kc.height / filas.length;
+    const w = kc.width / 14.6;
+    const off = (kc.width - n * w) / 2;
+    for (let i = 0; i < n; i++) {
+      const ancho = r === 4 && i === 4 ? w * 4 : w;
+      if (r === 4 && i > 4) continue;
+      const x = r === 4 && i > 4 ? 0 : off + i * w;
+      kx.fillStyle = '#3a3d41';
+      kx.beginPath();
+      kx.roundRect(x + 5, r * h + 6, (r === 4 && i === 4 ? ancho : w) - 10, h - 12, 7);
+      kx.fill();
+    }
+  });
+  const kTex = new THREE.CanvasTexture(kc);
+  kTex.colorSpace = THREE.SRGBColorSpace;
+  kTex.anisotropy = 8;
+  const teclado = new THREE.MeshStandardMaterial({ map: kTex, roughness: 0.7 });
 
   const laptop = new THREE.Group();
   laptop.position.set(-1.05, 0, 0.05);
@@ -238,7 +258,8 @@ export function iniciarHero3D(o: Hero3DOpts) {
   lidPivot.add(glare);
 
   // Volumen burdeos
-  const burdeos = new THREE.MeshPhysicalMaterial({ color: C.burdeos, roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.3 });
+  // El color se compensa por la iluminación: en pantalla se lee como #780000.
+  const burdeos = new THREE.MeshPhysicalMaterial({ color: C.burdeos.clone().multiplyScalar(0.5), roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.3 });
   const slab = new THREE.Mesh(new RoundedBoxGeometry(2.55, 0.48, 1.45, 5, 0.06), burdeos);
   slab.position.set(2.05, 0.24, 0.55);
   slab.rotation.y = -0.12;
@@ -452,7 +473,7 @@ export function iniciarHero3D(o: Hero3DOpts) {
     if (dragging) {
       const dx = (e.clientX - dragStartX) / r.width;
       if (Math.abs(dx) > 0.01) moved = true;
-      dragGoal = THREE.MathUtils.clamp(dragStartVal + dx * 1.6, -0.55, 0.55);
+      dragGoal = THREE.MathUtils.clamp(dragStartVal + dx * 1.2, -0.3, 0.3);
     }
     wake();
   };
@@ -571,8 +592,10 @@ export function iniciarHero3D(o: Hero3DOpts) {
     printMesh.position.y = slabTop + 0.012 + (1 - printShown) * 0.6;
     printMesh.rotation.x = (1 - printShown) * -0.5;
     if (printShown < 0.01 && printGoal === 0) printMesh.visible = false;
-    charMat.opacity = damp(charMat.opacity, 1, 4 * k, dt);
-    cardShown = damp(cardShown, cardGoal, 6 * k, dt);
+    // En el acercamiento a una pantalla solo queda esa pantalla: sin personaje ni pieza flotante.
+    charMat.opacity = damp(charMat.opacity, focus === 'none' ? 1 : 0, 6 * k, dt);
+    charGroup.visible = charMat.opacity > 0.02;
+    cardShown = damp(cardShown, focus === 'none' ? cardGoal : 0, 6 * k, dt);
     cardImgMat.opacity = cardShown;
     (cardFrame.material as THREE.MeshPhysicalMaterial).opacity = cardShown;
     cardGroup.visible = cardShown > 0.01;

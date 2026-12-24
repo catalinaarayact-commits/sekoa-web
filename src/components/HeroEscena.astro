@@ -52,8 +52,8 @@ const lap = '(min-width: 1000px) 38vw, 80vw';
 const poses = import.meta.glob<{ default: ImageMetadata }>('../assets/personaje/*.png', { eager: true });
 const url = async (src: ImageMetadata, width: number, format: 'webp' | 'png' = 'webp') =>
   (await getImage({ src, width: Math.min(width, src.width), format, quality: 82 })).src;
+// En la vista web el computador es el protagonista: sin pieza flotante.
 const cards: Record<string, ImageMetadata> = {
-  web: ref3.faroWeb.src,
   branding: ref3.cerroLata.src,
   redes: ref3.salviaAceite.src,
   ads: ref3.salviaJabones.src,
@@ -91,10 +91,6 @@ const tex3d = {
         ))
       }
     </div>
-    <button type="button" class="hs__play" data-hs-play aria-pressed="false" hidden>
-      <span class="visually-hidden" data-hs-play-label>Pausar el cambio automático</span>
-      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z" /><path class="i-play" d="M4 2.5v11l9-5.5z" /></svg>
-    </button>
   </div>
 
   <div class="hs__stage" id="hs-escena" role="tabpanel" aria-labelledby="hs-tab-web" data-hs-stage>
@@ -218,16 +214,10 @@ const tex3d = {
     const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
     const stage = root.querySelector<HTMLElement>('[data-hs-stage]')!;
     const world = root.querySelector<HTMLElement>('[data-hs-world]')!;
-    const play = root.querySelector<HTMLButtonElement>('[data-hs-play]')!;
-    const playLabel = root.querySelector<HTMLElement>('[data-hs-play-label]')!;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
     const fine = matchMedia('(hover: hover) and (pointer: fine)');
     const ids = tabs.map((t) => t.dataset.vista!);
     let idx = 0;
-    let timer = 0;
-    let paused = reduce.matches;
-    let visible = true;
-    let hovering = false;
 
     const show = (i: number, focus = false) => {
       idx = (i + ids.length) % ids.length;
@@ -246,26 +236,9 @@ const tex3d = {
       });
     };
 
-    const tick = () => {
-      window.clearTimeout(timer);
-      if (paused || !visible || hovering) return;
-      timer = window.setTimeout(() => {
-        show(idx + 1);
-        tick();
-      }, 6500);
-    };
-    const setPaused = (p: boolean) => {
-      paused = p;
-      play.setAttribute('aria-pressed', String(p));
-      playLabel.textContent = p ? 'Reanudar el cambio automático' : 'Pausar el cambio automático';
-      tick();
-    };
-
+    // Sin cambio automático: quien visita elige qué explorar.
     tabs.forEach((t, k) => {
-      t.addEventListener('click', () => {
-        show(k);
-        setPaused(true);
-      });
+      t.addEventListener('click', () => show(k));
       t.addEventListener('keydown', (e) => {
         const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
         if (e.key === 'Home') show(0, true);
@@ -273,20 +246,10 @@ const tex3d = {
         else if (step) show(idx + step, true);
         else return;
         e.preventDefault();
-        setPaused(true);
       });
     });
 
     if (!reduce.matches) {
-      play.hidden = false;
-      play.addEventListener('click', () => setPaused(!paused));
-      root.addEventListener('pointerenter', () => { hovering = true; tick(); });
-      root.addEventListener('pointerleave', () => { hovering = false; tick(); });
-      root.addEventListener('focusin', () => { hovering = true; tick(); });
-      root.addEventListener('focusout', () => { hovering = false; tick(); });
-      new IntersectionObserver(([e]) => { visible = !!e?.isIntersecting; tick(); }, { threshold: 0.2 }).observe(root);
-      tick();
-
       // Profundidad: las capas responden al cursor según su distancia (--z).
       if (fine.matches) {
         let raf = 0;
@@ -336,7 +299,6 @@ const tex3d = {
             f === 'none'
               ? 'Arrastra para girar el escritorio. Haz clic en una pantalla para acercarte.'
               : 'Haz clic de nuevo o presiona Escape para volver.';
-          if (f !== 'none') setPaused(true);
         },
       });
       root.classList.add('hs--3d');
@@ -379,20 +341,18 @@ const tex3d = {
   }
   .hs__tabs {
     display: inline-flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
+    flex-wrap: wrap;
     max-width: 100%;
-    gap: 2px;
-    padding: 3px;
-    background: #eef0f1;
-    border-radius: 10px;
+    gap: 0 var(--s-5);
+    border-bottom: 1px solid var(--c-linea);
   }
   .hs__tabs button {
-    min-height: 40px;
-    padding: 0 1rem;
+    min-height: 44px;
+    padding: 0;
     border: 0;
-    border-radius: 7px;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    border-radius: 0;
     background: transparent;
     font-size: 0.9rem;
     font-weight: 500;
@@ -405,33 +365,8 @@ const tex3d = {
     color: var(--c-negro);
   }
   .hs__tabs button[aria-selected='true'] {
-    background: var(--c-blanco);
     color: var(--c-negro);
-    box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 4px 12px -4px rgb(0 0 0 / 0.12);
-  }
-  .hs__play {
-    width: 40px;
-    height: 40px;
-    margin-left: auto;
-    display: grid;
-    place-items: center;
-    border: 1px solid #dadcde;
-    border-radius: 50%;
-    background: var(--c-blanco);
-    color: var(--c-negro);
-  }
-  .hs__play[hidden] {
-    display: none;
-  }
-  .hs__play svg {
-    fill: currentColor;
-  }
-  .hs__play .i-play,
-  .hs__play[aria-pressed='true'] .i-pause {
-    display: none;
-  }
-  .hs__play[aria-pressed='true'] .i-play {
-    display: block;
+    border-bottom-color: var(--c-burdeos);
   }
 
   /* Escena */
@@ -871,7 +806,9 @@ const tex3d = {
     width: 100%;
     height: 100%;
     opacity: 0;
-    transition: opacity 700ms var(--ease);
+    /* Transición en dos tiempos, sin superponer las dos escenas: primero se van las capas CSS
+       (280 ms) y recién entonces aparece la escena 3D, que abre la tapa del computador. */
+    transition: opacity 520ms var(--ease) 280ms;
     cursor: grab;
     touch-action: pan-y;
   }
@@ -894,18 +831,11 @@ const tex3d = {
   .hs--3d .hs__char,
   .hs--3d .hs__card--photo,
   .hs--3d .hs__card--post,
-  .hs--3d .hs__card--ad {
+  .hs--3d .hs__card--ad,
+  .hs--3d .hs__card--web {
     opacity: 0 !important;
     visibility: hidden !important;
-    transition: opacity 500ms var(--ease), visibility 0s 500ms !important;
-  }
-  .hs--3d .hs__card--web {
-    pointer-events: none;
-    top: 64%;
-  }
-  .hs--3d[data-foco='laptop'] .hs__card--web,
-  .hs--3d[data-foco='phone'] .hs__card--web {
-    opacity: 0;
+    transition: opacity 280ms var(--ease), visibility 0s 280ms !important;
   }
   .hs__hint {
     display: flex;
@@ -935,10 +865,25 @@ const tex3d = {
       transition: none;
     }
   }
-  @media (max-width: 520px) {
+  /* Celular: las cuatro opciones siempre a la vista, en 2 × 2, sin scroll oculto. */
+  @media (max-width: 560px) {
+    .hs__tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: 100%;
+      column-gap: var(--s-4);
+    }
     .hs__tabs button {
-      padding: 0 0.7rem;
-      font-size: 0.82rem;
+      text-align: left;
+      white-space: normal;
+      font-size: 0.88rem;
+    }
+  }
+  /* La tarjeta "Un mismo sitio" no cabe junto a la escena en pantallas chicas:
+     el cambio escritorio/celular vive en el bloque de Diseño web. */
+  @media (max-width: 700px) {
+    .hs__card--web {
+      display: none;
     }
   }
 </style>

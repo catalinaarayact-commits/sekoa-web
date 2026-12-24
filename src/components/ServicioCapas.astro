@@ -65,7 +65,7 @@ const composiciones: Record<string, { color: string; capas: Capa[] }> = {
       { r: ref3.cerroWeb, label: 'Sitio', tipo: 'pantalla', x: 0, y: 0, w: 64, z: 0, rot: -1.5, dx: -30, dy: -15, url: 'cerroalegre · ejemplo' },
       { r: ref3.cerroIdentidad, label: 'Identidad', tipo: 'foto', x: 6, y: 56, w: 40, z: 60, rot: -4, dx: -30, dy: 35 },
       { r: ref3.cerroLata, label: 'Envase', tipo: 'foto', x: 44, y: 54, w: 32, z: 100, rot: 3, dx: 15, dy: 40 },
-      { r: ref3.cerroWebCompleta, label: 'Celular', tipo: 'telefono', x: 70, y: 4, w: 23, z: 150, rot: 4, dx: 35, dy: -20 },
+      { r: ref3.cerroManual, label: 'Manual', tipo: 'foto', x: 64, y: 6, w: 34, z: 150, rot: 4, dx: 35, dy: -20 },
     ],
   },
 };
@@ -206,7 +206,7 @@ const sz = (w: number) => `(min-width: 1000px) ${Math.round(w * 0.5)}vw, ${Math.
     min-height: 36px;
     padding: 0 0.9rem;
     border: 1px solid #dfe1e3;
-    border-radius: 999px;
+    border-radius: var(--r-control);
     background: var(--c-blanco);
     font-size: 0.85rem;
     font-weight: 500;
@@ -228,10 +228,10 @@ const sz = (w: number) => `(min-width: 1000px) ${Math.round(w * 0.5)}vw, ${Math.
     aspect-ratio: 1.22;
     perspective: 1500px;
     perspective-origin: 50% 40%;
-    border-radius: 18px;
-    background:
-      radial-gradient(70% 60% at 30% 20%, #ffffff, transparent 70%),
-      linear-gradient(160deg, #f4f5f6, #eceef0);
+    border-radius: var(--r-window);
+    /* Superficie blanca con una regla fina: el color lo ponen las piezas, no un degradado de fondo. */
+    background: var(--c-blanco);
+    box-shadow: inset 0 0 0 1px var(--c-linea);
     overflow: hidden;
   }
   /* reflejo del color del servicio sobre la superficie, sin bloque plano */

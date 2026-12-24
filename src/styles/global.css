@@ -104,7 +104,7 @@ h4 {
   font-stretch: var(--stretch-head);
   text-wrap: balance;
   overflow-wrap: break-word;
-  hyphens: auto;
+  hyphens: manual;
 }
 h1 {
   font-size: var(--t-h1);
