@@ -1,8 +1,12 @@
 /**
  * Datos globales del sitio.
- * Los datos de contacto quedan en null hasta que Cata los confirme:
- * los componentes no muestran nada que no exista (ver docs/pendientes.md).
+ * Los datos de contacto se editan en contacto.json (también desde Pages CMS, ver .pages.yml).
+ * Un dato vacío no se muestra en ninguna página.
  */
+import contacto from './contacto.json';
+
+const dato = (v: string) => v.trim() || null;
+
 export const site = {
   name: 'Sekoa',
   legalName: null as string | null,
@@ -13,10 +17,10 @@ export const site = {
   lang: 'es-CL',
   country: 'Chile',
   contact: {
-    email: null as string | null,
-    whatsapp: null as string | null, // formato internacional sin espacios, p. ej. 569XXXXXXXX
-    instagram: null as string | null, // usuario sin @
-    linkedin: null as string | null,
+    email: dato(contacto.email),
+    whatsapp: dato(contacto.whatsapp.replace(/\D/g, '')), // formato internacional, p. ej. 569XXXXXXXX
+    instagram: dato(contacto.instagram.replace(/^@/, '')), // usuario sin @
+    linkedin: dato(contacto.linkedin),
   },
 };
 

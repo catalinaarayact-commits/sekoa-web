@@ -1,0 +1,68 @@
+# Panel de edición (https://app.pagescms.org). Define qué se puede editar sin tocar código.
+# merge: true es obligatorio: conserva los campos que no aparecen en el formulario.
+settings:
+  content:
+    merge: true
+  config: false
+
+media:
+  - name: proyectos
+    label: Imágenes de proyectos
+    input: src/assets/proyectos
+    output: ../../assets/proyectos
+    extensions: [jpg, jpeg, png, webp]
+
+content:
+  - name: contacto
+    label: Datos de contacto
+    type: file
+    path: src/data/contacto.json
+    format: json
+    operations: false
+    fields:
+      - { name: email, label: Correo, type: string, description: "Si lo dejas vacío, no se muestra en el sitio." }
+      - { name: whatsapp, label: WhatsApp, type: string, description: "Con código de país, por ejemplo 56912345678." }
+      - { name: instagram, label: Instagram, type: string, description: "Solo el usuario, sin @." }
+      - { name: linkedin, label: LinkedIn, type: string, description: "Dirección completa, con https://" }
+
+  - name: servicios
+    label: Servicios
+    type: collection
+    path: src/content/servicios
+    operations: false
+    view:
+      fields: [titulo, estado]
+      primary: titulo
+    fields:
+      - { name: titulo, label: Título, type: string, required: true }
+      - { name: titular, label: Frase principal, type: string, required: true }
+      - { name: resumen, label: Resumen, type: text, required: true }
+      - { name: intro, label: Introducción, type: text, required: true }
+      - { name: incluye, label: Qué incluye, type: string, list: true }
+      - { name: noIncluye, label: Qué no incluye, type: string, list: true }
+      - name: preguntas
+        label: Preguntas frecuentes
+        type: object
+        list: true
+        fields:
+          - { name: q, label: Pregunta, type: string, required: true }
+          - { name: a, label: Respuesta, type: text, required: true }
+
+  - name: proyectos
+    label: Proyectos
+    type: collection
+    path: src/content/proyectos
+    operations: false
+    view:
+      fields: [titulo, rubro]
+      primary: titulo
+    fields:
+      - { name: titulo, label: Nombre, type: string, required: true }
+      - { name: rubro, label: Rubro, type: string, required: true }
+      - { name: resumen, label: Resumen, type: text, required: true }
+      - { name: contexto, label: Contexto, type: text, required: true }
+      - { name: necesidad, label: Necesidad, type: text, required: true }
+      - { name: solucion, label: Solución, type: text, required: true }
+      - { name: alcance, label: Qué hicimos, type: string, list: true }
+      - { name: portada, label: Imagen de portada, type: image, required: true, options: { media: proyectos } }
+      - { name: portadaAlt, label: Descripción de la imagen, type: string, required: true, description: "Describe la foto para personas que no pueden verla." }
