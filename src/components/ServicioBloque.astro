@@ -18,7 +18,6 @@ interface Props {
 }
 const { s, n, variante } = Astro.props;
 const d = s.data;
-const num = String(n).padStart(2, '0');
 const integradas = s.id === 'soluciones-integradas';
 const destacada = integradas ? d.modalidades[0] : undefined;
 const modalidades = integradas ? d.modalidades.slice(1) : d.modalidades;
@@ -26,7 +25,6 @@ const modalidades = integradas ? d.modalidades.slice(1) : d.modalidades;
 <article id={s.id} class:list={['sb', `sb--${variante}`, `sb--${s.id}`]} aria-labelledby={`sb-${s.id}`}>
   <div class="wrap sb__in">
     <header class="sb__head">
-      <p class="sb__num"><span aria-hidden="true">{num}</span>{d.nombreCorto}</p>
       <h3 id={`sb-${s.id}`} class="sb__title">{d.titulo}</h3>
       <p class="sb__lead">{d.resumen}</p>
     </header>
@@ -115,20 +113,8 @@ const modalidades = integradas ? d.modalidades.slice(1) : d.modalidades;
     gap: var(--s-7);
     grid-template-columns: minmax(0, 1fr);
   }
-  .sb__num {
-    display: flex;
-    gap: var(--s-3);
-    align-items: baseline;
-    margin: 0;
-    font-size: var(--t-small);
-    font-weight: 500;
-  }
-  .sb__num span {
-    font-variant-numeric: tabular-nums;
-    color: var(--c-gris);
-  }
   .sb__title {
-    margin-top: var(--s-4);
+    margin-top: 0;
     font-size: var(--t-h2);
     line-height: var(--lh-head);
     letter-spacing: var(--track-head);
@@ -218,7 +204,7 @@ const modalidades = integradas ? d.modalidades.slice(1) : d.modalidades;
   }
   .sb__dest-t {
     margin: 0;
-    font: 600 var(--t-h3) / 1.1 var(--f-display);
+    font: 400 var(--t-h3) / 1.1 var(--f-display);
     letter-spacing: var(--track-head);
   }
   .sb__dest-p {
@@ -245,7 +231,6 @@ const modalidades = integradas ? d.modalidades.slice(1) : d.modalidades;
     color: #fff;
     border-top: 0;
   }
-  .sb--oscuro .sb__num span,
   .sb--oscuro .sb__mod dd {
     color: var(--c-texto-suave-osc);
   }
@@ -305,7 +290,6 @@ const modalidades = integradas ? d.modalidades.slice(1) : d.modalidades;
       column-gap: var(--col-gap);
       align-items: end;
     }
-    .sb--ancho .sb__head > .sb__num,
     .sb--ancho .sb__head > .sb__title {
       grid-column: 1 / 8;
     }

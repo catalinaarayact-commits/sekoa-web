@@ -14,7 +14,6 @@
     "capturas": "node scripts/capturas.mjs",
     "lighthouse": "bash scripts/lighthouse.sh",
     "pages:dev": "wrangler pages dev dist",
-    "predev": "node scripts/fuentes.mjs",
     "prebuild": "node scripts/fuentes.mjs"
   },
   "dependencies": {

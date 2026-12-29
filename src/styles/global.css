@@ -1,25 +1,23 @@
 @import './tokens.css';
 
-/* Fuentes (rediseño, 24-12-2026):
-   - Bricolage Grotesque en titulares: la tipografía del Brand Book de Sekoa. Licencia SIL OFL
-     (docs/licencias/OFL-Bricolage-Grotesque.txt), va en el repositorio. Instancia propia (fontTools): ancho fijo 100, peso 400–700 y tamaño óptico
-     completo, para bajar de 131 KB a 74 KB.
-   - Switzer en texto e interfaz (Indian Type Foundry, ITF FFL, docs/licencias/ITF-FFL.txt). Se descarga con
-     scripts/fuentes.mjs y no va al repositorio. */
+/* Fuentes (29-12-2026, pedido de Cata):
+   - Hedvig Letters Serif en titulares (Kanon Foundry, SIL OFL, public/fonts/hedvig/OFL.txt).
+   - Geist en texto e interfaz (Vercel, SIL OFL, public/fonts/geist/OFL.txt).
+   Las dos van en el repositorio. Bricolage y Switzer quedaron fuera del sitio. */
 @font-face {
-  font-family: 'Bricolage Grotesque';
+  /* Un solo peso (400). Se declara 400–700 para que el navegador nunca invente una negrita falsa. */
+  font-family: 'Hedvig Letters Serif';
   font-style: normal;
   font-display: swap;
   font-weight: 400 700;
-  font-stretch: 100%;
-  src: url(/fonts/bricolage/BricolageGrotesque-latin.woff2) format('woff2');
+  src: url(/fonts/hedvig/HedvigLettersSerif-latin.woff2) format('woff2');
 }
 @font-face {
-  font-family: 'Switzer';
+  font-family: 'Geist';
   font-style: normal;
   font-display: swap;
   font-weight: 100 900;
-  src: url(/fonts/fontshare/Switzer-Variable.woff2) format('woff2');
+  src: url(/fonts/geist/Geist-latin.woff2) format('woff2');
 }
 
 /* Base */
@@ -103,7 +101,7 @@ h2,
 h3,
 h4 {
   font-family: var(--f-display);
-  font-weight: 600;
+  font-weight: 400;
   line-height: var(--lh-head);
   letter-spacing: var(--track-head);
   font-stretch: var(--stretch-head);
@@ -131,7 +129,7 @@ p {
 }
 .display {
   font-family: var(--f-display);
-  font-weight: 600;
+  font-weight: 400;
   font-size: var(--t-display);
   line-height: var(--lh-tight);
   letter-spacing: var(--track-display);

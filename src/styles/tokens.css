@@ -29,10 +29,10 @@
   --error: var(--c-burdeos);
 
   /* Tipografía */
-  /* Rediseño (24-12-2026): Bricolage Grotesque (Brand Book) en titulares, Switzer en texto e interfaz.
-     Se eligió tras probar siete combinaciones con contenido real (docs/rediseno/tipografia.md). */
-  --f-display: 'Bricolage Grotesque', 'Switzer', ui-sans-serif, system-ui, sans-serif;
-  --f-sans: 'Switzer', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* 29-12-2026, pedido de Cata: Hedvig Letters Serif en titulares (un peso, 400) y Geist en texto e interfaz.
+     Ambas OFL, en el repo. Par recomendado por la skill Hallmark para estudios de diseño. */
+  --f-display: 'Hedvig Letters Serif', ui-serif, Georgia, serif;
+  --f-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --t-display: clamp(2.6rem, 1.3rem + 4.6vw, 5.75rem);
   --t-h1: clamp(2.5rem, 1.7rem + 4vw, 5rem);
@@ -47,8 +47,8 @@
   --lh-tight: 1.02;
   --lh-head: 1.08;
   --lh-body: 1.55;
-  --track-display: -0.025em;
-  --track-head: -0.02em;
+  --track-display: -0.022em;
+  --track-head: -0.012em;
   --stretch-display: 100%;
   --stretch-head: 100%;
 

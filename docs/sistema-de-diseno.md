@@ -28,8 +28,8 @@ Reglas:
 
 ## Tipografía
 
-- **Bricolage Grotesque** (OFL, en el repositorio; instancia propia con ancho fijo, peso 400–700 y tamaño óptico) para titulares, peso 600. Es la fuente de titulares del Brand Book; su tamaño óptico le da carácter en tamaños grandes sin forzar el tracking.
-- **Switzer** (variable 100–900) para texto, interfaz y números.
+- **Hedvig Letters Serif** (OFL, en el repositorio) para titulares, en su único peso, 400. Es una serif contemporánea con trazo caligráfico en las uniones: se ve editorial y de estudio sin volverse antigua. Desde el 29-12-2026, a pedido de Cata; reemplaza a Bricolage Grotesque.
+- **Geist** (OFL, variable 100–900, en el repositorio) para texto, interfaz y números. Reemplaza a Switzer.
 - Nunca dos familias ni dos colores dentro de un mismo titular. La clase `.serif` quedó neutralizada.
 - Escala fluida: `--t-display`, `--t-h1`…`--t-h4`, `--t-lead`, `--t-body` (17 px), `--t-small`, `--t-label` (13 px).
 
