@@ -47,12 +47,12 @@ const PIEZAS: DefPieza[] = [
   { id: 'pantalla', tipo: 'pantalla', w: 2.84, h: 1.82, tex: ['web'] },
   { id: 'celular', tipo: 'celular', w: 0.6, h: 1.25, tex: ['movil', 'perfil', 'feed'] },
   { id: 'tarjeta', tipo: 'carton', w: 1.6, h: 1.036, tex: ['tarjeta'] },
-  { id: 'tarjeta2', tipo: 'papel', w: 0.85, h: 0.55, tex: ['tarjeta2'] },
-  { id: 'hoja', tipo: 'papel', w: 0.95, h: 1.343, tex: ['hoja'] },
+  { id: 'tarjeta2', tipo: 'carton', w: 0.85, h: 0.55, tex: ['tarjeta2'] },
+  { id: 'hoja', tipo: 'carton', w: 0.95, h: 1.343, tex: ['hoja'] },
   { id: 'muestras', tipo: 'papel', w: 1.26, h: 0.525, tex: ['muestras'] },
   { id: 'post1', tipo: 'carton', w: 0.92, h: 1.15, tex: ['post1'] },
   { id: 'post2', tipo: 'carton', w: 0.92, h: 1.15, tex: ['post2'] },
-  { id: 'post3', tipo: 'papel', w: 0.7, h: 0.875, tex: ['post3'] },
+  { id: 'post3', tipo: 'carton', w: 0.8, h: 1.0, tex: ['post3'] },
   { id: 'historia', tipo: 'carton', w: 0.98, h: 1.742, tex: ['historia'] },
   // Ficha de Sekoa: acompaña cada composición y dice qué se está viendo (y que es un ejemplo conceptual).
   { id: 'ficha', tipo: 'carton', w: 0.66, h: 0.383, tex: ['ficha-web', 'ficha-identidad', 'ficha-redes', 'ficha-anuncios'] },
@@ -70,38 +70,35 @@ const COMPOSICION: Record<Estado, Record<string, Pose>> = {
     tarjeta2: { x: 2.35, z: 1.05, yaw: -0.2, flat: true },
   },
 
+  // Pantalla de escritorio sobre su pie, celular de pie delante a la derecha.
   web: {
-    pantalla: { x: -0.5, z: -0.15, yaw: 0.16, lean: L },
-    celular: { x: 1.5, z: 0.5, yaw: -0.34, lean: 0.12, tex: 'movil' },
-    ficha: { x: 0.05, z: 1.05, yaw: 0.06, lean: 0.95, tex: 'ficha-web' },
+    pantalla: { x: -0.35, z: -0.25, yaw: 0.12, lean: 0, lift: 0.3 },
+    celular: { x: 1.55, z: 0.55, yaw: -0.3, lean: 0.12, tex: 'movil' },
   },
+  // Papelería de pie en dos planos y la paleta tendida delante.
   identidad: {
-    tarjeta: { x: 0.72, z: -0.3, yaw: -0.2, lean: 0.15 },
-    hoja: { x: -1.2, z: 0.2, yaw: 0.2, flat: true },
-    tarjeta2: { x: 0.95, z: 0.85, yaw: -0.14, flat: true },
-    muestras: { x: -0.25, z: 1.05, yaw: 0.06, flat: true, lift: 0.004 },
-    ficha: { x: 1.7, z: 0.3, yaw: -0.22, lean: 0.95, tex: 'ficha-identidad' },
+    hoja: { x: -1.15, z: -0.1, yaw: 0.16, lean: 0.12 },
+    tarjeta: { x: 0.55, z: -0.45, yaw: -0.12, lean: 0.13 },
+    tarjeta2: { x: 1.25, z: 0.55, yaw: -0.3, lean: 0.16 },
+    muestras: { x: -0.2, z: 0.85, yaw: 0.04, flat: true },
   },
   redes: {
-    celular: { x: 0.05, z: 0.4, yaw: -0.06, lean: 0.12, tex: 'perfil' },
-    post2: { x: -1.35, z: -0.12, yaw: 0.34, lean: L },
-    post1: { x: 1.4, z: -0.12, yaw: -0.34, lean: L },
-    post3: { x: -1.0, z: 1.08, yaw: 0.22, flat: true },
-    ficha: { x: 0.95, z: 1.1, yaw: -0.1, lean: 0.95, tex: 'ficha-redes' },
+    post2: { x: -1.3, z: -0.25, yaw: 0.3, lean: L },
+    celular: { x: 0.05, z: 0.35, yaw: -0.04, lean: 0.12, tex: 'perfil' },
+    post1: { x: 1.35, z: -0.25, yaw: -0.3, lean: L },
   },
   anuncios: {
-    celular: { x: -0.95, z: 0.38, yaw: 0.24, lean: 0.12, tex: 'feed' },
-    historia: { x: 0.55, z: -0.08, yaw: -0.14, lean: 0.12 },
-    post1: { x: 1.62, z: 0.78, yaw: -0.3, flat: true },
-    ficha: { x: -0.15, z: 1.2, yaw: 0.08, lean: 0.95, tex: 'ficha-anuncios' },
+    celular: { x: -0.9, z: 0.4, yaw: 0.22, lean: 0.12, tex: 'feed' },
+    historia: { x: 0.45, z: -0.15, yaw: -0.1, lean: 0.12 },
+    post3: { x: 1.55, z: 0.45, yaw: -0.32, lean: L },
   },
 };
 
 /** Elevación de la cámara por estado (el encuadre se calcula con la caja de las piezas). */
 const CAMARA: Record<Estado, { elev: number }> = {
-  sistema: { elev: 0.3 },
+  sistema: { elev: 0.28 },
   web: { elev: 0.2 },
-  identidad: { elev: 0.62 },
+  identidad: { elev: 0.34 },
   redes: { elev: 0.24 },
   anuncios: { elev: 0.22 },
 };
@@ -120,6 +117,10 @@ const TEX_ASPECT: Record<string, number> = {
   post3: 0.8,
   historia: 1080 / 1920,
 };
+
+/** Fondo y mesa del estudio (también es el color del escenario en la página, ver HeroSuperficies). */
+export const FONDO = 0xf1f1f0;
+const MESA = 0xe9e9e7;
 
 const COLOR = {
   aluminio: new THREE.Color('#b9bcc0'), // gris frío claro, anodizado
@@ -175,6 +176,7 @@ interface Pieza {
   inner: THREE.Group; // pivote (borde inferior si está de pie, centro si está tendida)
   body: THREE.Object3D;
   stand: THREE.Object3D | null;
+  pie: { cuello: THREE.Object3D; base: THREE.Object3D } | null;
   contacto: THREE.Mesh;
   pantallas: { id: string; mat: THREE.MeshBasicMaterial }[];
   frente: THREE.MeshStandardMaterial | null;
@@ -214,22 +216,24 @@ export function iniciarEscena(o: OpcionesEscena) {
     preserveDrawingBuffer: captura,
     powerPreference: 'high-performance',
   });
-  renderer.setClearColor(0xffffff, 1);
+  renderer.setClearColor(FONDO, 1);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping;
-  renderer.toneMappingExposure = 1.0;
+  renderer.toneMappingExposure = 0.92;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.VSMShadowMap;
 
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.62;
+  scene.environmentIntensity = 0.5;
+  // Mesa de estudio gris muy claro que se funde con el fondo: las piezas se leen apoyadas, no flotando.
+  scene.fog = new THREE.Fog(FONDO, 11, 24);
 
   const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 60);
 
   // Luz principal de estudio, alta y a la izquierda, con sombra suave.
-  const key = new THREE.DirectionalLight(0xffffff, 1.7);
+  const key = new THREE.DirectionalLight(0xffffff, 1.3);
   key.position.set(-3.2, 6.5, 4.2);
   key.castShadow = true;
   key.shadow.mapSize.set(2048, 2048);
@@ -247,7 +251,7 @@ export function iniciarEscena(o: OpcionesEscena) {
   fill.position.set(4, 2.5, 3);
   scene.add(fill);
 
-  const piso = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.13 }));
+  const piso = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ color: MESA, roughness: 1, metalness: 0 }));
   piso.rotation.x = -Math.PI / 2;
   piso.receiveShadow = true;
   scene.add(piso);
@@ -313,6 +317,7 @@ export function iniciarEscena(o: OpcionesEscena) {
     let frente: THREE.MeshStandardMaterial | null = null;
     let body: THREE.Object3D;
     let stand: THREE.Object3D | null = null;
+    let pie: Pieza['pie'] = null;
     let d = 0.006;
     const { w, h } = def;
 
@@ -333,7 +338,7 @@ export function iniciarEscena(o: OpcionesEscena) {
       const sh = cel ? sw / TEX_ASPECT.movil : sw / TEX_ASPECT.web;
       const sy = cel ? 0 : (h - sh) / 2 - bez; // pantalla grande: borde inferior algo mayor
       for (const id of def.tex) {
-        const mat = new THREE.MeshBasicMaterial({ color: 0xebebeb, toneMapped: false, transparent: true, opacity: id === def.tex[0] ? 1 : 0, depthWrite: false });
+        const mat = new THREE.MeshBasicMaterial({ color: 0xdedede, toneMapped: false, transparent: true, opacity: id === def.tex[0] ? 1 : 0, depthWrite: false });
         const m = new THREE.Mesh(rectRedondeado(sw, sh, cel ? r - bez * 0.9 : 0.008), mat);
         m.position.set(0, sy, d / 2 + 0.0016 + pantallas.length * 0.0004);
         m.renderOrder = 2 + pantallas.length;
@@ -362,7 +367,7 @@ export function iniciarEscena(o: OpcionesEscena) {
     } else {
       // pieza impresa: papel (0,6 mm) o cartón montado (14 mm)
       d = def.tipo === 'carton' ? 0.014 : 0.003;
-      frente = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: def.tipo === 'carton' ? 0.7 : 0.88 });
+      frente = new THREE.MeshStandardMaterial({ color: 0xf2f2f2, roughness: def.tipo === 'carton' ? 0.7 : 0.88 });
       const mats = [matCanto, matCanto, matCanto, matCanto, frente, matPapel];
       const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mats);
       m.castShadow = true;
@@ -372,7 +377,7 @@ export function iniciarEscena(o: OpcionesEscena) {
         const g = new THREE.Group();
         g.add(m);
         for (const id of def.tex) {
-          const mat = new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false, transparent: true, opacity: id === def.tex[0] ? 1 : 0, depthWrite: false });
+          const mat = new THREE.MeshBasicMaterial({ color: 0xe4e4e4, toneMapped: false, transparent: true, opacity: id === def.tex[0] ? 1 : 0, depthWrite: false });
           const pl = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
           pl.position.z = d / 2 + 0.0006 + pantallas.length * 0.0003;
           pl.renderOrder = 2 + pantallas.length;
@@ -385,7 +390,20 @@ export function iniciarEscena(o: OpcionesEscena) {
     inner.add(body);
 
     // atril trasero para las piezas de pie (se esconde si la pieza está tendida)
-    if (def.tipo !== 'papel') {
+    if (def.tipo === 'pantalla') {
+      // pie de monitor: cuello detrás de la pantalla y base ovalada; se estira hasta la mesa según `lift`
+      const sg = new THREE.Group();
+      const cuello = new THREE.Mesh(new RoundedBoxGeometry(0.34, 1, 0.035, 3, 0.012), matAluminio);
+      cuello.castShadow = true;
+      cuello.position.y = -0.5;
+      sg.add(cuello);
+      inner.add(sg);
+      const base = new THREE.Mesh(new RoundedBoxGeometry(0.95, 0.022, 0.5, 4, 0.01), matAluminio);
+      base.castShadow = true;
+      base.receiveShadow = true;
+      inner.add(base);
+      pie = { cuello: sg, base };
+    } else if (def.tipo !== 'papel') {
       const sg = new THREE.Group();
       const plate = new THREE.Mesh(
         new THREE.BoxGeometry(Math.min(w * 0.3, 0.34), 1, def.tipo === 'carton' ? 0.01 : 0.008),
@@ -411,7 +429,7 @@ export function iniciarEscena(o: OpcionesEscena) {
     const z = { x: 0, z: 0, yaw: 0, tilt: 0, s: 0, lift: 0 };
     return {
       def, root, inner, body, stand, contacto, pantallas, frente, d,
-      from: { ...z }, to: { ...z }, cur: { ...z }, t0: 0, dur: 0, texTo: null, texMix: 1,
+      from: { ...z }, to: { ...z }, cur: { ...z }, t0: 0, dur: 0, texTo: null, texMix: 1, pie,
     };
   }
 
@@ -432,6 +450,14 @@ export function iniciarEscena(o: OpcionesEscena) {
     p.root.scale.setScalar(Math.max(cur.s, 0.0001));
     p.root.visible = cur.s > 0.002;
 
+    if (p.pie) {
+      // el cuello baja desde el centro de la pantalla hasta la mesa; la base queda en la mesa
+      const alto = def.h / 2 + cur.lift;
+      p.pie.cuello.position.set(0, 0, -d / 2 - 0.02);
+      p.pie.cuello.scale.y = Math.max(alto, 0.001);
+      p.pie.base.position.set(0, -def.h / 2 - cur.lift + 0.011, -0.08);
+      p.pie.cuello.visible = p.pie.base.visible = tilt < 0.3;
+    }
     if (p.stand) {
       // atril: bisagra a 55 % de la altura, pie que llega exactamente al piso
       const a = tilt;
@@ -446,7 +472,7 @@ export function iniciarEscena(o: OpcionesEscena) {
 
     // sombra de contacto bajo la pieza (más ancha tendida, ligera de pie)
     const c = p.contacto;
-    c.visible = p.root.visible;
+    c.visible = p.root.visible && !p.pie;
     const ww = def.w * cur.s;
     if (flatness > 0.5) {
       c.scale.set(ww * 1.25, def.h * cur.s * 1.25, 1);
@@ -585,7 +611,7 @@ export function iniciarEscena(o: OpcionesEscena) {
     const cam = camera.clone();
     const esquinas: THREE.Vector3[] = [];
     for (const x of [caja.min.x, caja.max.x]) for (const y of [caja.min.y, caja.max.y]) for (const z of [caja.min.z, caja.max.z]) esquinas.push(new THREE.Vector3(x, y, z));
-    const ocupa = angosto ? 1.06 : 1.04; // fracción del cuadro que ocupa la composición
+    const ocupa = angosto ? 0.95 : 0.97; // fracción del cuadro que ocupa la composición
     for (let it = 0; it < 6; it++) {
       cam.position.set(obj.x, obj.y + Math.sin(e) * dist, obj.z + Math.cos(e) * dist);
       cam.lookAt(obj);
